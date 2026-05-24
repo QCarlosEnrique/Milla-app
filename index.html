@@ -775,7 +775,7 @@
   <!-- ════════ PANTALLA: INGLÉS — BLOQUES ════════ -->
   <div id="eng-blocks-screen" class="screen">
     <h2 class="screen-title">🌎 Inglés</h2>
-    <p class="screen-sub">Unit 2: Free Time · Elige un bloque</p>
+    <p class="screen-sub">Units 1, 2 &amp; 3 · Prueba Global · Elige un bloque</p>
     <div id="eng-blocks-grid" class="eng-blocks-grid"></div>
   </div>
 
@@ -790,7 +790,7 @@
       <div id="eng-progress-track"><div id="eng-progress-fill" style="width:0%"></div></div>
     </div>
     <div id="eng-question-card">
-      <div id="eng-q-label">Inglés · Unit 2: Free Time</div>
+      <div id="eng-q-label">Inglés · Prueba Global</div>
       <div id="eng-q-text"></div>
     </div>
     <div id="eng-options-wrap"></div>
@@ -1836,6 +1836,422 @@ const ENG_BLOCKS = [
       { text: '"_____ is kitesurfing popular?" → "Because it\'s exciting."',   type: 'mc', opts: ['What','When','Where','Why'],         correct: 3 },
       { text: '"_____ is your favourite sport?" → "Swimming."',                  type: 'mc', opts: ['Who','Where','What','When'],         correct: 2 },
       { text: '"_____ do you feel after exercise?" → "Great!"',                  type: 'mc', opts: ['Who','Where','Why','How'],           correct: 3 },
+    ]
+  },
+  {
+    icon: '⏰', title: 'Daily Routines',
+    desc: 'Rutinas del día — Unit 1',
+    color: 'linear-gradient(135deg,#e74c3c,#c0392b)', shadow: '#922b21',
+    study: {
+      sections: [
+        {
+          title: 'Rutinas diarias',
+          body: '<strong>wake up</strong> (despertarse) · <strong>get up</strong> (levantarse) · <strong>have breakfast</strong> (desayunar) · <strong>go to school</strong> (ir al colegio) · <strong>have lunch</strong> (almorzar) · <strong>finish school</strong> (terminar el colegio) · <strong>do homework</strong> (hacer tareas) · <strong>have dinner</strong> (cenar) · <strong>go to bed</strong> (irse a dormir) · <strong>get dressed</strong> (vestirse) · <strong>brush teeth</strong> (lavarse los dientes) · <strong>take a shower</strong> (ducharse)',
+          tip: 'Orden típico: wake up → get up → have breakfast → go to school → finish school → do homework → have dinner → go to bed'
+        },
+        {
+          title: 'Expresiones de tiempo',
+          body: '<strong>in the morning</strong> (en la mañana) · <strong>in the afternoon</strong> (en la tarde) · <strong>at night</strong> (de noche) · <strong>every day</strong> (todos los días) · <strong>on Mondays</strong> (los lunes) · <strong>at the weekend</strong> (el fin de semana)',
+          tip: 'Usa "in" con morning/afternoon/evening, pero "at" con night y at the weekend.'
+        },
+      ],
+      flashcards: [
+        { front: 'despertarse',         back: 'wake up',        note: 'rutina' },
+        { front: 'levantarse',          back: 'get up',         note: 'rutina' },
+        { front: 'desayunar',           back: 'have breakfast', note: 'rutina' },
+        { front: 'hacer tareas',        back: 'do homework',    note: 'rutina' },
+        { front: 'irse a dormir',       back: 'go to bed',      note: 'rutina' },
+        { front: 'lavarse los dientes', back: 'brush teeth',    note: 'rutina' },
+        { front: 'vestirse',            back: 'get dressed',    note: 'rutina' },
+        { front: 'el fin de semana',    back: 'at the weekend', note: 'tiempo' },
+      ]
+    },
+    questions: [
+      { text: '"Levantarse" en inglés es…',               type: 'mc', opts: ['wake up','get up','go to bed','get dressed'],              correct: 1 },
+      { text: '"Hacer tareas" en inglés es…',             type: 'mc', opts: ['have lunch','do homework','take a shower','have dinner'],   correct: 1 },
+      { text: '"Desayunar" en inglés es…',                type: 'mc', opts: ['have dinner','have breakfast','have lunch','go to school'], correct: 1 },
+      { text: '"Irse a dormir" en inglés es…',            type: 'mc', opts: ['get up','wake up','go to bed','finish school'],             correct: 2 },
+      { text: '"Ir al colegio" en inglés es…',            type: 'mc', opts: ['finish school','go to school','do homework','have lunch'],  correct: 1 },
+      { text: '"Ducharse" en inglés es…',                 type: 'mc', opts: ['brush teeth','get dressed','take a shower','wake up'],      correct: 2 },
+      { text: '"Cenar" en inglés es…',                    type: 'mc', opts: ['have lunch','have breakfast','have dinner','do homework'],   correct: 2 },
+      { text: '"En la mañana" → in the ___',              type: 'mc', opts: ['evening','afternoon','night','morning'],                    correct: 3 },
+      { text: '"El fin de semana" → at the ___',          type: 'mc', opts: ['week','Sunday','weekend','night'],                          correct: 2 },
+      { text: 'I _____ my teeth every morning.',          type: 'mc', opts: ['make','wash','brush','take'],                               correct: 2 },
+      { text: 'She _____ a shower before school.',        type: 'mc', opts: ['makes','does','takes','has'],                               correct: 2 },
+      { text: 'They _____ homework in the afternoon.',    type: 'mc', opts: ['make','go','do','take'],                                    correct: 2 },
+      { text: 'We _____ breakfast at 7 am.',              type: 'mc', opts: ['do','make','take','have'],                                  correct: 3 },
+      { text: '¿Qué rutina va PRIMERO en el día?',        type: 'mc', opts: ['have lunch','have breakfast','go to bed','wake up'],        correct: 3 },
+      { text: '¿Qué rutina va AL FINAL del día?',         type: 'mc', opts: ['wake up','have breakfast','go to bed','go to school'],      correct: 2 },
+      { text: '"Vestirse" en inglés es…',                 type: 'mc', opts: ['take a shower','get dressed','brush teeth','have dinner'],  correct: 1 },
+      { text: '"Terminar el colegio" en inglés es…',      type: 'mc', opts: ['start school','go to school','finish school','do homework'],correct: 2 },
+      { text: '"Almorzar" en inglés es…',                 type: 'mc', opts: ['have dinner','have breakfast','have lunch','do homework'],   correct: 2 },
+      { text: '"De noche" → at ___',                      type: 'mc', opts: ['the morning','the evening','night','the weekend'],          correct: 2 },
+      { text: '"Los lunes" → on ___',                     type: 'mc', opts: ['Monday','the Monday','a Monday','Mondays'],                 correct: 3 },
+    ]
+  },
+  {
+    icon: '🏫', title: 'School Subjects',
+    desc: 'Asignaturas escolares — Unit 1',
+    color: 'linear-gradient(135deg,#2980b9,#1abc9c)', shadow: '#1a5276',
+    study: {
+      sections: [
+        {
+          title: 'Asignaturas',
+          body: '<strong>Maths</strong> (Matemáticas) · <strong>Science</strong> (Ciencias) · <strong>History</strong> (Historia) · <strong>Geography</strong> (Geografía) · <strong>Art</strong> (Arte) · <strong>Music</strong> (Música) · <strong>PE</strong> (Ed. Física) · <strong>ICT</strong> (Computación) · <strong>Biology</strong> (Biología) · <strong>Chemistry</strong> (Química) · <strong>Drama</strong> (Teatro)',
+          tip: 'PE = Physical Education · ICT = Information and Communication Technology'
+        },
+        {
+          title: '¿Qué se hace en cada asignatura?',
+          body: '<strong>Maths:</strong> solve problems and work with numbers<br><strong>History:</strong> learn about things that happened in the past<br><strong>Science:</strong> do experiments and learn about nature<br><strong>ICT:</strong> design websites and write computer programs<br><strong>PE:</strong> play lots of different sports<br><strong>Art:</strong> draw and paint<br><strong>Music:</strong> sing and play instruments<br><strong>Geography:</strong> learn about countries and maps',
+          tip: 'Las frases con "In [subject], we…" son clave para la prueba.'
+        },
+      ],
+      flashcards: [
+        { front: 'Matemáticas', back: 'Maths',     note: 'solve problems' },
+        { front: 'Historia',    back: 'History',   note: 'learn about the past' },
+        { front: 'Ciencias',    back: 'Science',   note: 'do experiments' },
+        { front: 'Computación', back: 'ICT',       note: 'design websites' },
+        { front: 'Ed. Física',  back: 'PE',        note: 'play sports' },
+        { front: 'Geografía',   back: 'Geography', note: 'learn about countries' },
+        { front: 'Arte',        back: 'Art',       note: 'draw and paint' },
+        { front: 'Música',      back: 'Music',     note: 'sing and play instruments' },
+      ]
+    },
+    questions: [
+      { text: '"We solve problems and work with numbers." →',          type: 'mc', opts: ['Science','History','Maths','ICT'],          correct: 2 },
+      { text: '"We learn about things that happened in the past." →', type: 'mc', opts: ['Geography','History','Science','Drama'],     correct: 1 },
+      { text: '"We design websites and write computer programs." →',  type: 'mc', opts: ['Maths','Science','Art','ICT'],               correct: 3 },
+      { text: '"We play lots of different sports." →',                type: 'mc', opts: ['Drama','PE','Music','Art'],                  correct: 1 },
+      { text: '"We draw and paint." →',                               type: 'mc', opts: ['History','Geography','Art','Science'],       correct: 2 },
+      { text: '"We learn about countries and maps." →',               type: 'mc', opts: ['History','ICT','Music','Geography'],         correct: 3 },
+      { text: '"We sing and play instruments." →',                    type: 'mc', opts: ['Drama','Art','Music','PE'],                  correct: 2 },
+      { text: '"We do experiments and learn about nature." →',        type: 'mc', opts: ['Maths','Chemistry','Science','Geography'],   correct: 2 },
+      { text: '"Matemáticas" en inglés es…',                          type: 'mc', opts: ['Science','Maths','History','Art'],           correct: 1 },
+      { text: '"Geografía" en inglés es…',                            type: 'mc', opts: ['History','ICT','Geography','Science'],       correct: 2 },
+      { text: '"Computación/Tecnología" → siglas en inglés:',         type: 'mc', opts: ['IT','TIC','ICT','PCT'],                      correct: 2 },
+      { text: '"Educación Física" → siglas en inglés:',               type: 'mc', opts: ['EF','EP','PE','PH'],                         correct: 2 },
+      { text: '"Química" en inglés es…',                              type: 'mc', opts: ['Biology','Physics','Chemistry','Science'],   correct: 2 },
+      { text: 'In ICT, we _____ websites.',                           type: 'mc', opts: ['draw','design','solve','sing'],              correct: 1 },
+      { text: 'In History, we learn about the ___.',                  type: 'mc', opts: ['future','present','past','classroom'],       correct: 2 },
+      { text: 'In Maths, we _____ problems.',                         type: 'mc', opts: ['draw','sing','solve','design'],              correct: 2 },
+      { text: 'In PE, we play lots of different ___.',                type: 'mc', opts: ['instruments','programs','numbers','sports'], correct: 3 },
+      { text: '"Teatro" en inglés es…',                               type: 'mc', opts: ['Music','Cinema','Art','Drama'],              correct: 3 },
+      { text: '"Biología" en inglés es…',                             type: 'mc', opts: ['Science','Biology','Chemistry','Physics'],   correct: 1 },
+      { text: 'In Geography, we learn about countries and ___.',      type: 'mc', opts: ['numbers','maps','experiments','programs'],   correct: 1 },
+    ]
+  },
+  {
+    icon: '🔤', title: 'Present Simple',
+    desc: 'Afirmativo y negativo — Unit 1',
+    color: 'linear-gradient(135deg,#8e44ad,#e74c3c)', shadow: '#5b2c6f',
+    study: {
+      sections: [
+        {
+          title: 'Afirmativo',
+          body: '<strong>I/You/We/They</strong> → verbo base: play, go, study<br><strong>He/She/It</strong> → verbo +s/es/ies: plays, goes, studies',
+          tip: 'Solo he/she/it cambia el verbo en afirmativo.'
+        },
+        {
+          title: 'Reglas ortográficas (he/she/it)',
+          body: '<strong>La mayoría:</strong> +s → play→plays, read→reads<br><strong>-o/-ss/-ch/-sh/-x:</strong> +es → go→goes · watch→watches · finish→finishes<br><strong>Consonante+y:</strong> -y+ies → study→studies<br><strong>Irregulares:</strong> have→has · be→is · do→does',
+          tip: 'study→studies (consonante+y). Pero play→plays (vocal+y, solo +s).'
+        },
+        {
+          title: 'Negativo',
+          body: '<strong>I/You/We/They</strong> → don\'t + verbo<br><strong>He/She/It</strong> → doesn\'t + verbo BASE (sin -s)',
+          tip: '¡Doesn\'t ya lleva la -s! → She doesn\'t PLAY (no "plays").'
+        },
+      ],
+      flashcards: [
+        { front: 'go (he/she/it)',      back: 'goes',     note: 'termina en -o' },
+        { front: 'study (he/she/it)',   back: 'studies',  note: 'consonante+y → ies' },
+        { front: 'watch (he/she/it)',   back: 'watches',  note: '-ch → +es' },
+        { front: 'finish (he/she/it)',  back: 'finishes', note: '-sh → +es' },
+        { front: 'have (he/she/it)',    back: 'has',      note: 'irregular' },
+        { front: 'do (he/she/it)',      back: 'does',     note: 'irregular' },
+        { front: 'teach (he/she/it)',   back: 'teaches',  note: '-ch → +es' },
+        { front: 'play (he/she/it)',    back: 'plays',    note: 'vocal+y → solo +s' },
+      ]
+    },
+    questions: [
+      { text: 'She _____ to school by bus. (go)',                   type: 'mc', opts: ['go','gos','goes','is go'],                correct: 2 },
+      { text: 'He _____ Maths every day. (study)',                  type: 'mc', opts: ['study','studys','studyes','studies'],     correct: 3 },
+      { text: 'She _____ TV in the evening. (watch)',               type: 'mc', opts: ['watch','watchs','watches','waches'],      correct: 2 },
+      { text: 'He _____ school at 4 pm. (finish)',                  type: 'mc', opts: ['finish','finishs','finishes','finishe'],  correct: 2 },
+      { text: 'She _____ a dog. (have)',                            type: 'mc', opts: ['have','haves','has','is have'],           correct: 2 },
+      { text: 'He _____ Science on Mondays. (teach)',               type: 'mc', opts: ['teach','teachs','teaches','teachies'],   correct: 2 },
+      { text: 'study (he/she/it) →',                                type: 'mc', opts: ['studys','studyes','studies','studs'],    correct: 2 },
+      { text: 'do (he/she/it) →',                                   type: 'mc', opts: ['dos','doos','does','do'],                correct: 2 },
+      { text: 'have (he/she/it) →',                                 type: 'mc', opts: ['haves','have','havs','has'],             correct: 3 },
+      { text: '"She don\'t like Maths." → correcto es…',           type: 'mc', opts: ['She don\'t likes Maths.','She doesn\'t like Maths.','She doesn\'t likes Maths.','She not likes Maths.'], correct: 1 },
+      { text: '"They doesn\'t play football." → correcto es…',     type: 'mc', opts: ['They doesn\'t plays.','They don\'t plays.','They don\'t play football.','They doesn\'t playing.'], correct: 2 },
+      { text: '"He study Biology." → correcto es…',                type: 'mc', opts: ['He studyes Biology.','He studies Biology.','He is studying Biology.','He studying Biology.'], correct: 1 },
+      { text: 'They _____ homework after school. (not / do)',       type: 'mc', opts: ['doesn\'t do','don\'t do','not do','don\'t does'], correct: 1 },
+      { text: 'She _____ go to school on Sundays.',                 type: 'mc', opts: ['don\'t','not','doesn\'t','isn\'t'],       correct: 2 },
+      { text: '"We doesn\'t have PE today." → correcto es…',       type: 'mc', opts: ['We don\'t have PE today.','We doesn\'t has PE.','We not have PE today.','We don\'t has PE.'], correct: 0 },
+      { text: 'My mum _____ to work by car. (go)',                  type: 'mc', opts: ['go','goes','gos','is going'],             correct: 1 },
+      { text: 'He _____ in London. (live)',                         type: 'mc', opts: ['live','lives','livees','lifs'],           correct: 1 },
+      { text: 'She _____ tennis on Saturdays. (play)',              type: 'mc', opts: ['plaies','playies','playes','plays'],      correct: 3 },
+      { text: 'I _____ school at 4 pm. (I, finish)',               type: 'mc', opts: ['finishes','finishing','finish','finishs'], correct: 2 },
+      { text: 'She _____ like Chemistry. (negativo)',               type: 'mc', opts: ['don\'t','isn\'t','doesn\'t','not'],       correct: 2 },
+    ]
+  },
+  {
+    icon: '🙋', title: 'Do/Does Questions',
+    desc: 'Preguntas y pronombres — Unit 1',
+    color: 'linear-gradient(135deg,#27ae60,#2980b9)', shadow: '#1a7a40',
+    study: {
+      sections: [
+        {
+          title: 'Preguntas con do/does',
+          body: '<strong>Do</strong> → I/You/We/They: <em>Do you study Maths?</em><br><strong>Does</strong> → He/She/It: <em>Does she study Maths?</em><br>⚠️ Verbo principal en forma BASE: Does she <u>play</u> (no "plays")',
+          tip: 'Does ya tiene la -s. El verbo principal NO la necesita.'
+        },
+        {
+          title: 'Respuestas cortas',
+          body: 'Yes, I <strong>do</strong>. / No, I <strong>don\'t</strong>.<br>Yes, she <strong>does</strong>. / No, she <strong>doesn\'t</strong>.<br>Yes, they <strong>do</strong>. / No, they <strong>don\'t</strong>.',
+          tip: 'La respuesta corta repite el auxiliar (do/does), no el verbo principal.'
+        },
+        {
+          title: 'Pronombres sujeto',
+          body: '<strong>I</strong> (yo) · <strong>you</strong> (tú) · <strong>he</strong> (él) · <strong>she</strong> (ella) · <strong>it</strong> (cosas/animales) · <strong>we</strong> (nosotros) · <strong>they</strong> (ellos)',
+          tip: 'Maria and Pedro → They · My dad → He · The school → It · My friends and I → We'
+        },
+      ],
+      flashcards: [
+        { front: 'Do you like PE?',        back: 'Yes, I do. / No, I don\'t.',         note: 'I/you' },
+        { front: 'Does she go to school?', back: 'Yes, she does. / No, she doesn\'t.', note: 'he/she/it' },
+        { front: 'Do they study Chinese?', back: 'Yes, they do. / No, they don\'t.',   note: 'they' },
+        { front: 'Maria and Pedro',        back: 'They', note: 'pronombre plural' },
+        { front: 'My dad',                 back: 'He',   note: 'pronombre masc.' },
+        { front: 'The school',            back: 'It',   note: 'pronombre cosa' },
+        { front: 'My friends and I',       back: 'We',   note: 'pronombre plural' },
+        { front: 'Sofia',                  back: 'She',  note: 'pronombre fem.' },
+      ]
+    },
+    questions: [
+      { text: '_____ you wake up early?',                                  type: 'mc', opts: ['Does','Do','Is','Are'],                       correct: 1 },
+      { text: '_____ she study Maths?',                                    type: 'mc', opts: ['Do','Is','Does','Are'],                       correct: 2 },
+      { text: '_____ they have lunch at school?',                          type: 'mc', opts: ['Does','Is','Are','Do'],                       correct: 3 },
+      { text: '_____ your brother play video games?',                      type: 'mc', opts: ['Do','Are','Does','Is'],                       correct: 2 },
+      { text: '_____ it rain a lot here?',                                 type: 'mc', opts: ['Do','Are','Is','Does'],                       correct: 3 },
+      { text: '"Does your mum go by car?" → respuesta afirmativa corta:', type: 'mc', opts: ['Yes, she do.','Yes, she does.','Yes, she is.','Yes, she goes.'], correct: 1 },
+      { text: '"Do you study English?" → respuesta negativa corta:',      type: 'mc', opts: ['No, I do.','No, I am not.','No, I don\'t.','No, I doesn\'t.'], correct: 2 },
+      { text: '"Does he finish at 4?" → respuesta negativa corta:',       type: 'mc', opts: ['No, he don\'t.','No, he isn\'t.','No, he doesn\'t.','No, he does.'], correct: 2 },
+      { text: '"Maria and Pedro go to the same school." → pronombre:',    type: 'mc', opts: ['We','He','She','They'],                       correct: 3 },
+      { text: '"My dad works at a university." → pronombre:',             type: 'mc', opts: ['It','She','He','They'],                       correct: 2 },
+      { text: '"The school starts at 8:15." → pronombre:',                type: 'mc', opts: ['She','They','He','It'],                       correct: 3 },
+      { text: '"My friends and I play football." → pronombre:',           type: 'mc', opts: ['They','I','He','We'],                         correct: 3 },
+      { text: '"Does they have PE today?" → correcto es…',                type: 'mc', opts: ['Does they has PE?','Do they have PE?','Does they do PE?','Do they has PE?'], correct: 1 },
+      { text: '"Do she study at home?" → correcto es…',                   type: 'mc', opts: ['Does she studies at home?','Does she study at home?','Do she studies at home?','Does she studying at home?'], correct: 1 },
+      { text: 'Does she _____ tennis? (play)',                            type: 'mc', opts: ['plays','playing','play','to play'],            correct: 2 },
+      { text: 'Do you _____ the bus? (take)',                             type: 'mc', opts: ['takes','taking','to take','take'],             correct: 3 },
+      { text: '_____ we finish at 4 pm?',                                 type: 'mc', opts: ['Does','Is','Are','Do'],                       correct: 3 },
+      { text: 'Does your teacher _____ a lot of homework? (give)',        type: 'mc', opts: ['gives','giving','to give','give'],             correct: 3 },
+      { text: '"Sofia doesn\'t like Chemistry." → pronombre:',           type: 'mc', opts: ['He','They','She','It'],                       correct: 2 },
+      { text: '_____ you go to school by bus?',                           type: 'mc', opts: ['Does','Is','Do','Are'],                       correct: 2 },
+    ]
+  },
+  {
+    icon: '👗', title: 'Clothes',
+    desc: 'Vocabulario de ropa — Unit 3',
+    color: 'linear-gradient(135deg,#e67e22,#e74c3c)', shadow: '#a04000',
+    study: {
+      sections: [
+        {
+          title: 'Ropa superior y vestidos',
+          body: '<strong>coat</strong> (abrigo) · <strong>jacket</strong> (chaqueta) · <strong>hoodie</strong> (polera con capucha) · <strong>sweater/jumper</strong> (suéter) · <strong>T-shirt</strong> (polera) · <strong>shirt</strong> (camisa) · <strong>dress</strong> (vestido) · <strong>skirt</strong> (falda)',
+          tip: 'hoodie = polera CON capucha. jacket = chaqueta sin capucha.'
+        },
+        {
+          title: 'Pantalones, calzado y accesorios',
+          body: '<strong>trousers/pants</strong> (pantalones) · <strong>jeans</strong> (jeans) · <strong>shorts</strong> · <strong>leggings</strong> (calzas) · <strong>suit</strong> (traje formal) · <strong>trainers</strong> (zapatillas deportivas) · <strong>boots</strong> (botas) · <strong>sandals</strong> (sandalias) · <strong>socks</strong> (calcetines) · <strong>hat</strong> (gorro) · <strong>scarf</strong> (bufanda) · <strong>belt</strong> (cinturón) · <strong>gloves</strong> (guantes)',
+          tip: 'trainers = zapatillas deportivas (UK). En USA se dice sneakers.'
+        },
+      ],
+      flashcards: [
+        { front: 'abrigo',                back: 'coat',     note: 'ropa' },
+        { front: 'polera con capucha',    back: 'hoodie',   note: 'ropa' },
+        { front: 'zapatillas deportivas', back: 'trainers', note: 'calzado' },
+        { front: 'bufanda',              back: 'scarf',    note: 'accesorio' },
+        { front: 'guantes',              back: 'gloves',   note: 'accesorio' },
+        { front: 'cinturón',             back: 'belt',     note: 'accesorio' },
+        { front: 'calzas',              back: 'leggings', note: 'ropa' },
+        { front: 'botas',               back: 'boots',    note: 'calzado' },
+      ]
+    },
+    questions: [
+      { text: '"Abrigo" en inglés es…',                 type: 'mc', opts: ['jacket','coat','hoodie','sweater'],       correct: 1 },
+      { text: '"Polera con capucha" en inglés es…',     type: 'mc', opts: ['shirt','sweater','coat','hoodie'],         correct: 3 },
+      { text: '"Falda" en inglés es…',                  type: 'mc', opts: ['dress','skirt','shorts','trousers'],        correct: 1 },
+      { text: '"Vestido" en inglés es…',                type: 'mc', opts: ['skirt','blouse','dress','shirt'],           correct: 2 },
+      { text: '"Zapatillas deportivas" en inglés es…',  type: 'mc', opts: ['boots','shoes','sandals','trainers'],       correct: 3 },
+      { text: '"Bufanda" en inglés es…',                type: 'mc', opts: ['hat','gloves','scarf','belt'],              correct: 2 },
+      { text: '"Guantes" en inglés es…',                type: 'mc', opts: ['socks','boots','scarf','gloves'],           correct: 3 },
+      { text: '"Cinturón" en inglés es…',               type: 'mc', opts: ['belt','collar','button','sleeve'],          correct: 0 },
+      { text: '"Calzas" en inglés es…',                 type: 'mc', opts: ['shorts','skirt','trousers','leggings'],     correct: 3 },
+      { text: '"Botas" en inglés es…',                  type: 'mc', opts: ['shoes','sandals','boots','trainers'],       correct: 2 },
+      { text: '"Traje formal" en inglés es…',           type: 'mc', opts: ['jacket','shirt','suit','coat'],             correct: 2 },
+      { text: '"Calcetines" en inglés es…',             type: 'mc', opts: ['gloves','socks','boots','belt'],            correct: 1 },
+      { text: '"Gorro/sombrero" en inglés es…',         type: 'mc', opts: ['cap','scarf','hat','gloves'],               correct: 2 },
+      { text: '"Hoodie" es una chaqueta sin capucha.',  type: 'tf', correct: false, explanation: '"Hoodie" es una polera CON capucha.' },
+      { text: '"Trainers" son zapatillas deportivas.',  type: 'tf', correct: true,  explanation: 'Correcto. Trainers = zapatillas deportivas (UK).' },
+      { text: '"Sandals" son sandalias.',               type: 'tf', correct: true,  explanation: 'Correcto. Sandals = sandalias.' },
+      { text: '"Scarf" es un guante.',                  type: 'tf', correct: false, explanation: '"Scarf" es una bufanda. Los guantes son "gloves".' },
+      { text: '"Suit" es un traje formal.',             type: 'tf', correct: true,  explanation: 'Correcto. Suit = traje de vestir.' },
+      { text: '"Jeans" en español también se dice jeans.', type: 'tf', correct: true, explanation: 'Sí, "jeans" es idéntico en inglés y español.' },
+      { text: '"Leggings" significa zapatos.',          type: 'tf', correct: false, explanation: '"Leggings" son calzas/mallas, no zapatos.' },
+    ]
+  },
+  {
+    icon: '💬', title: 'Describing Clothes',
+    desc: 'Adjetivos de ropa — Unit 3',
+    color: 'linear-gradient(135deg,#9b59b6,#3498db)', shadow: '#6c3483',
+    study: {
+      sections: [
+        {
+          title: 'Adjetivos y sus opuestos',
+          body: '<strong>casual</strong> ↔ <strong>smart/formal</strong><br><strong>comfortable</strong> ↔ <strong>uncomfortable</strong><br><strong>trendy</strong> ↔ <strong>old-fashioned</strong><br><strong>baggy</strong> ↔ <strong>tight</strong><br><strong>expensive</strong> ↔ <strong>cheap</strong><br><strong>thick</strong> ↔ <strong>thin</strong>',
+          tip: 'Aprende los pares de opuestos — si sabes uno, sabes el otro.'
+        },
+        {
+          title: 'Patrones y más adjetivos',
+          body: '<strong>plain</strong> (liso/sin diseño) · <strong>striped</strong> (a rayas) · <strong>checked</strong> (a cuadros) · <strong>colourful</strong> (colorido) · <strong>long ↔ short</strong> · <strong>warm ↔ cool</strong>',
+          tip: 'plain = completamente liso. striped = rayas. checked = cuadros.'
+        },
+      ],
+      flashcards: [
+        { front: 'casual',      back: 'informal — opuesto: smart',        note: 'adjetivo' },
+        { front: 'comfortable', back: 'cómodo — opuesto: uncomfortable',  note: 'adjetivo' },
+        { front: 'trendy',      back: 'de moda — opuesto: old-fashioned', note: 'adjetivo' },
+        { front: 'baggy',       back: 'holgado — opuesto: tight',         note: 'adjetivo' },
+        { front: 'expensive',   back: 'caro — opuesto: cheap',            note: 'adjetivo' },
+        { front: 'thick',       back: 'grueso — opuesto: thin',           note: 'adjetivo' },
+        { front: 'striped',     back: 'a rayas',                          note: 'patrón' },
+        { front: 'checked',     back: 'a cuadros',                        note: 'patrón' },
+      ]
+    },
+    questions: [
+      { text: 'Opuesto de "casual"',                                              type: 'mc', opts: ['comfortable','trendy','smart','baggy'],         correct: 2 },
+      { text: 'Opuesto de "comfortable"',                                         type: 'mc', opts: ['old-fashioned','uncomfortable','tight','cheap'],  correct: 1 },
+      { text: 'Opuesto de "trendy"',                                              type: 'mc', opts: ['casual','baggy','old-fashioned','uncomfortable'], correct: 2 },
+      { text: 'Opuesto de "baggy"',                                               type: 'mc', opts: ['cheap','smart','comfortable','tight'],            correct: 3 },
+      { text: 'Opuesto de "expensive"',                                           type: 'mc', opts: ['thin','cheap','tight','casual'],                  correct: 1 },
+      { text: 'Opuesto de "thick"',                                               type: 'mc', opts: ['baggy','cheap','plain','thin'],                   correct: 3 },
+      { text: '"These shoes cost €200." → They are very…',                       type: 'mc', opts: ['cheap','tight','expensive','baggy'],               correct: 2 },
+      { text: '"My jeans are too small." → They are too…',                       type: 'mc', opts: ['baggy','tight','thick','trendy'],                  correct: 1 },
+      { text: '"Her jacket is from 1990." → It\'s very…',                        type: 'mc', opts: ['trendy','old-fashioned','casual','comfortable'],   correct: 1 },
+      { text: '"His T-shirt is three sizes too big." → It\'s so…',               type: 'mc', opts: ['tight','thin','baggy','cheap'],                    correct: 2 },
+      { text: '"Everyone is wearing this style." → It\'s very…',                 type: 'mc', opts: ['old-fashioned','cheap','trendy','casual'],          correct: 2 },
+      { text: '"I can walk all day, my feet don\'t hurt." → The shoes are…',    type: 'mc', opts: ['trendy','expensive','tight','comfortable'],          correct: 3 },
+      { text: '"Ropa a rayas" en inglés es…',                                    type: 'mc', opts: ['plain','colourful','checked','striped'],             correct: 3 },
+      { text: '"Ropa a cuadros" en inglés es…',                                  type: 'mc', opts: ['striped','plain','checked','colourful'],             correct: 2 },
+      { text: '"Ropa lisa (sin diseño)" en inglés es…',                          type: 'mc', opts: ['checked','striped','colourful','plain'],             correct: 3 },
+      { text: '"Casual" significa elegante/formal.',                              type: 'tf', correct: false, explanation: '"Casual" significa informal. Su opuesto es "smart".' },
+      { text: '"Baggy" y "tight" son opuestos.',                                 type: 'tf', correct: true,  explanation: 'Correcto. Baggy = holgado; tight = ajustado.' },
+      { text: '"Trendy" y "fashionable" tienen el mismo significado.',           type: 'tf', correct: true,  explanation: 'Sí, ambos significan "de moda".' },
+      { text: '"Cheap" significa "caro".',                                        type: 'tf', correct: false, explanation: '"Cheap" significa "barato". "Expensive" es "caro".' },
+      { text: '"Comfortable" y "uncomfortable" son opuestos.',                   type: 'tf', correct: true,  explanation: 'Correcto. comfortable = cómodo; uncomfortable = incómodo.' },
+    ]
+  },
+  {
+    icon: '🎬', title: 'Present Continuous',
+    desc: 'Lo que pasa AHORA — Unit 3',
+    color: 'linear-gradient(135deg,#1abc9c,#27ae60)', shadow: '#0e6655',
+    study: {
+      sections: [
+        {
+          title: 'Estructura',
+          body: '<strong>Afirmativo:</strong> sujeto + am/is/are + verbo-ing<br><strong>Negativo:</strong> sujeto + am/is/are + not + verbo-ing<br><strong>Pregunta:</strong> Am/Is/Are + sujeto + verbo-ing?<br>I → <strong>am</strong> · He/She/It → <strong>is</strong> · You/We/They → <strong>are</strong>',
+          tip: 'Palabras clave: now · right now · at the moment · today · Look! · Listen!'
+        },
+        {
+          title: 'Reglas del -ing',
+          body: '<strong>La mayoría:</strong> +ing → wear→wearing<br><strong>Terminan en -e:</strong> quitar -e+ing → make→making · dance→dancing · write→writing<br><strong>CVC corto:</strong> doblar consonante+ing → run→running · sit→sitting · swim→swimming · get→getting',
+          tip: 'CVC = consonante-vocal-consonante. run→running (doble n), swim→swimming (doble m).'
+        },
+      ],
+      flashcards: [
+        { front: 'wear',  back: 'wearing',  note: '+ing regular' },
+        { front: 'run',   back: 'running',  note: 'CVC: dobla n' },
+        { front: 'make',  back: 'making',   note: 'quita -e' },
+        { front: 'sit',   back: 'sitting',  note: 'CVC: dobla t' },
+        { front: 'dance', back: 'dancing',  note: 'quita -e' },
+        { front: 'swim',  back: 'swimming', note: 'CVC: dobla m' },
+        { front: 'write', back: 'writing',  note: 'quita -e' },
+        { front: 'get',   back: 'getting',  note: 'CVC: dobla t' },
+      ]
+    },
+    questions: [
+      { text: 'I _____ a blue jacket right now. (wear)',              type: 'mc', opts: ['wear','wears','am wearing','is wearing'],       correct: 2 },
+      { text: 'She _____ her uniform today. (not wear)',              type: 'mc', opts: ['isn\'t wearing','doesn\'t wear','not wears','aren\'t wearing'], correct: 0 },
+      { text: 'They _____ football at the moment. (play)',            type: 'mc', opts: ['plays','are playing','play','is playing'],      correct: 1 },
+      { text: '_____ he wearing a hat? → Yes, he ___.',              type: 'mc', opts: ['Is / is','Does / does','Are / are','Do / do'],   correct: 0 },
+      { text: '_____ they watching TV? → No, they ___.',             type: 'mc', opts: ['Do / don\'t','Are / aren\'t','Does / doesn\'t','Is / isn\'t'], correct: 1 },
+      { text: 'run → forma -ing:',                                    type: 'mc', opts: ['runing','running','runeing','runns'],            correct: 1 },
+      { text: 'make → forma -ing:',                                   type: 'mc', opts: ['makeing','makking','making','macking'],          correct: 2 },
+      { text: 'sit → forma -ing:',                                    type: 'mc', opts: ['siting','siteing','sitting','siiting'],          correct: 2 },
+      { text: 'swim → forma -ing:',                                   type: 'mc', opts: ['swiming','swimeing','swimning','swimming'],       correct: 3 },
+      { text: 'write → forma -ing:',                                  type: 'mc', opts: ['writeing','writting','writing','writhing'],       correct: 2 },
+      { text: '"She wearing a beautiful dress." → correcto:',        type: 'mc', opts: ['She wears a dress.','She is wearing a dress.','She wearing dress.','She are wearing a dress.'], correct: 1 },
+      { text: '"They are play basketball." → correcto:',             type: 'mc', opts: ['They are plays.','They are playing basketball.','They is playing.','They are played.'], correct: 1 },
+      { text: '"He is makeing a video." → correcto:',                type: 'mc', opts: ['He is making a video.','He is makking a video.','He is macking a video.','He is maked a video.'], correct: 0 },
+      { text: '"Is she wear a coat?" → correcto:',                   type: 'mc', opts: ['Is she wears a coat?','Is she wearing a coat?','Does she wearing?','Is she wore a coat?'], correct: 1 },
+      { text: '"We are swiming in the pool." → correcto:',           type: 'mc', opts: ['We are swimiming.','We are swimeing.','We are swimming in the pool.','We are swimning.'], correct: 2 },
+      { text: 'He _____ in the park right now. (run)',               type: 'mc', opts: ['runs','run','is running','are running'],         correct: 2 },
+      { text: 'Look! She _____ a video. (make)',                     type: 'mc', opts: ['makes','make','is makeing','is making'],         correct: 3 },
+      { text: 'At the moment, I _____ my homework. (do)',            type: 'mc', opts: ['do','does','am doing','is doing'],               correct: 2 },
+      { text: 'get → forma -ing:',                                   type: 'mc', opts: ['geting','getting','geteing','getteing'],          correct: 1 },
+      { text: 'dance → forma -ing:',                                 type: 'mc', opts: ['danceing','danncing','dancing','danccing'],       correct: 2 },
+    ]
+  },
+  {
+    icon: '⚖️', title: 'Simple vs Continuous',
+    desc: 'Presente Simple vs Continuo — Unit 3',
+    color: 'linear-gradient(135deg,#2c3e50,#3498db)', shadow: '#1a252f',
+    study: {
+      sections: [
+        {
+          title: 'Presente Simple — hábitos',
+          body: '<strong>Cuándo:</strong> hábitos, rutinas, hechos permanentes<br><strong>Palabras clave:</strong> always, usually, often, sometimes, never, every day, on Mondays<br><strong>Ejemplo:</strong> She <em>wears</em> a uniform. (siempre lo hace)',
+          tip: 'Si ves "always/usually/every day" → Present Simple.'
+        },
+        {
+          title: 'Presente Continuo — ahora mismo',
+          body: '<strong>Cuándo:</strong> acciones que ocurren AHORA o temporalmente<br><strong>Palabras clave:</strong> now, right now, at the moment, today, Look!, Listen!<br><strong>Ejemplo:</strong> She <em>is wearing</em> a costume today. (solo hoy)',
+          tip: 'Si ves "now/at the moment/Look!" → Present Continuous.'
+        },
+      ],
+      flashcards: [
+        { front: 'always / every day / usually', back: 'Present Simple',     note: 'palabras clave PS' },
+        { front: 'now / right now / Look!',       back: 'Present Continuous', note: 'palabras clave PC' },
+        { front: 'She wears a uniform.',          back: 'Present Simple — hábito',    note: 'ejemplo' },
+        { front: 'She is wearing a costume.',     back: 'Present Continuous — ahora', note: 'ejemplo' },
+        { front: 'They play football on Saturdays.', back: 'Present Simple — rutina',  note: 'ejemplo' },
+        { front: 'They are playing now.',         back: 'Present Continuous — ahora', note: 'ejemplo' },
+      ]
+    },
+    questions: [
+      { text: '"She always wears a scarf in winter." →',            type: 'mc', opts: ['Present Continuous','Present Simple','Past Simple','Future'], correct: 1 },
+      { text: '"Look! He is wearing a funny hat!" →',              type: 'mc', opts: ['Present Simple','Past Simple','Present Continuous','Future'],  correct: 2 },
+      { text: '"They usually go to the park on Sundays." →',       type: 'mc', opts: ['Present Continuous','Future','Past Simple','Present Simple'],  correct: 3 },
+      { text: '"At the moment, I am doing my homework." →',        type: 'mc', opts: ['Present Simple','Future','Present Continuous','Past Simple'],  correct: 2 },
+      { text: '"He watches TV every evening." →',                  type: 'mc', opts: ['Present Continuous','Past Simple','Future','Present Simple'],  correct: 3 },
+      { text: '"Today they are wearing costumes." →',              type: 'mc', opts: ['Present Simple','Past Simple','Present Continuous','Future'],  correct: 2 },
+      { text: 'She _____ her uniform every day. (wear)',           type: 'mc', opts: ['is wearing','are wearing','wears','wearing'],                  correct: 2 },
+      { text: 'But today she _____ jeans. It\'s No Uniform Day!', type: 'mc', opts: ['wears','wear','is wearing','wearing'],                         correct: 2 },
+      { text: 'They usually _____ football on Saturdays. (play)', type: 'mc', opts: ['are playing','playing','is playing','play'],                   correct: 3 },
+      { text: 'But right now they _____ basketball. (play)',       type: 'mc', opts: ['play','plays','are playing','is playing'],                     correct: 2 },
+      { text: 'Look! Maria _____ a beautiful dress! (wear)',       type: 'mc', opts: ['wear','wears','is wearing','wearing'],                         correct: 2 },
+      { text: '"She don\'t like wearing tight clothes." → correcto:', type: 'mc', opts: ['She doesn\'t like wearing tight clothes.','She isn\'t like wearing tight clothes.','She is not liking tight clothes.','She don\'t likes tight clothes.'], correct: 0 },
+      { text: '"He is plays football right now." → correcto:',     type: 'mc', opts: ['He is playing football right now.','He plays football right now.','He is played football.','He is play football.'], correct: 0 },
+      { text: '"I am never wearing jeans to school." → correcto:', type: 'mc', opts: ['I am wearing never jeans.','I never am wearing jeans.','I never wear jeans to school.','I wearing never jeans.'], correct: 2 },
+      { text: 'She _____ to dance class every Tuesday. (go)',      type: 'mc', opts: ['is going','are going','goes','going'],                         correct: 2 },
+      { text: 'Shh! The teacher _____ right now. (talk)',          type: 'mc', opts: ['talks','talk','are talking','is talking'],                     correct: 3 },
+      { text: '"We are not watching TV at the moment." → usa…',   type: 'mc', opts: ['Present Simple','Past Simple','Present Continuous','Future'],  correct: 2 },
+      { text: '"Do you go to the gym?" → pregunta sobre…',         type: 'mc', opts: ['ahora mismo','un hábito/rutina','ayer','la próxima semana'],   correct: 1 },
+      { text: '"Are you going to the gym right now?" → pregunta sobre…', type: 'mc', opts: ['un hábito','ayer','este momento exacto','la próxima semana'], correct: 2 },
+      { text: 'I _____ books every evening. (read — hábito)',      type: 'mc', opts: ['am reading','is reading','read','reading'],                   correct: 2 },
     ]
   },
 ];
