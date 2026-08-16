@@ -699,6 +699,183 @@
     #sci-res-score   { font-size: clamp(.9rem,3.5vw,1.15rem); font-weight: 700; color: #555; margin-bottom: 6px; }
     #sci-res-correct { color: #27ae60; font-weight: 900; font-size: 1.2em; }
     #sci-res-badge   { display: inline-block; border-radius: 50px; padding: 4px 16px; color: #fff; font-weight: 800; font-size: .8rem; margin-bottom: 18px; }
+
+    /* ════════════════════════════════════════════════
+       VOCABULARY TRAINER (repetición espaciada) — Unit 4
+       ════════════════════════════════════════════════ */
+
+    /* — Tarjeta de entrada en la pantalla de Inglés — */
+    .vt-entry {
+      width: 100%; text-align: left; border: none; cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg,#0f766e,#0891b2);
+      color: #fff; border-radius: 20px; padding: 16px 18px;
+      box-shadow: 0 6px 0 #0b4f4a; margin-bottom: 16px;
+      display: flex; align-items: center; gap: 14px;
+      transition: transform .1s, box-shadow .1s;
+    }
+    .vt-entry:active { transform: translateY(4px); box-shadow: 0 2px 0 #0b4f4a; }
+    .vt-entry .vt-e-icon { font-size: 2rem; flex-shrink: 0; }
+    .vt-entry .vt-e-title { font-weight: 900; font-size: clamp(1rem,4vw,1.2rem); display: block; }
+    .vt-entry .vt-e-desc  { font-size: .82rem; opacity: .9; display: block; margin-top: 2px; line-height: 1.35; }
+    .vt-entry .vt-e-pill {
+      margin-top: 7px; display: inline-block; background: rgba(255,255,255,.22);
+      border-radius: 50px; padding: 3px 11px; font-size: .74rem; font-weight: 800;
+    }
+
+    /* — Home del entrenador — */
+    .vt-hero {
+      background: linear-gradient(135deg,#0f766e,#0891b2); color: #fff;
+      border-radius: 22px; padding: 20px; margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(15,118,110,.28);
+    }
+    .vt-hero h3 { font-size: clamp(1.1rem,4.6vw,1.4rem); margin-bottom: 4px; }
+    .vt-hero p  { font-size: .86rem; opacity: .92; line-height: 1.4; }
+    .vt-stats { display: flex; gap: 8px; margin-top: 14px; }
+    .vt-stat {
+      flex: 1; background: rgba(255,255,255,.16); border-radius: 14px;
+      padding: 9px 6px; text-align: center;
+    }
+    .vt-stat b { display: block; font-size: clamp(1.1rem,5vw,1.5rem); font-weight: 900; line-height: 1.1; }
+    .vt-stat span { font-size: .68rem; opacity: .92; font-weight: 700; }
+
+    .vt-start-btn {
+      width: 100%; border: none; cursor: pointer; font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg,var(--green),#1a7a40); color: #fff;
+      border-radius: 18px; padding: 16px; font-size: clamp(1rem,4vw,1.15rem);
+      font-weight: 900; box-shadow: 0 6px 0 #0f5028; margin-bottom: 18px;
+      transition: transform .1s, box-shadow .1s;
+    }
+    .vt-start-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #0f5028; }
+    .vt-start-btn:disabled { background: #cfcfd8; box-shadow: 0 6px 0 #a8a8b4; cursor: default; }
+
+    .vt-layers-title { font-weight: 900; color: #555; font-size: .92rem; margin: 4px 0 10px; }
+    .vt-layer {
+      background: #fff; border-radius: 16px; padding: 13px 15px; margin-bottom: 10px;
+      box-shadow: 0 3px 12px rgba(0,0,0,.06); display: flex; align-items: center; gap: 12px;
+    }
+    .vt-layer .vt-l-icon { font-size: 1.5rem; flex-shrink: 0; }
+    .vt-layer .vt-l-body { flex: 1; min-width: 0; }
+    .vt-layer .vt-l-name { font-weight: 800; font-size: .93rem; color: #333; }
+    .vt-layer .vt-l-desc { font-size: .76rem; color: #999; line-height: 1.35; margin-top: 1px; }
+    .vt-bar { height: 7px; background: #eee; border-radius: 50px; overflow: hidden; margin-top: 7px; }
+    .vt-bar-fill { height: 100%; background: linear-gradient(90deg,#0f766e,#22c55e); transition: width .4s; }
+    .vt-l-pct { font-weight: 900; font-size: .95rem; color: #0f766e; flex-shrink: 0; }
+
+    /* — Sesión — */
+    #vt-session-top { margin-bottom: 14px; }
+    #vt-session-label {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 7px;
+    }
+    #vt-session-label button {
+      background: rgba(15,118,110,.12); border: none; border-radius: 50px;
+      padding: 5px 13px; font-size: .78rem; font-weight: 800; color: #0f766e;
+      cursor: pointer; font-family: 'Nunito', sans-serif;
+    }
+    #vt-prog-text { font-size: .8rem; color: #888; font-weight: 700; }
+    #vt-mode-pill {
+      background: #0f766e; color: #fff; border-radius: 50px;
+      padding: 3px 11px; font-size: .7rem; font-weight: 800;
+    }
+    #vt-prog-track { height: 9px; background: #e6e6ef; border-radius: 50px; overflow: hidden; }
+    #vt-prog-fill  { height: 100%; background: linear-gradient(90deg,#0f766e,#22c55e); width: 0%; transition: width .3s; }
+
+    #vt-card {
+      background: #fff; border-radius: 22px; padding: clamp(20px,5vw,30px) clamp(16px,4vw,26px);
+      box-shadow: 0 6px 22px rgba(0,0,0,.08); text-align: center; margin-bottom: 14px;
+    }
+    #vt-instruction { font-size: .8rem; color: #999; font-weight: 800; margin-bottom: 12px; text-transform: uppercase; letter-spacing: .5px; }
+    #vt-prompt { font-size: clamp(1.5rem,7vw,2.2rem); font-weight: 900; color: #2c2c3e; line-height: 1.2; word-break: break-word; }
+    #vt-subprompt { font-size: .9rem; color: #888; margin-top: 8px; line-height: 1.4; }
+    #vt-example {
+      margin-top: 14px; background: #f5f0ff; border-radius: 12px; padding: 10px 13px;
+      font-size: .84rem; color: #6b4c8a; line-height: 1.45; text-align: left; display: none;
+    }
+
+    /* — Opciones (reconocimiento) — */
+    #vt-options { display: flex; flex-direction: column; gap: 10px; }
+    .vt-opt {
+      width: 100%; background: #fff; border: 3px solid #e6e6ef; border-radius: 16px;
+      padding: 15px 16px; font-size: clamp(.95rem,3.8vw,1.08rem); font-weight: 700;
+      font-family: 'Nunito', sans-serif; color: #333; cursor: pointer; text-align: left;
+      transition: background .15s, border-color .15s, opacity .25s;
+    }
+    .vt-opt:hover:not(:disabled) { background: #effcfa; border-color: #0f766e; }
+    .vt-opt.correct { background: #d4f8e8; border-color: var(--green); color: #1a6a3a; }
+    .vt-opt.wrong   { background: #ffe0e0; border-color: var(--red);   color: #900; }
+    .vt-opt:disabled { cursor: default; }
+    /* Freno anti-impulso: las opciones nacen inertes */
+    #vt-options.locked .vt-opt { opacity: .45; pointer-events: none; }
+
+    #vt-think {
+      display: none; align-items: center; gap: 9px; justify-content: center;
+      margin-bottom: 10px; font-size: .8rem; font-weight: 800; color: #0f766e;
+    }
+    #vt-think.on { display: flex; }
+    #vt-think-track { width: 90px; height: 6px; background: #d9efec; border-radius: 50px; overflow: hidden; }
+    #vt-think-fill  { height: 100%; width: 0%; background: #0f766e; }
+
+    /* — Escritura — */
+    #vt-write-wrap { display: none; }
+    #vt-write-wrap.on { display: block; }
+    #vt-input {
+      width: 100%; border: 3px solid #e6e6ef; border-radius: 16px; padding: 15px 16px;
+      font-size: clamp(1.1rem,5vw,1.4rem); font-weight: 800; font-family: 'Nunito', sans-serif;
+      text-align: center; color: #2c2c3e; outline: none; letter-spacing: 1px;
+    }
+    #vt-input:focus { border-color: #0f766e; }
+    #vt-input.correct { background: #d4f8e8; border-color: var(--green); color: #1a6a3a; }
+    #vt-input.wrong   { background: #ffe0e0; border-color: var(--red);   color: #900; }
+    #vt-check-btn {
+      width: 100%; margin-top: 10px; border: none; cursor: pointer;
+      font-family: 'Nunito', sans-serif; background: linear-gradient(135deg,#0f766e,#0891b2);
+      color: #fff; border-radius: 16px; padding: 14px; font-size: 1rem; font-weight: 900;
+      box-shadow: 0 5px 0 #0b4f4a; transition: transform .1s, box-shadow .1s;
+    }
+    #vt-check-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #0b4f4a; }
+    .vt-hint-row { text-align: center; margin-top: 10px; }
+    .vt-hint-btn {
+      background: none; border: none; color: #0891b2; font-weight: 800; font-size: .82rem;
+      cursor: pointer; font-family: 'Nunito', sans-serif; text-decoration: underline;
+    }
+
+    /* — Feedback — */
+    #vt-feedback {
+      display: none; border-radius: 16px; padding: 14px 16px; margin-top: 14px;
+      font-size: .92rem; font-weight: 700; line-height: 1.5;
+    }
+    #vt-feedback.on { display: block; }
+    #vt-feedback.ok    { background: #d4f8e8; color: #1a6a3a; }
+    #vt-feedback.almost{ background: #fff4d6; color: #8a6100; }
+    #vt-feedback.fail  { background: #ffe0e0; color: #900; }
+    #vt-feedback .vt-fb-answer { font-size: 1.15rem; font-weight: 900; display: block; margin-bottom: 3px; }
+    #vt-feedback .vt-fb-note   { font-weight: 600; opacity: .9; display: block; margin-top: 5px; font-size: .85rem; }
+
+    #vt-next-btn {
+      display: none; width: 100%; margin-top: 12px; border: none; cursor: pointer;
+      font-family: 'Nunito', sans-serif; background: linear-gradient(135deg,var(--green),#1a7a40);
+      color: #fff; border-radius: 16px; padding: 15px; font-size: 1.05rem; font-weight: 900;
+      box-shadow: 0 6px 0 #0f5028; transition: transform .1s, box-shadow .1s;
+    }
+    #vt-next-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #0f5028; }
+
+    /* — Resultado de sesión — */
+    #vt-result-inner {
+      background: #fff; border-radius: 26px; text-align: center;
+      padding: clamp(24px,5vw,40px) clamp(18px,4vw,32px);
+      box-shadow: 0 8px 28px rgba(15,118,110,.14);
+    }
+    #vt-res-title { font-size: clamp(1.3rem,5.5vw,1.9rem); color: #0f766e; margin-bottom: 6px; }
+    #vt-res-tagline { color: #888; font-size: .9rem; margin-bottom: 16px; line-height: 1.45; }
+    #vt-res-figure { font-size: clamp(2.6rem,11vw,3.8rem); margin-bottom: 6px; }
+    .vt-res-rows { text-align: left; margin: 16px 0 20px; }
+    .vt-res-row {
+      display: flex; justify-content: space-between; gap: 10px; padding: 9px 12px;
+      border-radius: 12px; background: #f7f7fb; margin-bottom: 7px; font-size: .88rem;
+    }
+    .vt-res-row b { font-weight: 900; }
+    .vt-res-hard { background: #fff4d6; }
   </style>
 </head>
 <body>
@@ -776,6 +953,16 @@
   <div id="eng-blocks-screen" class="screen">
     <h2 class="screen-title">🌎 Inglés</h2>
     <p class="screen-sub">Units 1, 2 &amp; 3 · Prueba Global · Elige un bloque</p>
+
+    <button class="vt-entry" onclick="vtOpenHome()">
+      <span class="vt-e-icon">🧠</span>
+      <span>
+        <span class="vt-e-title">Vocabulario Unit 4</span>
+        <span class="vt-e-desc">The worst weather! · Entrenador de memoria: repasa justo lo que se te olvida</span>
+        <span class="vt-e-pill" id="vt-entry-pill">Empezar</span>
+      </span>
+    </button>
+
     <div id="eng-blocks-grid" class="eng-blocks-grid"></div>
   </div>
 
@@ -844,6 +1031,81 @@
       <button class="fc-nav-btn" id="fc-next" onclick="fcNav(1)">Siguiente →</button>
     </div>
     <button class="study-cta" onclick="startEngBlock(engBlockIdx)">🎯 ¡A practicar este bloque!</button>
+  </div>
+
+  <!-- ════════ PANTALLA: VOCABULARIO U4 — HOME ════════ -->
+  <div id="vt-home-screen" class="screen">
+    <div class="study-nav-row">
+      <button class="back-btn" onclick="showScreen('eng-blocks-screen')">← Inglés</button>
+    </div>
+
+    <div class="vt-hero">
+      <h3>🧠 Vocabulario · Unit 4</h3>
+      <p><em>The worst weather!</em> — La app se acuerda de cuáles te cuestan y te las vuelve a mostrar hasta que se te queden.</p>
+      <div class="vt-stats">
+        <div class="vt-stat"><b id="vt-stat-due">0</b><span>PARA HOY</span></div>
+        <div class="vt-stat"><b id="vt-stat-new">0</b><span>NUEVAS</span></div>
+        <div class="vt-stat"><b id="vt-stat-known">0</b><span>APRENDIDAS</span></div>
+      </div>
+    </div>
+
+    <button class="vt-start-btn" id="vt-start-btn" onclick="vtStartSession()">🎯 Empezar repaso</button>
+
+    <div class="vt-layers-title">Tu progreso por grupo</div>
+    <div id="vt-layers-wrap"></div>
+  </div>
+
+  <!-- ════════ PANTALLA: VOCABULARIO U4 — SESIÓN ════════ -->
+  <div id="vt-session-screen" class="screen">
+    <div id="vt-session-top">
+      <div id="vt-session-label">
+        <button onclick="vtConfirmExit()">← Salir</button>
+        <span id="vt-prog-text">1 de 12</span>
+        <span id="vt-mode-pill">Reconocer</span>
+      </div>
+      <div id="vt-prog-track"><div id="vt-prog-fill"></div></div>
+    </div>
+
+    <div id="vt-card">
+      <div id="vt-instruction">¿Qué significa?</div>
+      <div id="vt-prompt"></div>
+      <div id="vt-subprompt"></div>
+      <div id="vt-example"></div>
+    </div>
+
+    <div id="vt-think">
+      <span>Léela con calma…</span>
+      <span id="vt-think-track"><span id="vt-think-fill"></span></span>
+    </div>
+
+    <div id="vt-options"></div>
+
+    <div id="vt-write-wrap">
+      <input id="vt-input" type="text" autocomplete="off" autocorrect="off"
+             autocapitalize="off" spellcheck="false" placeholder="escribe aquí…" />
+      <button id="vt-check-btn" onclick="vtCheckWritten()">Comprobar</button>
+      <div class="vt-hint-row">
+        <button class="vt-hint-btn" id="vt-hint-btn" onclick="vtShowHint()">💡 Dame una pista</button>
+      </div>
+    </div>
+
+    <div id="vt-feedback"></div>
+    <button id="vt-next-btn" onclick="vtNext()">Siguiente →</button>
+  </div>
+
+  <!-- ════════ PANTALLA: VOCABULARIO U4 — RESULTADO ════════ -->
+  <div id="vt-result-screen" class="screen">
+    <div id="vt-result-inner">
+      <div id="vt-res-figure">🌟</div>
+      <h2 id="vt-res-title">¡Sesión terminada!</h2>
+      <p id="vt-res-tagline"></p>
+      <div class="vt-res-rows" id="vt-res-rows"></div>
+      <div class="result-actions">
+        <button class="action-btn" style="background:linear-gradient(135deg,#0f766e,#0891b2);box-shadow:0 5px 0 #0b4f4a" onclick="vtStartSession()">🔄 Otra ronda</button>
+        <button class="action-btn btn-home" onclick="vtOpenHome()">🧠 Ver mi progreso</button>
+        <button class="action-btn btn-home" onclick="showScreen('home-screen')">🏠 Menú principal</button>
+      </div>
+    </div>
   </div>
 
   <!-- ════════ PANTALLA: CIENCIAS — BLOQUES ════════ -->
@@ -2750,12 +3012,607 @@ function fcNav(dir) {
   renderFlashcard();
 }
 
+// ════════════════════════════════════════════════════════════
+//  VOCABULARIO UNIT 4 — "The worst weather!"
+//  Entrenador con repetición espaciada (Leitner)
+//
+//  Cada palabra: { e: inglés, s: español, x: ejemplo del libro,
+//                  a: [otras respuestas aceptadas] }
+//  Las capas van de lo que desbloquea todo (instrucciones)
+//  a lo específico del capítulo.
+// ════════════════════════════════════════════════════════════
+
+const VT_LAYERS = [
+  { id:'instr',   icon:'📋', name:'Instrucciones del libro',  desc:'Lo que dicen los enunciados. Si no las entiendes, no puedes hacer el ejercicio aunque sepas la materia.' },
+  { id:'weather', icon:'🌦️', name:'Clima y estaciones',       desc:'Vocabulary 1 · el tema central de la unidad' },
+  { id:'trip',    icon:'🎒', name:'Cosas para un viaje',      desc:'Vocabulary 2 · compound nouns' },
+  { id:'basic',   icon:'💬', name:'Palabras de los textos',   desc:'Las que el libro da por sabidas y nunca te enseña' },
+  { id:'gram',    icon:'🔤', name:'Palabras de gramática',    desc:'Para entender qué te pide cada ejercicio' },
+];
+
+const VOCAB_U4 = [
+  // ── 1. INSTRUCCIONES ──────────────────────────────────────
+  { l:'instr', e:'choose',        s:'elegir',                    x:'Choose the correct words to complete the text.' },
+  { l:'instr', e:'complete',      s:'completar',                 x:'Complete the sentences with the words in the box.' },
+  { l:'instr', e:'match',         s:'unir / emparejar',          x:'Match the adjectives with their comparative forms.' },
+  { l:'instr', e:'write',         s:'escribir',                  x:'Write the comparative form of the adjectives.' },
+  { l:'instr', e:'read',          s:'leer',                      x:'Read the tips for organising your bag.' },
+  { l:'instr', e:'listen',        s:'escuchar',                  x:'Listen again and choose the correct answers.' },
+  { l:'instr', e:'look at',       s:'mirar',                     x:'Look at the photos and the title.' },
+  { l:'instr', e:'tick',          s:'marcar con un ✓',           x:'Put a tick (✓) next to the two questions.' },
+  { l:'instr', e:'circle',        s:'encerrar en un círculo',    x:'Circle the correct option.' },
+  { l:'instr', e:'underline',     s:'subrayar',                  x:'Underline the correct word.' },
+  { l:'instr', e:'find',          s:'encontrar',                 x:'Find the differences.' },
+  { l:'instr', e:'rewrite',       s:'reescribir',                x:'Rewrite the sentences using too or also.' },
+  { l:'instr', e:'correct',       s:'correcto',                  x:'Choose the correct option.' },
+  { l:'instr', e:'box',           s:'el recuadro (con palabras)',x:'…with the words in the box.' },
+  { l:'instr', e:'brackets',      s:'paréntesis',                x:'…the adjectives in brackets.' },
+  { l:'instr', e:'sentence',      s:'oración / frase',           x:'Write complete sentences.' },
+  { l:'instr', e:'question',      s:'pregunta',                  x:'Complete the questions.' },
+  { l:'instr', e:'answer',        s:'respuesta',                 x:'Choose the correct answers.' },
+  { l:'instr', e:'short answers', s:'respuestas cortas',         x:'Then complete the short answers.' },
+  { l:'instr', e:'word',          s:'palabra',                   x:'Complete the words with the missing vowels.' },
+  { l:'instr', e:'text',          s:'texto',                     x:'Complete the text with the words in the box.' },
+  { l:'instr', e:'missing',       s:'que falta',                 x:'Complete the words with the missing vowels.' },
+  { l:'instr', e:'true',          s:'verdadero',                 x:'Are the sentences T (true) or F (false)?' },
+  { l:'instr', e:'false',         s:'falso',                     x:'Are the sentences T (true) or F (false)?' },
+  { l:'instr', e:'in pairs',      s:'en parejas',                x:'Work in pairs.' },
+  { l:'instr', e:'in groups',     s:'en grupos',                 x:'Work in groups.' },
+  { l:'instr', e:'again',         s:'otra vez',                  x:'Listen again and choose.' },
+  { l:'instr', e:'best',          s:'el mejor / la mejor',       x:'Choose the best answers.' },
+  { l:'instr', e:'spelling',      s:'ortografía / cómo se escribe', x:'Spelling of comparative adjectives.' },
+  { l:'instr', e:'form',          s:'forma',                     x:'Write the superlative form.' },
+  { l:'instr', e:'notes',         s:'apuntes',                   x:'Write short notes.' },
+  { l:'instr', e:'describe',      s:'describir',                 x:'Describe each season.' },
+  { l:'instr', e:'share',         s:'compartir',                 x:'Share your favourite kinds of weather.' },
+  { l:'instr', e:'ask and answer',s:'preguntar y responder',     x:'Ask and answer the questions.' },
+  { l:'instr', e:'put',           s:'poner',                     x:'Put a tick next to the questions.' },
+  { l:'instr', e:'each',          s:'cada',                      x:'…to describe each picture.' },
+  { l:'instr', e:'about',         s:'sobre / acerca de',         x:'Complete the country facts about Chile.' },
+
+  // ── 2. CLIMA Y ESTACIONES ─────────────────────────────────
+  { l:'weather', e:'weather',     s:'el clima / el tiempo',      x:"It's often −49°C in Antarctica." },
+  { l:'weather', e:'season',      s:'estación del año',          x:'There aren\'t four seasons in Ecuador.' },
+  { l:'weather', e:'spring',      s:'primavera',                 x:"In spring, it's sunny and warm." },
+  { l:'weather', e:'summer',      s:'verano',                    x:'November to March is summer.' },
+  { l:'weather', e:'autumn',      s:'otoño',                     x:'winter, spring, summer and autumn' },
+  { l:'weather', e:'winter',      s:'invierno',                  x:'Our winter is the dry season.' },
+  { l:'weather', e:'cold',        s:'frío',                      x:'…the coldest parts of the day.' },
+  { l:'weather', e:'cool',        s:'fresco',                    x:'In autumn, it\'s cool and windy.' },
+  { l:'weather', e:'warm',        s:'templado / tibio',          x:'warm → warmer → the warmest' },
+  { l:'weather', e:'hot',         s:'caluroso',                  x:'hot → hotter → the hottest' },
+  { l:'weather', e:'sunny',       s:'soleado',                   x:'sunny → sunnier → the sunniest' },
+  { l:'weather', e:'cloudy',      s:'nublado',                   x:"it's often cloudy" },
+  { l:'weather', e:'rainy',       s:'lluvioso',                  x:'November to March is the rainy season.' },
+  { l:'weather', e:'snowy',       s:'nevado / con nieve',        x:'In winter, it\'s snowy and cold.' },
+  { l:'weather', e:'windy',       s:'ventoso / con viento',      x:"it's very windy there" },
+  { l:'weather', e:'foggy',       s:'con neblina',               x:'fog → foggy' },
+  { l:'weather', e:'icy',         s:'helado / con hielo',        x:'ice → icy' },
+  { l:'weather', e:'frosty',      s:'con escarcha',              x:'the frosty season' },
+  { l:'weather', e:'freezing',    s:'helado (bajo cero)',        x:"It's freezing and it's very windy." },
+  { l:'weather', e:'dry',         s:'seco',                      x:'The Atacama Desert is very dry.' },
+  { l:'weather', e:'wet',         s:'húmedo / mojado',           x:'the wettest places in the world' },
+  { l:'weather', e:'sun',         s:'sol',                       x:'sun → sunny' },
+  { l:'weather', e:'cloud',       s:'nube',                      x:'cloud → cloudy' },
+  { l:'weather', e:'rain',        s:'lluvia',                    x:"It's light rain, so it's called April showers." },
+  { l:'weather', e:'snow',        s:'nieve',                     x:'It rains and snows a lot too.' },
+  { l:'weather', e:'wind',        s:'viento',                    x:'wind → windy' },
+  { l:'weather', e:'fog',         s:'niebla',                    x:'there can be fog at night' },
+  { l:'weather', e:'ice',         s:'hielo',                     x:'ice → icy' },
+  { l:'weather', e:'frost',       s:'escarcha',                  x:'Frost is very beautiful.' },
+  { l:'weather', e:'showers',     s:'chubascos',                 x:"it's called April showers" },
+  { l:'weather', e:'thunderstorm',s:'tormenta eléctrica',        x:'…there are hardly ever any thunderstorms.' },
+  { l:'weather', e:'temperature', s:'temperatura',               x:'The temperature needs to be 0°C or lower.' },
+  { l:'weather', e:'dry season',  s:'temporada seca',            x:'Our winter is the dry season.' },
+
+  // ── 3. COSAS PARA UN VIAJE (compound nouns) ───────────────
+  { l:'trip', e:'backpack',          s:'mochila',              x:'You must get a strong backpack.' },
+  { l:'trip', e:'suitcase',          s:'maleta',               x:'a large bag with four wheels' },
+  { l:'trip', e:'sleeping bag',      s:'saco de dormir',       x:'Have you got a good sleeping bag?' },
+  { l:'trip', e:'water bottle',      s:'botella de agua',      x:'Make sure that your water bottle is full.' },
+  { l:'trip', e:'sun cream',         s:'bloqueador solar',     x:'Put sun cream on your face.' },
+  { l:'trip', e:'waterproof jacket', s:'chaqueta impermeable', x:'A waterproof jacket is good for the rain.' },
+  { l:'trip', e:'beach towel',       s:'toalla de playa',      x:'something to dry myself with after swimming' },
+  { l:'trip', e:'phrase book',       s:'libro de frases',      x:"I'm looking for a kind of dictionary." },
+  { l:'trip', e:'guidebook',         s:'guía turística',       x:'…by looking at a good guidebook.' },
+  { l:'trip', e:'toothbrush',        s:'cepillo de dientes',   x:'my toothbrush, toothpaste and hairbrush' },
+  { l:'trip', e:'toothpaste',        s:'pasta de dientes',     x:'my toothbrush, toothpaste and hairbrush' },
+  { l:'trip', e:'hairbrush',         s:'cepillo de pelo',      x:'my toothbrush, toothpaste and hairbrush' },
+  { l:'trip', e:'wash bag',          s:'neceser',              x:'something to put my toothbrush in' },
+  { l:'trip', e:'penknife',          s:'cortaplumas',          x:'I need to cut some fruit.' },
+  { l:'trip', e:'boots',             s:'botas',                x:'backpack, boots, mobile phone, penknife' },
+  { l:'trip', e:'mobile phone',      s:'celular',              x:'You can\'t use your phone during class.', a:['phone','cellphone','mobile'] },
+  { l:'trip', e:'pocket',            s:'bolsillo',             x:'Keep your keys in a pocket.' },
+  { l:'trip', e:'keys',              s:'llaves',               x:"It's a good idea to keep your keys in a pocket." },
+
+  // ── 4. PALABRAS DE LOS TEXTOS ─────────────────────────────
+  { l:'basic', e:'bring',       s:'traer',                  x:'…so I have to bring one to sleep in.' },
+  { l:'basic', e:'take',        s:'llevar (a otro lugar)',  x:'Things to take on a trip.' },
+  { l:'basic', e:'carry',       s:'cargar / llevar encima', x:"It's very easy to carry." },
+  { l:'basic', e:'borrow',      s:'pedir prestado',         x:'You can borrow mine if you like.' },
+  { l:'basic', e:'pack',        s:'empacar',                x:"Don't pack it with too many things." },
+  { l:'basic', e:'buy',         s:'comprar',                x:"Don't buy the cheapest one." },
+  { l:'basic', e:'get',         s:'conseguir',              x:'You must get a strong backpack.' },
+  { l:'basic', e:'book',        s:'reservar',               x:'You must book somewhere quiet to camp.' },
+  { l:'basic', e:'need',        s:'necesitar',              x:'What do these people need?' },
+  { l:'basic', e:'wear',        s:'usar (ropa)',            x:'You must wear a uniform to school.' },
+  { l:'basic', e:'leave',       s:'dejar',                  x:"You can't leave your clothes on the floor." },
+  { l:'basic', e:'stay',        s:'quedarse',               x:"I'm staying at Marco's house." },
+  { l:'basic', e:'size',        s:'tamaño',                 x:"It's important to choose the right size." },
+  { l:'basic', e:'heavy',       s:'pesado',                 x:"…make sure it isn't too heavy." },
+  { l:'basic', e:'cheap',       s:'barato',                 x:"Don't buy the cheapest one." },
+  { l:'basic', e:'expensive',   s:'caro',                   x:'the most expensive city in the world' },
+  { l:'basic', e:'comfortable', s:'cómodo',                 x:'Your backpack must be comfortable.' },
+  { l:'basic', e:'practical',   s:'práctico',               x:"The trendiest bags aren't always the most practical." },
+  { l:'basic', e:'trendy',      s:'a la moda',              x:'The trendiest bags are more expensive too.' },
+  { l:'basic', e:'views',       s:'vistas',                 x:'The views are amazing.' },
+  { l:'basic', e:'amazing',     s:'increíble',              x:'the most amazing buildings' },
+  { l:'basic', e:'hungry',      s:'con hambre',             x:"We aren't always hungry." },
+  { l:'basic', e:'thin',        s:'delgado',                x:'They say we are thinner.' },
+  { l:'basic', e:'high',        s:'alto (altura)',          x:'one of the highest cities in the world' },
+  { l:'basic', e:'tall',        s:'alto (persona/edificio)',x:'Who is the tallest in your class?' },
+  { l:'basic', e:'quick',       s:'rápido',                 x:'The bus is quicker than the cable car.', a:['fast'] },
+  { l:'basic', e:'slow',        s:'lento',                  x:'The bus is slower than the cable car.' },
+  { l:'basic', e:'allowed',     s:'permitido',              x:'No chewing-gum is allowed.' },
+  { l:'basic', e:'prohibited',  s:'prohibido',              x:'Removing natural items is prohibited!' },
+  { l:'basic', e:'rules',       s:'reglas',                 x:"Don't forget these rules." },
+  { l:'basic', e:'quiet',       s:'callado / en silencio',  x:'Please be quiet.' },
+  { l:'basic', e:'noise',       s:'ruido',                  x:"We can't make a noise." },
+  { l:'basic', e:'safe',        s:'seguro (sin peligro)',   x:"It's safe from natural disasters." },
+  { l:'basic', e:'dangerous',   s:'peligroso',              x:'Driving is more dangerous than flying.' },
+  { l:'basic', e:'difficult',   s:'difícil',                x:'one of the most difficult places to reach' },
+  { l:'basic', e:'easy',        s:'fácil',                  x:"It's very easy to carry." },
+  { l:'basic', e:'cable car',   s:'teleférico',             x:'The fastest way is by cable car.' },
+  { l:'basic', e:'cousins',     s:'primos',                 x:'When my cousins visit…' },
+  { l:'basic', e:'feel',        s:'sentirse',               x:'…they often feel terrible at first.' },
+  { l:'basic', e:'better',      s:'mejor (que)',            x:'After a few days, they feel better.' },
+  { l:'basic', e:'worse',       s:'peor',                   x:'bad → worse → the worst' },
+  { l:'basic', e:'above',       s:'sobre / por encima de',  x:'3,640 metres above the sea' },
+  { l:'basic', e:'often',       s:'a menudo',               x:'It often rains in April.' },
+  { l:'basic', e:'hardly ever', s:'casi nunca',             x:'…there are hardly ever any thunderstorms.' },
+  { l:'basic', e:'place',       s:'lugar',                  x:'Living in extreme places.' },
+  { l:'basic', e:'world',       s:'mundo',                  x:'the driest place in the world' },
+  { l:'basic', e:'country',     s:'país',                   x:'the greenest country in the world' },
+  { l:'basic', e:'city',        s:'ciudad',                 x:'one of the highest cities in the world' },
+  { l:'basic', e:'mountain',    s:'montaña',                x:'Chacaltaya Mountain isn\'t far by car.' },
+  { l:'basic', e:'river',       s:'río',                    x:'The Amazon River is one of the seven wonders.' },
+  { l:'basic', e:'fire',        s:'fuego',                  x:'You mustn\'t make a fire in the park.' },
+  { l:'basic', e:'insects',     s:'insectos',               x:'Dangerous snakes and insects are on the ground.' },
+  { l:'basic', e:'spiders',     s:'arañas',                 x:'Dangerous snakes and spiders.' },
+
+  // ── 5. PALABRAS DE GRAMÁTICA ──────────────────────────────
+  { l:'gram', e:'adjective',     s:'adjetivo',                  x:'Write the adjectives for the weather nouns.' },
+  { l:'gram', e:'comparative',   s:'comparativo (más… que)',    x:'Match the adjectives with their comparative forms.' },
+  { l:'gram', e:'superlative',   s:'superlativo (el más…)',     x:'Write the superlative form.' },
+  { l:'gram', e:'than',          s:'que (en comparaciones)',    x:'Mount Everest is higher than K2.' },
+  { l:'gram', e:'obligation',    s:'obligación',                x:'Are they expressing obligation, permission or prohibition?' },
+  { l:'gram', e:'permission',    s:'permiso',                   x:'You can play loud music at home. → permission' },
+  { l:'gram', e:'prohibition',   s:'prohibición',               x:"You mustn't take photos. → prohibition" },
+  { l:'gram', e:'compound noun', s:'palabra compuesta',         x:'Write the compound nouns next to the picture.' },
+  { l:'gram', e:'also',          s:'también (antes del verbo)', x:'You can also take some fun things.' },
+  { l:'gram', e:'too',           s:'también (al final)',        x:'You can take some fun things too.' },
+  { l:'gram', e:'must',          s:'deber (obligación)',        x:'She must study today.' },
+  { l:"gram", e:"mustn't",       s:'no deber / estar prohibido',x:"They mustn't be late." },
+  { l:'gram', e:'can',           s:'poder',                     x:'You can take photos.' },
+  { l:"gram", e:"can't",         s:'no poder',                  x:"We can't make a noise." },
+  { l:'gram', e:'irregular',     s:'irregular',                 x:'Irregular adjectives: good → better → the best' },
+  { l:'gram', e:'vowel',         s:'vocal (a, e, i, o, u)',     x:'Complete the words with the correct vowels.' },
+  { l:'gram', e:'syllable',      s:'sílaba',                    x:'For one syllable adjectives, add -er.' },
+];
+
+// ── Parámetros del algoritmo ────────────────────────────────
+const VT_KEY  = 'milla_vocab_u4_v1';
+const VT_MIN  = 60 * 1000, VT_DAY = 24 * 60 * VT_MIN;
+// Nivel 0 = recién vista · nivel 6 = dominada
+const VT_INTERVALS = [1*VT_MIN, 10*VT_MIN, 1*VT_DAY, 3*VT_DAY, 7*VT_DAY, 16*VT_DAY, 35*VT_DAY];
+const VT_MAX_LVL   = VT_INTERVALS.length - 1;
+const VT_KNOWN_LVL = 3;      // desde aquí se considera "aprendida"
+const VT_NEW_MAX   = 10;     // palabras nuevas por sesión
+const VT_LEN       = 12;     // largo objetivo de la sesión
+const VT_THINK_MS  = 1300;   // freno anti-impulso antes de habilitar opciones
+
+let vtState   = vtLoad();
+let vtQueue   = [], vtIdx = 0, vtAnswered = false;
+let vtHintUsed = false, vtRetries = {}, vtThinkTimer = null;
+let vtSes = { ok:0, almost:0, fail:0, hard:[] };
+
+function vtLoad() {
+  try { return JSON.parse(localStorage.getItem(VT_KEY)) || {}; }
+  catch (e) { return {}; }
+}
+function vtSave() {
+  try { localStorage.setItem(VT_KEY, JSON.stringify(vtState)); }
+  catch (e) { /* modo privado o sin espacio: la sesión sigue funcionando igual */ }
+}
+
+function vtShuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// ── Estadísticas ────────────────────────────────────────────
+function vtStats(items) {
+  const now = Date.now();
+  let due = 0, fresh = 0, known = 0;
+  items.forEach(it => {
+    const st = vtState[it.e];
+    if (!st)                   fresh++;
+    else {
+      if (st.due <= now)       due++;
+      if (st.lvl >= VT_KNOWN_LVL) known++;
+    }
+  });
+  return { due, fresh, known, total: items.length };
+}
+
+// ── Cola de la sesión ───────────────────────────────────────
+function vtBuildQueue() {
+  const now = Date.now();
+  const due = [], fresh = [];
+  VOCAB_U4.forEach(it => {
+    const st = vtState[it.e];
+    if (!st)             fresh.push(it);
+    else if (st.due<=now) due.push(it);
+  });
+  due.sort((a, b) => vtState[a.e].due - vtState[b.e].due);   // las más atrasadas primero
+  vtShuffle(fresh);
+
+  const q = due.slice(0, VT_LEN);
+  const room = Math.min(VT_LEN - q.length, VT_NEW_MAX);
+  if (room > 0) q.push(...fresh.slice(0, room));
+  return vtShuffle(q);
+}
+
+// ── Qué tipo de ejercicio toca según el nivel ───────────────
+//  0 → reconocer (inglés → español)
+//  1 → producir con opciones (español → inglés)
+//  2 → completar letras
+//  3+ → escribir completa
+function vtModeFor(it) {
+  const lvl = vtState[it.e] ? vtState[it.e].lvl : -1;
+  if (lvl < 0) return 'recognise';
+  if (lvl === 0) return 'recognise';
+  if (lvl === 1) return 'produce';
+  if (lvl === 2) return 'fill';
+  return 'write';
+}
+
+const VT_MODE_NAME = {
+  recognise:'Reconocer', produce:'Elegir en inglés',
+  fill:'Completar letras', write:'Escribir'
+};
+
+// ── Normalización y tolerancia ortográfica ──────────────────
+function vtNorm(s) {
+  return (s || '').toLowerCase().trim()
+    .normalize('NFD').replace(/[̀-ͯ]/g, '')   // saca tildes
+    .replace(/[’´`]/g, "'")                             // apóstrofes raros → '
+    .replace(/[.!?]+$/, '')
+    .replace(/\s+/g, ' ');
+}
+
+function vtDistance(a, b) {
+  const m = a.length, n = b.length;
+  let prev = Array.from({ length: n + 1 }, (_, j) => j);
+  for (let i = 1; i <= m; i++) {
+    const cur = [i];
+    for (let j = 1; j <= n; j++) {
+      cur[j] = Math.min(
+        prev[j] + 1, cur[j - 1] + 1,
+        prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+      );
+    }
+    prev = cur;
+  }
+  return prev[n];
+}
+
+// 'ok' | 'almost' | 'fail'
+function vtGrade(typed, it) {
+  const t = vtNorm(typed);
+  if (!t) return 'fail';
+  const valid = [it.e].concat(it.a || []).map(vtNorm);
+  if (valid.includes(t)) return 'ok';
+  // Millaray tiene la ortografía en percentil 15: una letra de diferencia
+  // no puede costarle la palabra, pero sí se le muestra la escritura correcta.
+  for (const v of valid) {
+    if (v.length >= 4 && vtDistance(t, v) === 1) return 'almost';
+  }
+  return 'fail';
+}
+
+// Enmascara vocales dejando siempre la primera letra de cada palabra
+function vtMask(word) {
+  return word.split(' ').map(w => {
+    if (w.length < 3) return w;
+    let out = w[0], masked = false;
+    for (let i = 1; i < w.length; i++) {
+      if ('aeiou'.includes(w[i].toLowerCase())) { out += '_'; masked = true; }
+      else out += w[i];
+    }
+    if (!masked) out = w.slice(0, -1) + '_';
+    return out;
+  }).join(' ');
+}
+
+// ── Pantalla home del entrenador ────────────────────────────
+function vtOpenHome() {
+  const st = vtStats(VOCAB_U4);
+  document.getElementById('vt-stat-due').textContent   = st.due;
+  document.getElementById('vt-stat-new').textContent   = st.fresh;
+  document.getElementById('vt-stat-known').textContent = st.known;
+
+  const btn = document.getElementById('vt-start-btn');
+  const nada = st.due === 0 && st.fresh === 0;
+  btn.disabled = nada;
+  btn.textContent = nada
+    ? '✅ Todo repasado — vuelve mañana'
+    : (st.due > 0 ? `🎯 Repasar (${Math.min(st.due + st.fresh, VT_LEN)} palabras)` : '🎯 Empezar repaso');
+
+  document.getElementById('vt-layers-wrap').innerHTML = VT_LAYERS.map(L => {
+    const items = VOCAB_U4.filter(i => i.l === L.id);
+    const s = vtStats(items);
+    const pct = Math.round((s.known / s.total) * 100);
+    return `
+      <div class="vt-layer">
+        <span class="vt-l-icon">${L.icon}</span>
+        <div class="vt-l-body">
+          <div class="vt-l-name">${L.name}</div>
+          <div class="vt-l-desc">${s.known} de ${s.total} aprendidas · ${L.desc}</div>
+          <div class="vt-bar"><div class="vt-bar-fill" style="width:${pct}%"></div></div>
+        </div>
+        <span class="vt-l-pct">${pct}%</span>
+      </div>`;
+  }).join('');
+
+  showScreen('vt-home-screen');
+}
+
+function vtRefreshEntryPill() {
+  const pill = document.getElementById('vt-entry-pill');
+  if (!pill) return;
+  const s = vtStats(VOCAB_U4);
+  pill.textContent = s.due > 0
+    ? `${s.due} para repasar hoy`
+    : (s.known === s.total ? '¡Todas aprendidas! 🏆' : `${s.known}/${s.total} aprendidas`);
+}
+
+// ── Sesión ──────────────────────────────────────────────────
+function vtStartSession() {
+  vtQueue = vtBuildQueue();
+  if (!vtQueue.length) { vtOpenHome(); return; }
+  vtIdx = 0; vtRetries = {};
+  vtSes = { ok:0, almost:0, fail:0, hard:[] };
+  showScreen('vt-session-screen');
+  vtRender();
+}
+
+function vtConfirmExit() {
+  if (confirm('¿Salir del repaso? Lo que ya respondiste queda guardado.')) vtOpenHome();
+}
+
+function vtRender() {
+  clearTimeout(vtThinkTimer);
+  const it   = vtQueue[vtIdx];
+  const mode = vtModeFor(it);
+  vtAnswered = false; vtHintUsed = false;
+
+  document.getElementById('vt-prog-text').textContent = `${vtIdx + 1} de ${vtQueue.length}`;
+  document.getElementById('vt-mode-pill').textContent = VT_MODE_NAME[mode];
+  document.getElementById('vt-prog-fill').style.width = `${(vtIdx / vtQueue.length) * 100}%`;
+
+  const fb = document.getElementById('vt-feedback');
+  fb.className = ''; fb.innerHTML = '';
+  document.getElementById('vt-next-btn').style.display = 'none';
+  document.getElementById('vt-example').style.display  = 'none';
+  document.getElementById('vt-subprompt').textContent  = '';
+
+  const opts  = document.getElementById('vt-options');
+  const write = document.getElementById('vt-write-wrap');
+  const think = document.getElementById('vt-think');
+  opts.innerHTML = ''; write.className = ''; think.className = '';
+
+  const inst   = document.getElementById('vt-instruction');
+  const prompt = document.getElementById('vt-prompt');
+
+  if (mode === 'recognise' || mode === 'produce') {
+    const askEn = mode === 'recognise';
+    inst.textContent   = askEn ? '¿Qué significa en español?' : '¿Cómo se dice en inglés?';
+    prompt.textContent = askEn ? it.e : it.s;
+
+    const correct = askEn ? it.s : it.e;
+    const pool = VOCAB_U4.filter(o => o.e !== it.e && o.l === it.l);
+    const wider = VOCAB_U4.filter(o => o.e !== it.e);
+    const source = pool.length >= 3 ? pool : wider;
+    const seen = new Set([vtNorm(correct)]);
+    const distractors = [];
+    for (const o of vtShuffle(source.slice())) {
+      const v = askEn ? o.s : o.e;
+      if (seen.has(vtNorm(v))) continue;
+      seen.add(vtNorm(v)); distractors.push(v);
+      if (distractors.length === 3) break;
+    }
+
+    const all = vtShuffle([correct, ...distractors]);
+    opts.innerHTML = all.map(v =>
+      `<button class="vt-opt" onclick="vtPick(this, ${v === correct})">${v}</button>`
+    ).join('');
+
+    // Freno anti-impulso: no puede tocar nada hasta que pase el tiempo de lectura
+    opts.classList.add('locked');
+    think.className = 'on';
+    const fill = document.getElementById('vt-think-fill');
+    fill.style.transition = 'none'; fill.style.width = '0%';
+    requestAnimationFrame(() => {
+      fill.style.transition = `width ${VT_THINK_MS}ms linear`;
+      fill.style.width = '100%';
+    });
+    vtThinkTimer = setTimeout(() => {
+      opts.classList.remove('locked');
+      think.className = '';
+    }, VT_THINK_MS);
+
+  } else {
+    inst.textContent   = mode === 'fill' ? 'Completa las letras que faltan' : 'Escríbela en inglés';
+    prompt.textContent = it.s;
+    if (mode === 'fill') {
+      document.getElementById('vt-subprompt').textContent = vtMask(it.e);
+    }
+    write.className = 'on';
+    const inp = document.getElementById('vt-input');
+    inp.value = ''; inp.className = ''; inp.disabled = false;
+    document.getElementById('vt-check-btn').style.display = 'block';
+    document.getElementById('vt-hint-btn').style.display  = 'inline';
+    setTimeout(() => inp.focus(), 80);
+  }
+}
+
+function vtShowHint() {
+  const it = vtQueue[vtIdx];
+  vtHintUsed = true;
+  document.getElementById('vt-subprompt').textContent = vtMask(it.e);
+  document.getElementById('vt-hint-btn').style.display = 'none';
+}
+
+function vtPick(btn, isCorrect) {
+  if (vtAnswered) return;
+  vtAnswered = true;
+  const it = vtQueue[vtIdx];
+  document.querySelectorAll('#vt-options .vt-opt').forEach(b => {
+    b.disabled = true;
+    if (b === btn) b.classList.add(isCorrect ? 'correct' : 'wrong');
+  });
+  if (!isCorrect) {
+    const mode = vtModeFor(it);
+    const good = mode === 'recognise' ? it.s : it.e;
+    document.querySelectorAll('#vt-options .vt-opt').forEach(b => {
+      if (vtNorm(b.textContent) === vtNorm(good)) b.classList.add('correct');
+    });
+  }
+  vtResolve(isCorrect ? 'ok' : 'fail');
+}
+
+function vtCheckWritten() {
+  if (vtAnswered) return;
+  const it    = vtQueue[vtIdx];
+  const inp   = document.getElementById('vt-input');
+  const grade = vtGrade(inp.value, it);
+  vtAnswered  = true;
+  inp.disabled = true;
+  inp.classList.add(grade === 'fail' ? 'wrong' : 'correct');
+  document.getElementById('vt-check-btn').style.display = 'none';
+  document.getElementById('vt-hint-btn').style.display  = 'none';
+  vtResolve(grade);
+}
+
+// Aplica el resultado al algoritmo y pinta el feedback
+function vtResolve(grade) {
+  const it  = vtQueue[vtIdx];
+  const cur = vtState[it.e] || { lvl: 0, right: 0, wrong: 0 };
+  const now = Date.now();
+  let lvl = cur.lvl;
+
+  if (grade === 'ok') {
+    // Si usó pista, consolida en el mismo nivel en vez de subir
+    lvl = vtHintUsed ? lvl : Math.min(VT_MAX_LVL, lvl + 1);
+    cur.right = (cur.right || 0) + 1;
+    vtSes.ok++;
+    totalPts += 3; updateHdrScore();
+  } else if (grade === 'almost') {
+    cur.right = (cur.right || 0) + 1;
+    vtSes.almost++;
+    totalPts += 1; updateHdrScore();
+  } else {
+    lvl = Math.max(0, lvl - 2);
+    cur.wrong = (cur.wrong || 0) + 1;
+    vtSes.fail++;
+    if (!vtSes.hard.includes(it.e)) vtSes.hard.push(it.e);
+  }
+
+  vtState[it.e] = { lvl, due: now + VT_INTERVALS[lvl], right: cur.right || 0, wrong: cur.wrong || 0 };
+  vtSave();
+
+  // Si falló, la vuelve a ver antes de terminar la sesión (una sola vez)
+  if (grade === 'fail' && (vtRetries[it.e] || 0) < 1) {
+    vtRetries[it.e] = 1;
+    vtQueue.push(it);
+  }
+
+  const fb = document.getElementById('vt-feedback');
+  if (grade === 'ok') {
+    fb.className = 'on ok';
+    fb.innerHTML = `<span class="vt-fb-answer">✅ ${it.e} = ${it.s}</span>`;
+  } else if (grade === 'almost') {
+    fb.className = 'on almost';
+    fb.innerHTML = `<span class="vt-fb-answer">✍️ Casi: se escribe <u>${it.e}</u></span>
+                    <span class="vt-fb-note">La idea la tenías. Fíjate bien en cómo se escribe.</span>`;
+  } else {
+    fb.className = 'on fail';
+    fb.innerHTML = `<span class="vt-fb-answer">${it.e} = ${it.s}</span>
+                    <span class="vt-fb-note">Tranquila — esta te la vuelvo a mostrar en un rato.</span>`;
+  }
+  if (it.x) {
+    const ex = document.getElementById('vt-example');
+    ex.innerHTML = `📖 <em>${it.x}</em>`;
+    ex.style.display = 'block';
+  }
+  const nb = document.getElementById('vt-next-btn');
+  nb.style.display = 'block';
+  nb.textContent = (vtIdx + 1 >= vtQueue.length) ? 'Ver resultado →' : 'Siguiente →';
+}
+
+function vtNext() {
+  vtIdx++;
+  if (vtIdx >= vtQueue.length) vtFinish();
+  else vtRender();
+}
+
+function vtFinish() {
+  const total = vtSes.ok + vtSes.almost + vtSes.fail;
+  const pct   = total ? Math.round(((vtSes.ok + vtSes.almost) / total) * 100) : 0;
+  const st    = vtStats(VOCAB_U4);
+
+  document.getElementById('vt-res-figure').textContent = pct >= 85 ? '🏆' : pct >= 60 ? '🌟' : '💪';
+  document.getElementById('vt-res-title').textContent  =
+    pct >= 85 ? '¡Excelente, Millaray!' : pct >= 60 ? '¡Buen trabajo!' : '¡Vas avanzando!';
+  document.getElementById('vt-res-tagline').textContent =
+    vtSes.fail === 0
+      ? 'No fallaste ninguna. Las que repasaste hoy vuelven en unos días para que no se te olviden.'
+      : 'Las que te costaron vuelven pronto. Así es como se quedan en la memoria.';
+
+  let rows = `
+    <div class="vt-res-row"><span>✅ Correctas</span><b>${vtSes.ok}</b></div>
+    ${vtSes.almost ? `<div class="vt-res-row"><span>✍️ Casi (ortografía)</span><b>${vtSes.almost}</b></div>` : ''}
+    ${vtSes.fail   ? `<div class="vt-res-row"><span>❌ Falladas</span><b>${vtSes.fail}</b></div>` : ''}
+    <div class="vt-res-row"><span>🧠 Aprendidas en total</span><b>${st.known} / ${st.total}</b></div>`;
+  if (vtSes.hard.length) {
+    rows += `<div class="vt-res-row vt-res-hard"><span>Para mirar de nuevo</span><b>${vtSes.hard.slice(0, 6).join(', ')}</b></div>`;
+  }
+  document.getElementById('vt-res-rows').innerHTML = rows;
+
+  vtRefreshEntryPill();
+  showScreen('vt-result-screen');
+}
+
+// Enter para comprobar / avanzar sin tocar la pantalla
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  if (!document.getElementById('vt-session-screen').classList.contains('active')) return;
+  e.preventDefault();
+  if (vtAnswered) vtNext();
+  else if (document.getElementById('vt-write-wrap').classList.contains('on')) vtCheckWritten();
+});
+
 // ════════════════════════════════════════
 //  INIT
 // ════════════════════════════════════════
 updateHdrScore();
 renderEngBlocks();
 renderSciBlocks();
+vtRefreshEntryPill();
 </script>
 </body>
 </html>
