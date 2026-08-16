@@ -38,6 +38,57 @@ Las preguntas se generan dinámicamente. Si el contenido nuevo incluye
 un tipo de operación no cubierto, agregar un nuevo generador o ampliar
 los templates existentes en la función correspondiente.
 
+## Entrenador de vocabulario (repetición espaciada) — Unit 4
+
+Motor aparte del banco de preguntas, en el mismo `index.html`. Prefijo `vt-` / `VT_`
+en CSS, IDs y funciones. Pantallas: `vt-home-screen`, `vt-session-screen`,
+`vt-result-screen`. Se entra desde el botón `.vt-entry` en `eng-blocks-screen`.
+
+### Por qué existe
+Millaray tiene (evaluación psicopedagógica, abril 2026) **memoria/atención p15,
+reflexividad p1 y ortografía p15**. Eso manda el diseño:
+
+- **Reflexividad p1 → freno anti-impulso.** Las opciones nacen con la clase
+  `locked` y sólo se habilitan tras `VT_THINK_MS` (1,3 s). No borrar esto: la
+  selección múltiple rápida premia justo su patrón de falla.
+- **Ortografía p15 → tolerancia.** `vtGrade()` acepta distancia de edición 1
+  como `'almost'`: cuenta como acierto pero no sube de nivel y le muestra la
+  escritura correcta. Nunca endurecer a comparación exacta.
+- **Memoria p15 → repetición espaciada real** con persistencia. Sin
+  `localStorage` el motor no sirve de nada.
+
+### Datos
+```js
+{ l:'instr', e:'choose', s:'elegir', x:'Choose the correct words.', a:['pick'] }
+// l = capa (VT_LAYERS) · e = inglés · s = español
+// x = ejemplo real del libro (opcional) · a = otras respuestas aceptadas (opcional)
+```
+
+Capas en `VT_LAYERS`: `instr` (instrucciones del libro), `weather`, `trip`,
+`basic` (palabras que el libro da por sabidas), `gram`.
+
+**La capa `instr` es la más importante y la que suele olvidarse.** Millaray no
+sabía qué era *choose*: sin el metalenguaje del enunciado no puede resolver el
+ejercicio aunque domine la materia. Al agregar una unidad nueva, incluir siempre
+sus verbos de instrucción.
+
+### Algoritmo
+Leitner de 7 niveles (`VT_INTERVALS`, de 1 min a 35 días). Acierto sube un nivel;
+fallo baja dos y la palabra se reencola una vez dentro de la misma sesión;
+usar pista mantiene el nivel. Se considera "aprendida" desde `VT_KNOWN_LVL` (3).
+El modo de ejercicio sale del nivel (`vtModeFor`): reconocer → elegir en inglés →
+completar letras → escribir completa.
+
+Estado en `localStorage['milla_vocab_u4_v1']` como
+`{ palabra: {lvl, due, right, wrong} }`. **Si cambias la forma del estado, sube la
+versión de la clave** — si no, los datos viejos rompen el motor.
+
+### Para agregar otra unidad
+Duplicar el patrón con su propia clave de `localStorage` y su propio array, o
+añadir un campo `u:` (unidad) a los items y filtrar por él. No mezclar unidades
+en el mismo mazo sin un filtro: la sesión debe poder acotarse a lo que entra en
+la prueba.
+
 ## Materias disponibles para activar (actualmente "Próximamente")
 - Lenguaje (`card-lang`) — onclick apunta a `showComingSoon('lang')`
 - Ciencias (`card-sci`) — onclick apunta a `showComingSoon('sci')`
