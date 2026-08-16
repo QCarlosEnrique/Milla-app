@@ -876,6 +876,124 @@
     }
     .vt-res-row b { font-weight: 900; }
     .vt-res-hard { background: #fff4d6; }
+
+    /* ════════════════════════════════════════════════
+       SENTENCE BUILDER — armar oraciones (Unit 4)
+       ════════════════════════════════════════════════ */
+    .sb-entry {
+      width: 100%; text-align: left; border: none; cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg,#b45309,#ea580c);
+      color: #fff; border-radius: 20px; padding: 16px 18px;
+      box-shadow: 0 6px 0 #7c3d06; margin-bottom: 18px;
+      display: flex; align-items: center; gap: 14px;
+      transition: transform .1s, box-shadow .1s;
+    }
+    .sb-entry:active { transform: translateY(4px); box-shadow: 0 2px 0 #7c3d06; }
+    .sb-entry .vt-e-icon { font-size: 2rem; flex-shrink: 0; }
+
+    .sb-hero {
+      background: linear-gradient(135deg,#b45309,#ea580c); color: #fff;
+      border-radius: 22px; padding: 20px; margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(180,83,9,.28);
+    }
+    .sb-hero h3 { font-size: clamp(1.1rem,4.6vw,1.4rem); margin-bottom: 4px; }
+    .sb-hero p  { font-size: .86rem; opacity: .93; line-height: 1.45; }
+
+    .sb-pat {
+      width: 100%; text-align: left; border: none; cursor: pointer;
+      font-family: 'Nunito', sans-serif; background: #fff;
+      border-radius: 16px; padding: 13px 15px; margin-bottom: 10px;
+      box-shadow: 0 3px 12px rgba(0,0,0,.06);
+      display: flex; align-items: center; gap: 12px;
+      transition: transform .1s;
+    }
+    .sb-pat:active { transform: scale(.985); }
+    .sb-pat .sb-p-icon { font-size: 1.5rem; flex-shrink: 0; }
+    .sb-pat .sb-p-body { flex: 1; min-width: 0; }
+    .sb-pat .sb-p-name { font-weight: 800; font-size: .95rem; color: #333; }
+    .sb-pat .sb-p-desc { font-size: .78rem; color: #999; margin-top: 1px; }
+    .sb-pat .sb-p-pct  { font-weight: 900; font-size: .9rem; color: #b45309; flex-shrink: 0; }
+    .sb-bar { height: 7px; background: #eee; border-radius: 50px; overflow: hidden; margin-top: 7px; }
+    .sb-bar-fill { height: 100%; background: linear-gradient(90deg,#b45309,#f59e0b); transition: width .4s; }
+
+    /* — Sesión — */
+    #sb-top { margin-bottom: 14px; }
+    #sb-label { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
+    #sb-label button {
+      background: rgba(180,83,9,.12); border: none; border-radius: 50px;
+      padding: 5px 13px; font-size: .78rem; font-weight: 800; color: #b45309;
+      cursor: pointer; font-family: 'Nunito', sans-serif;
+    }
+    #sb-prog-text { font-size: .8rem; color: #888; font-weight: 700; }
+    #sb-pat-pill { background: #b45309; color: #fff; border-radius: 50px; padding: 3px 11px; font-size: .7rem; font-weight: 800; }
+    #sb-prog-track { height: 9px; background: #e6e6ef; border-radius: 50px; overflow: hidden; }
+    #sb-prog-fill  { height: 100%; background: linear-gradient(90deg,#b45309,#f59e0b); width: 0%; transition: width .3s; }
+
+    #sb-task {
+      background: #fff; border-radius: 20px; padding: 16px 18px; margin-bottom: 12px;
+      box-shadow: 0 5px 18px rgba(0,0,0,.07); text-align: center;
+    }
+    #sb-task-label { font-size: .74rem; color: #999; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 7px; }
+    #sb-task-es { font-size: clamp(1.05rem,4.4vw,1.3rem); font-weight: 800; color: #2c2c3e; line-height: 1.35; }
+
+    /* Zona donde arma la oración */
+    #sb-slot {
+      min-height: 78px; background: #fff; border: 3px dashed #d8d8e6;
+      border-radius: 18px; padding: 12px; margin-bottom: 12px;
+      display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start;
+      transition: border-color .2s, background .2s;
+    }
+    #sb-slot.filled  { border-style: solid; border-color: #f59e0b; }
+    #sb-slot.ok      { border-style: solid; border-color: var(--green); background: #eefdf5; }
+    #sb-slot.bad     { border-style: solid; border-color: var(--red);   background: #fff2f2; }
+    #sb-slot-empty {
+      color: #b9b9c9; font-size: .86rem; font-weight: 700;
+      width: 100%; text-align: center; align-self: center; padding: 14px 0;
+    }
+
+    #sb-bank { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; justify-content: center; }
+
+    .sb-tile {
+      border: none; cursor: pointer; font-family: 'Nunito', sans-serif;
+      background: #fff; border: 2px solid #e0e0ee; color: #2c2c3e;
+      border-radius: 12px; padding: 11px 14px;
+      font-size: clamp(.92rem,3.7vw,1.05rem); font-weight: 800;
+      box-shadow: 0 3px 0 #d5d5e4; transition: transform .08s, box-shadow .08s;
+    }
+    .sb-tile:active { transform: translateY(2px); box-shadow: 0 1px 0 #d5d5e4; }
+    .sb-tile.placed { background: #fff7ed; border-color: #f59e0b; box-shadow: 0 3px 0 #e3a008; }
+    .sb-tile.locked { pointer-events: none; opacity: .75; }
+    .sb-tile.wrong-pos { background: #ffe0e0; border-color: var(--red); box-shadow: 0 3px 0 #c0392b; }
+
+    .sb-actions { display: flex; gap: 9px; margin-bottom: 12px; }
+    .sb-actions button {
+      flex: 1; border: none; cursor: pointer; font-family: 'Nunito', sans-serif;
+      border-radius: 14px; padding: 12px; font-size: .9rem; font-weight: 800;
+      transition: transform .1s, box-shadow .1s;
+    }
+    #sb-undo  { background: #ececf5; color: #666; box-shadow: 0 4px 0 #d2d2e0; }
+    #sb-hint  { background: #fff4d6; color: #8a6100; box-shadow: 0 4px 0 #e6cf9a; }
+    #sb-check { background: linear-gradient(135deg,#b45309,#ea580c); color: #fff; box-shadow: 0 4px 0 #7c3d06; flex: 1.4; }
+    .sb-actions button:active { transform: translateY(3px); box-shadow: 0 1px 0 #d2d2e0; }
+    .sb-actions button:disabled { opacity: .45; cursor: default; }
+
+    #sb-feedback { display: none; border-radius: 16px; padding: 14px 16px; font-size: .92rem; line-height: 1.5; }
+    #sb-feedback.on { display: block; }
+    #sb-feedback.ok   { background: #d4f8e8; color: #1a6a3a; }
+    #sb-feedback.bad  { background: #ffe0e0; color: #900; }
+    .sb-fb-sentence { font-size: 1.1rem; font-weight: 900; display: block; margin-bottom: 6px; }
+    .sb-fb-rule {
+      display: block; margin-top: 8px; padding-top: 8px;
+      border-top: 1px solid rgba(0,0,0,.1); font-weight: 600; font-size: .87rem;
+    }
+    #sb-next-btn {
+      display: none; width: 100%; margin-top: 12px; border: none; cursor: pointer;
+      font-family: 'Nunito', sans-serif; background: linear-gradient(135deg,var(--green),#1a7a40);
+      color: #fff; border-radius: 16px; padding: 15px; font-size: 1.05rem; font-weight: 900;
+      box-shadow: 0 6px 0 #0f5028; transition: transform .1s, box-shadow .1s;
+    }
+    #sb-next-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #0f5028; }
   </style>
 </head>
 <body>
@@ -960,6 +1078,15 @@
         <span class="vt-e-title">Vocabulario Unit 4</span>
         <span class="vt-e-desc">The worst weather! · Entrenador de memoria: repasa justo lo que se te olvida</span>
         <span class="vt-e-pill" id="vt-entry-pill">Empezar</span>
+      </span>
+    </button>
+
+    <button class="sb-entry" onclick="sbOpenHome()">
+      <span class="vt-e-icon">🧩</span>
+      <span>
+        <span class="vt-e-title">Armar oraciones · Unit 4</span>
+        <span class="vt-e-desc">Ordena las palabras: comparativos, superlativos y preguntas con can</span>
+        <span class="vt-e-pill" id="sb-entry-pill">Empezar</span>
       </span>
     </button>
 
@@ -1103,6 +1230,65 @@
       <div class="result-actions">
         <button class="action-btn" style="background:linear-gradient(135deg,#0f766e,#0891b2);box-shadow:0 5px 0 #0b4f4a" onclick="vtStartSession()">🔄 Otra ronda</button>
         <button class="action-btn btn-home" onclick="vtOpenHome()">🧠 Ver mi progreso</button>
+        <button class="action-btn btn-home" onclick="showScreen('home-screen')">🏠 Menú principal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ PANTALLA: ARMAR ORACIONES — HOME ════════ -->
+  <div id="sb-home-screen" class="screen">
+    <div class="study-nav-row">
+      <button class="back-btn" onclick="showScreen('eng-blocks-screen')">← Inglés</button>
+    </div>
+
+    <div class="sb-hero">
+      <h3>🧩 Armar oraciones · Unit 4</h3>
+      <p>Toca las palabras en el orden correcto. Aquí no se puede adivinar: hay que decidir dónde va el verbo, dónde el sujeto y dónde cada palabra.</p>
+    </div>
+
+    <div class="vt-layers-title">Elige qué practicar</div>
+    <div id="sb-patterns-wrap"></div>
+  </div>
+
+  <!-- ════════ PANTALLA: ARMAR ORACIONES — SESIÓN ════════ -->
+  <div id="sb-session-screen" class="screen">
+    <div id="sb-top">
+      <div id="sb-label">
+        <button onclick="sbConfirmExit()">← Salir</button>
+        <span id="sb-prog-text">1 de 6</span>
+        <span id="sb-pat-pill">Comparativos</span>
+      </div>
+      <div id="sb-prog-track"><div id="sb-prog-fill"></div></div>
+    </div>
+
+    <div id="sb-task">
+      <div id="sb-task-label">Arma esta frase en inglés</div>
+      <div id="sb-task-es"></div>
+    </div>
+
+    <div id="sb-slot"><span id="sb-slot-empty">Toca las palabras de abajo…</span></div>
+    <div id="sb-bank"></div>
+
+    <div class="sb-actions">
+      <button id="sb-undo"  onclick="sbUndo()">↩ Borrar</button>
+      <button id="sb-hint"  onclick="sbHint()">💡 Pista</button>
+      <button id="sb-check" onclick="sbCheck()">Comprobar</button>
+    </div>
+
+    <div id="sb-feedback"></div>
+    <button id="sb-next-btn" onclick="sbNext()">Siguiente →</button>
+  </div>
+
+  <!-- ════════ PANTALLA: ARMAR ORACIONES — RESULTADO ════════ -->
+  <div id="sb-result-screen" class="screen">
+    <div id="vt-result-inner">
+      <div id="sb-res-figure" style="font-size:clamp(2.6rem,11vw,3.8rem);margin-bottom:6px">🌟</div>
+      <h2 id="sb-res-title" style="color:#b45309">¡Listo!</h2>
+      <p id="sb-res-tagline" style="color:#888;font-size:.9rem;margin-bottom:16px;line-height:1.45"></p>
+      <div class="vt-res-rows" id="sb-res-rows"></div>
+      <div class="result-actions">
+        <button class="action-btn" style="background:linear-gradient(135deg,#b45309,#ea580c);box-shadow:0 5px 0 #7c3d06" onclick="sbStart(sbPatId)">🔄 Otra ronda</button>
+        <button class="action-btn btn-home" onclick="sbOpenHome()">🧩 Elegir otro tipo</button>
         <button class="action-btn btn-home" onclick="showScreen('home-screen')">🏠 Menú principal</button>
       </div>
     </div>
@@ -3606,6 +3792,367 @@ document.addEventListener('keydown', e => {
   else if (document.getElementById('vt-write-wrap').classList.contains('on')) vtCheckWritten();
 });
 
+// ════════════════════════════════════════════════════════════
+//  ARMAR ORACIONES — Unit 4
+//  Ordenar fichas. No se puede adivinar: hay que decidir el
+//  lugar del verbo, del sujeto y del auxiliar.
+//
+//  { id, p:patrón, s:español, t:[fichas EN ORDEN CORRECTO],
+//    f:oración final bien escrita, r:regla que enseña }
+//
+//  Las fichas agrupan los "contenidos" (loud music, at home)
+//  para que la decisión sea la estructura, no barajar artículos.
+// ════════════════════════════════════════════════════════════
+
+const SB_PATTERNS = [
+  { id:'comp',    icon:'⚖️', name:'Comparativos',            desc:'más … que · -er + than' },
+  { id:'sup',     icon:'🏆', name:'Superlativos',            desc:'el más … · the + -est + in' },
+  { id:'canq',    icon:'❓', name:'Preguntas con can',        desc:'Can + sujeto + verbo …?' },
+  { id:'must',    icon:'🚦', name:'Obligación y prohibición', desc:"must · mustn't · can't" },
+  { id:'alsotoo', icon:'➕', name:'also y too',               desc:'dónde va "también"' },
+];
+
+const SB_SENTENCES = [
+  // ── COMPARATIVOS ──────────────────────────────────────────
+  { id:'c1', p:'comp', s:'El Monte Everest es más alto que el K2.',
+    t:['Mount Everest','is','higher','than','K2','.'], f:'Mount Everest is higher than K2.',
+    r:'Adjetivo corto → -er, y "than" va justo después. Nunca "more high".' },
+  { id:'c2', p:'comp', s:'El bus es más rápido que el teleférico.',
+    t:['the bus','is','quicker','than','the cable car','.'], f:'The bus is quicker than the cable car.',
+    r:'quick → quicker. Primero el adjetivo comparativo, después "than", después con qué comparas.' },
+  { id:'c3', p:'comp', s:'Conducir es más peligroso que volar.',
+    t:['driving','is','more','dangerous','than','flying','.'], f:'Driving is more dangerous than flying.',
+    r:'Adjetivo largo → "more" ANTES del adjetivo. No existe "dangerouser".' },
+  { id:'c4', p:'comp', s:'Los elefantes africanos son más pesados que los asiáticos.',
+    t:['African elephants','are','heavier','than','Asian elephants','.'], f:'African elephants are heavier than Asian elephants.',
+    r:'heavy termina en -y → heavier. Y el verbo es "are" porque el sujeto es plural.' },
+  { id:'c5', p:'comp', s:'Mi colegio nuevo es más grande que el antiguo.',
+    t:['my new school','is','bigger','than','my old one','.'], f:'My new school is bigger than my old one.',
+    r:'big = vocal + consonante → se dobla la consonante: bigger.' },
+  { id:'c6', p:'comp', s:'El chocolate de leche es peor que el chocolate amargo.',
+    t:['milk chocolate','is','worse','than','dark chocolate','.'], f:'Milk chocolate is worse than dark chocolate.',
+    r:'bad es irregular: bad → worse → the worst. No existe "badder".' },
+  { id:'c7', p:'comp', s:'Hoy está más soleado que ayer.',
+    t:['today','is','sunnier','than','yesterday','.'], f:'Today is sunnier than yesterday.',
+    r:'sunny → sunnier. La -y se transforma en -ier.' },
+
+  // ── SUPERLATIVOS ──────────────────────────────────────────
+  { id:'s1', p:'sup', s:'La Paz es una de las ciudades más altas del mundo.',
+    t:['La Paz','is','one of','the highest','cities','in the world','.'], f:'La Paz is one of the highest cities in the world.',
+    r:'"one of the + superlativo + sustantivo PLURAL". Fíjate: cities, no city.' },
+  { id:'s2', p:'sup', s:'El desierto de Atacama es uno de los lugares más secos del mundo.',
+    t:['the Atacama Desert','is','one of','the driest','places','in the world','.'], f:'The Atacama Desert is one of the driest places in the world.',
+    r:'dry → the driest. Después del superlativo va "in" para decir dónde.' },
+  { id:'s3', p:'sup', s:'El Nilo es el río más largo del mundo.',
+    t:['the Nile','is','the longest','river','in the world','.'], f:'The Nile is the longest river in the world.',
+    r:'El superlativo SIEMPRE lleva "the" delante: the longest.' },
+  { id:'s4', p:'sup', s:'¿Cuál es la sala más ordenada de tu colegio?',
+    t:['which','is','the tidiest','classroom','in your school','?'], f:'Which is the tidiest classroom in your school?',
+    r:'En la pregunta, el verbo "is" va justo después de la palabra interrogativa.' },
+  { id:'s5', p:'sup', s:'¿Quién es el más alto de tu clase?',
+    t:['who','is','the tallest','in your class','?'], f:'Who is the tallest in your class?',
+    r:'Who + is + the + superlativo. El orden no cambia por ser pregunta.' },
+  { id:'s6', p:'sup', s:'El Everest es la montaña más alta del mundo.',
+    t:['Everest','is','the highest','mountain','in the world','.'], f:'Everest is the highest mountain in the world.',
+    r:'high → the highest.' },
+  { id:'s7', p:'sup', s:'Este es el juego más entretenido.',
+    t:['this','is','the most','exciting','game','.'], f:'This is the most exciting game.',
+    r:'Adjetivo largo → "the most" + adjetivo. Nunca "the excitingest".' },
+
+  // ── PREGUNTAS CON CAN ─────────────────────────────────────
+  { id:'q1', p:'canq', s:'¿Puedes poner música fuerte en tu casa?',
+    t:['can','you','play','loud music','at home','?'], f:'Can you play loud music at home?',
+    r:'En la pregunta "can" va PRIMERO, antes del sujeto. Y el verbo va sin "to": play, no "to play".' },
+  { id:'q2', p:'canq', s:'¿Podemos jugar afuera?',
+    t:['can','we','play','outside','?'], f:'Can we play outside?',
+    r:'Can + sujeto + verbo. En español el sujeto va escondido; en inglés hay que ponerlo siempre.' },
+  { id:'q3', p:'canq', s:'¿Puedo quedarme despierta hasta tarde?',
+    t:['can','I','stay up','late','?'], f:'Can I stay up late?',
+    r:'Mismo orden aunque el sujeto sea "I": Can + I + verbo.' },
+  { id:'q4', p:'canq', s:'¿Pueden tus profesores usar poleras informales al colegio?',
+    t:['can','your teachers','wear','casual T-shirts','to school','?'], f:'Can your teachers wear casual T-shirts to school?',
+    r:'El sujeto puede ser largo ("your teachers"), pero igual va entre "can" y el verbo.' },
+  { id:'q5', p:'canq', s:'¿Puede tu mejor amigo ver tele tarde en la noche?',
+    t:['can','your best friend','watch','TV','late at night','?'], f:'Can your best friend watch TV late at night?',
+    r:'Ojo: aunque el sujeto sea singular, el verbo NO lleva -s. Es "watch", no "watches".' },
+  { id:'q6', p:'canq', s:'Sí, puedes. (respuesta corta)',
+    t:['Yes,','you','can','.'], f:'Yes, you can.',
+    r:'La respuesta corta NO repite el verbo: "Yes, you can", nunca "Yes, you can play".' },
+  { id:'q7', p:'canq', s:'No, no pueden. (respuesta corta)',
+    t:['No,','they',"can't",'.'], f:"No, they can't.",
+    r:'En negativo se usa can\'t y tampoco se repite el verbo.' },
+
+  // ── OBLIGACIÓN Y PROHIBICIÓN ──────────────────────────────
+  { id:'m1', p:'must', s:'Tienes que usar uniforme en el colegio.',
+    t:['you','must','wear','a uniform','to school','.'], f:'You must wear a uniform to school.',
+    r:'must = obligación. Después de must el verbo va sin "to": wear, no "to wear".' },
+  { id:'m2', p:'must', s:'No debes sacar fotos en el museo.',
+    t:['you',"mustn't",'take','photos','in the museum','.'], f:"You mustn't take photos in the museum.",
+    r:"mustn't = prohibición: está prohibido hacerlo." },
+  { id:'m3', p:'must', s:'No podemos hacer ruido.',
+    t:['we',"can't",'make','a noise','.'], f:"We can't make a noise.",
+    r:"can't = no está permitido." },
+  { id:'m4', p:'must', s:'Tienes que conseguir una mochila resistente.',
+    t:['you','must','get','a strong backpack','.'], f:'You must get a strong backpack.',
+    r:'Sujeto + must + verbo base. Ese orden no cambia nunca.' },
+  { id:'m5', p:'must', s:'No deben llegar tarde.',
+    t:['they',"mustn't",'be','late','.'], f:"They mustn't be late.",
+    r:"Después de mustn't el verbo va en su forma base: be." },
+  { id:'m6', p:'must', s:'Ella tiene que estudiar hoy.',
+    t:['she','must','study','today','.'], f:'She must study today.',
+    r:'Ojo: con "she" NO se agrega -s al verbo. Es "must study", nunca "must studies".' },
+  { id:'m7', p:'must', s:'No puedes usar el celular durante la clase.',
+    t:['you',"can't",'use','your phone','during class','.'], f:"You can't use your phone during class.",
+    r:"can't + verbo base, igual que can." },
+
+  // ── ALSO Y TOO ────────────────────────────────────────────
+  { id:'a1', p:'alsotoo', s:'También puedes llevar algunas cosas entretenidas.',
+    t:['you','can','also','take','some fun things','.'], f:'You can also take some fun things.',
+    r:'"also" va DESPUÉS de can/must y ANTES del verbo principal.' },
+  { id:'a2', p:'alsotoo', s:'También puedes llevar algunas cosas entretenidas. (usando too)',
+    t:['you','can','take','some fun things','too','.'], f:'You can take some fun things too.',
+    r:'"too" va al FINAL de la frase. Misma idea que also, distinto lugar.' },
+  { id:'a3', p:'alsotoo', s:'Tu mochila también tiene que ser cómoda.',
+    t:['your backpack','must','also','be','comfortable','.'], f:'Your backpack must also be comfortable.',
+    r:'also se mete entre el modal (must) y el verbo (be).' },
+  { id:'a4', p:'alsotoo', s:'Tu mochila también tiene que ser cómoda. (usando too)',
+    t:['your backpack','must','be','comfortable','too','.'], f:'Your backpack must be comfortable too.',
+    r:'too siempre al final, después del adjetivo.' },
+  { id:'a5', p:'alsotoo', s:'También puedes poner tu estuche en el compartimento principal.',
+    t:['you','can','also','put','your pencil case','in the main section','.'], f:'You can also put your pencil case in the main section.',
+    r:'can + also + verbo. El "también" en inglés no va al principio.' },
+  { id:'a6', p:'alsotoo', s:'También puedes poner tu dinero en el bolsillo.',
+    t:['you','can','put','your money','in the pocket','too','.'], f:'You can put your money in the pocket too.',
+    r:'Con too, la frase termina con "too" y nada más.' },
+];
+
+const SB_KEY      = 'milla_sentences_u4_v1';
+const SB_MASTERED = 2;   // aciertos sin pista para darla por dominada
+const SB_LEN      = 6;   // oraciones por ronda
+
+let sbState = sbLoad();
+let sbQueue = [], sbIdx = 0, sbPatId = 'all';
+let sbBank = [], sbPlaced = [], sbDone = false, sbHintUsed = false;
+let sbSes = { ok:0, fail:0 };
+
+function sbLoad() {
+  try { return JSON.parse(localStorage.getItem(SB_KEY)) || {}; }
+  catch (e) { return {}; }
+}
+function sbSave() {
+  try { localStorage.setItem(SB_KEY, JSON.stringify(sbState)); } catch (e) {}
+}
+
+// ── Home ────────────────────────────────────────────────────
+function sbOpenHome() {
+  const wrap = document.getElementById('sb-patterns-wrap');
+  const rows = SB_PATTERNS.map(P => {
+    const items = SB_SENTENCES.filter(s => s.p === P.id);
+    const done  = items.filter(s => sbState[s.id] && sbState[s.id].ok >= SB_MASTERED).length;
+    const pct   = Math.round((done / items.length) * 100);
+    return `
+      <button class="sb-pat" onclick="sbStart('${P.id}')">
+        <span class="sb-p-icon">${P.icon}</span>
+        <span class="sb-p-body">
+          <span class="sb-p-name">${P.name}</span>
+          <span class="sb-p-desc">${done} de ${items.length} dominadas · ${P.desc}</span>
+          <span class="sb-bar"><span class="sb-bar-fill" style="width:${pct}%"></span></span>
+        </span>
+        <span class="sb-p-pct">${pct}%</span>
+      </button>`;
+  }).join('');
+  const totalDone = SB_SENTENCES.filter(s => sbState[s.id] && sbState[s.id].ok >= SB_MASTERED).length;
+  wrap.innerHTML = rows + `
+    <button class="sb-pat" onclick="sbStart('all')" style="background:#fff7ed;border:2px solid #f59e0b">
+      <span class="sb-p-icon">🎲</span>
+      <span class="sb-p-body">
+        <span class="sb-p-name">Mezclar todo</span>
+        <span class="sb-p-desc">${totalDone} de ${SB_SENTENCES.length} dominadas · como en la prueba, sin saber cuál viene</span>
+      </span>
+      <span class="sb-p-pct">→</span>
+    </button>`;
+  showScreen('sb-home-screen');
+}
+
+function sbRefreshEntryPill() {
+  const pill = document.getElementById('sb-entry-pill');
+  if (!pill) return;
+  const done = SB_SENTENCES.filter(s => sbState[s.id] && sbState[s.id].ok >= SB_MASTERED).length;
+  pill.textContent = done === SB_SENTENCES.length
+    ? '¡Todas dominadas! 🏆'
+    : `${done}/${SB_SENTENCES.length} dominadas`;
+}
+
+// ── Sesión ──────────────────────────────────────────────────
+function sbStart(patId) {
+  sbPatId = patId;
+  const pool = patId === 'all' ? SB_SENTENCES.slice() : SB_SENTENCES.filter(s => s.p === patId);
+  // primero las que aún no domina
+  const pend = pool.filter(s => !(sbState[s.id] && sbState[s.id].ok >= SB_MASTERED));
+  const rest = pool.filter(s =>   sbState[s.id] && sbState[s.id].ok >= SB_MASTERED);
+  sbQueue = vtShuffle(pend).concat(vtShuffle(rest)).slice(0, SB_LEN);
+  sbIdx = 0; sbSes = { ok:0, fail:0 };
+  showScreen('sb-session-screen');
+  sbRender();
+}
+
+function sbConfirmExit() {
+  if (confirm('¿Salir? Lo que ya armaste queda guardado.')) sbOpenHome();
+}
+
+function sbRender() {
+  const it = sbQueue[sbIdx];
+  sbDone = false; sbHintUsed = false;
+  sbPlaced = [];
+  sbBank = vtShuffle(it.t.map((txt, i) => ({ txt, key: i })));
+
+  const pat = SB_PATTERNS.find(p => p.id === it.p);
+  document.getElementById('sb-prog-text').textContent = `${sbIdx + 1} de ${sbQueue.length}`;
+  document.getElementById('sb-pat-pill').textContent  = pat ? pat.name : '';
+  document.getElementById('sb-prog-fill').style.width = `${(sbIdx / sbQueue.length) * 100}%`;
+  document.getElementById('sb-task-es').textContent   = it.s;
+
+  const fb = document.getElementById('sb-feedback');
+  fb.className = ''; fb.innerHTML = '';
+  document.getElementById('sb-next-btn').style.display = 'none';
+  document.getElementById('sb-check').disabled = false;
+  document.getElementById('sb-hint').disabled  = false;
+  document.getElementById('sb-undo').disabled  = false;
+  sbPaint();
+}
+
+function sbJoin(tokens) {
+  return tokens.join(' ').replace(/\s+([.?,!])/g, '$1').replace(/\s+/g, ' ').trim();
+}
+
+function sbPaint() {
+  const slot = document.getElementById('sb-slot');
+  const bank = document.getElementById('sb-bank');
+
+  slot.className = sbPlaced.length ? 'filled' : '';
+  slot.innerHTML = sbPlaced.length
+    ? sbPlaced.map((t, i) =>
+        `<button class="sb-tile placed" onclick="sbTakeBack(${i})">${t.txt}</button>`).join('')
+    : '<span id="sb-slot-empty">Toca las palabras de abajo…</span>';
+
+  bank.innerHTML = sbBank.map((t, i) =>
+    `<button class="sb-tile" onclick="sbPlace(${i})">${t.txt}</button>`).join('');
+}
+
+function sbPlace(i) {
+  if (sbDone) return;
+  sbPlaced.push(sbBank[i]);
+  sbBank.splice(i, 1);
+  sbPaint();
+}
+
+function sbTakeBack(i) {
+  if (sbDone) return;
+  sbBank.push(sbPlaced[i]);
+  sbPlaced.splice(i, 1);
+  sbPaint();
+}
+
+function sbUndo() {
+  if (sbDone || !sbPlaced.length) return;
+  sbTakeBack(sbPlaced.length - 1);
+}
+
+// La pista coloca la siguiente ficha correcta que falta
+function sbHint() {
+  if (sbDone) return;
+  const it = sbQueue[sbIdx];
+  const pos = sbPlaced.length;
+  if (pos >= it.t.length) return;
+  const need = it.t[pos];
+  const bi = sbBank.findIndex(t => t.txt === need);
+  if (bi === -1) {  // la ficha correcta está mal puesta: devuélvela primero
+    sbUndo();
+    return;
+  }
+  sbHintUsed = true;
+  sbPlace(bi);
+}
+
+function sbCheck() {
+  if (sbDone) return;
+  const it = sbQueue[sbIdx];
+  if (sbPlaced.length !== it.t.length) {
+    const fb = document.getElementById('sb-feedback');
+    fb.className = 'on bad';
+    fb.innerHTML = '<span class="sb-fb-sentence">Te faltan palabras</span>Usa todas las fichas antes de comprobar.';
+    return;
+  }
+
+  const mine = sbPlaced.map(t => t.txt);
+  const ok = mine.every((w, i) => w === it.t[i]);
+  sbDone = true;
+  document.getElementById('sb-check').disabled = true;
+  document.getElementById('sb-hint').disabled  = true;
+  document.getElementById('sb-undo').disabled  = true;
+
+  const slot = document.getElementById('sb-slot');
+  slot.className = ok ? 'ok' : 'bad';
+  // marca en rojo sólo las fichas que quedaron en el lugar equivocado
+  slot.querySelectorAll('.sb-tile').forEach((el, i) => {
+    el.classList.add('locked');
+    if (!ok && mine[i] !== it.t[i]) el.classList.add('wrong-pos');
+  });
+
+  const st = sbState[it.id] || { ok:0, fail:0 };
+  const fb = document.getElementById('sb-feedback');
+  if (ok) {
+    if (!sbHintUsed) st.ok = (st.ok || 0) + 1;
+    sbSes.ok++;
+    totalPts += sbHintUsed ? 2 : 5; updateHdrScore();
+    fb.className = 'on ok';
+    fb.innerHTML = `<span class="sb-fb-sentence">✅ ${it.f}</span>
+      ${sbHintUsed ? 'Bien armada (usaste pista, así que esta vuelve a salir).' : '¡Perfecta!'}
+      <span class="sb-fb-rule">📌 ${it.r}</span>`;
+  } else {
+    st.fail = (st.fail || 0) + 1;
+    st.ok = 0;                       // vuelve a empezar: no la domina todavía
+    sbSes.fail++;
+    fb.className = 'on bad';
+    fb.innerHTML = `<span class="sb-fb-sentence">${it.f}</span>
+      Lo rojo está fuera de lugar. Mira dónde va cada parte.
+      <span class="sb-fb-rule">📌 ${it.r}</span>`;
+  }
+  sbState[it.id] = st;
+  sbSave();
+
+  const nb = document.getElementById('sb-next-btn');
+  nb.style.display = 'block';
+  nb.textContent = (sbIdx + 1 >= sbQueue.length) ? 'Ver resultado →' : 'Siguiente →';
+}
+
+function sbNext() {
+  sbIdx++;
+  if (sbIdx >= sbQueue.length) sbFinish();
+  else sbRender();
+}
+
+function sbFinish() {
+  const total = sbSes.ok + sbSes.fail;
+  const pct   = total ? Math.round((sbSes.ok / total) * 100) : 0;
+  const done  = SB_SENTENCES.filter(s => sbState[s.id] && sbState[s.id].ok >= SB_MASTERED).length;
+
+  document.getElementById('sb-res-figure').textContent = pct >= 85 ? '🏆' : pct >= 50 ? '🌟' : '💪';
+  document.getElementById('sb-res-title').textContent =
+    pct >= 85 ? '¡Excelente, Millaray!' : pct >= 50 ? '¡Buen trabajo!' : '¡Sigue practicando!';
+  document.getElementById('sb-res-tagline').textContent =
+    sbSes.fail === 0
+      ? 'Armaste todas bien. El orden de las palabras te está quedando.'
+      : 'Las que fallaste vuelven a salir hasta que te salgan solas.';
+  document.getElementById('sb-res-rows').innerHTML = `
+    <div class="vt-res-row"><span>✅ Bien armadas</span><b>${sbSes.ok}</b></div>
+    ${sbSes.fail ? `<div class="vt-res-row"><span>❌ Con errores</span><b>${sbSes.fail}</b></div>` : ''}
+    <div class="vt-res-row"><span>🧩 Dominadas en total</span><b>${done} / ${SB_SENTENCES.length}</b></div>`;
+
+  sbRefreshEntryPill();
+  showScreen('sb-result-screen');
+}
+
 // ════════════════════════════════════════
 //  INIT
 // ════════════════════════════════════════
@@ -3613,6 +4160,7 @@ updateHdrScore();
 renderEngBlocks();
 renderSciBlocks();
 vtRefreshEntryPill();
+sbRefreshEntryPill();
 </script>
 </body>
 </html>

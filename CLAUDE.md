@@ -89,6 +89,43 @@ añadir un campo `u:` (unidad) a los items y filtrar por él. No mezclar unidade
 en el mismo mazo sin un filtro: la sesión debe poder acotarse a lo que entra en
 la prueba.
 
+## Armar oraciones (sentence builder) — Unit 4
+
+Segundo motor, prefijo `sb-` / `SB_`. Pantallas `sb-home-screen`,
+`sb-session-screen`, `sb-result-screen`. Entra por `.sb-entry`.
+
+Ataca el otro problema de Millaray: **el orden de las palabras** (dónde va el
+verbo, el sujeto, el auxiliar). Ordenar fichas es imposible de adivinar, a
+diferencia de la selección múltiple — por eso este formato y no otro.
+
+```js
+{ id:'q1', p:'canq', s:'¿Puedes poner música fuerte en tu casa?',
+  t:['can','you','play','loud music','at home','?'],
+  f:'Can you play loud music at home?',
+  r:'En la pregunta "can" va PRIMERO, antes del sujeto.' }
+// t = fichas EN ORDEN CORRECTO (se barajan al renderizar)
+// f = oración final bien escrita · r = la regla que enseña
+```
+
+**Las fichas agrupan el contenido, no lo atomizan.** `'loud music'` y
+`'at home'` van como una sola ficha: la decisión que debe practicar es la
+estructura, no barajar artículos. Pero `'more'` y `'dangerous'` van separadas
+porque ahí *sí* está la regla que se enseña. Al agregar oraciones, separar
+sólo lo que enseña algo.
+
+**Evitar oraciones con más de un orden válido** (p. ej. "worse for you than X"
+vs "worse than X for you"): el comparador exige orden exacto y marcaría como
+error algo correcto.
+
+Patrones en `SB_PATTERNS`: `comp`, `sup`, `canq`, `must`, `alsotoo`.
+Progreso en `localStorage['milla_sentences_u4_v1']` = `{id:{ok,fail}}`;
+dominada con `SB_MASTERED` (2) aciertos **sin pista**. Usar pista da puntos
+pero no cuenta para dominarla; fallar resetea `ok` a 0.
+
+Al comprobar, se marcan en rojo (`.wrong-pos`) sólo las fichas que quedaron en
+la posición equivocada — no la frase entera. Eso le señala el error exacto
+(típico: poner el sujeto antes de `can`).
+
 ## Materias disponibles para activar (actualmente "Próximamente")
 - Lenguaje (`card-lang`) — onclick apunta a `showComingSoon('lang')`
 - Ciencias (`card-sci`) — onclick apunta a `showComingSoon('sci')`
