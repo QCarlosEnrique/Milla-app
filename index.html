@@ -1047,7 +1047,7 @@
       <button id="card-sci" class="subj-card small" onclick="showScreen('sci-blocks-screen')">
         <span class="s-icon">🔬</span>
         <span class="s-name">Ciencias</span>
-        <span class="s-desc">Sistema Digestivo</span>
+        <span class="s-desc">Electricidad · Digestivo</span>
         <span class="s-cta-sm">Practicar →</span>
       </button>
 
@@ -1297,7 +1297,7 @@
   <!-- ════════ PANTALLA: CIENCIAS — BLOQUES ════════ -->
   <div id="sci-blocks-screen" class="screen">
     <h2 class="screen-title">🔬 Ciencias</h2>
-    <p class="screen-sub">Sistema Digestivo · Elige un bloque</p>
+    <p class="screen-sub">Electricidad (Prueba Global 20 nov) y Sistema Digestivo · Elige un bloque</p>
     <div id="sci-blocks-grid" class="eng-blocks-grid"></div>
   </div>
 
@@ -1312,7 +1312,7 @@
       <div id="sci-progress-track"><div id="sci-progress-fill" style="width:0%"></div></div>
     </div>
     <div id="sci-question-card">
-      <div id="sci-q-label">Ciencias · Sistema Digestivo</div>
+      <div id="sci-q-label">Ciencias Naturales</div>
       <div id="sci-q-text"></div>
     </div>
     <div id="sci-options-wrap"></div>
@@ -2708,6 +2708,95 @@ const ENG_BLOCKS = [
 //  CIENCIAS — DATOS
 // ════════════════════════════════════════
 const SCI_BLOCKS = [
+  {
+    icon: '⚡', title: '¿Qué es la electricidad?',
+    desc: 'Prueba Global 20 nov · energía eléctrica y sus transformaciones',
+    color: 'linear-gradient(135deg,#f1c40f,#e67e22)', shadow: '#a04000',
+    questions: [
+      { text: '¿Qué es la electricidad?', type: 'mc', opts: ['Un tipo de metal','Una forma de energía','Un gas del aire','Un tipo de agua'], correct: 1 },
+      { text: '¿Qué es la corriente eléctrica?', type: 'mc', opts: ['El viento que mueve los cables','El movimiento de partículas con carga eléctrica por un material','El calor de una ampolleta','El agua que pasa por una cañería'], correct: 1 },
+      { text: 'Una ampolleta encendida transforma la energía eléctrica principalmente en…', type: 'mc', opts: ['Sonido','Movimiento','Luz','Frío'], correct: 2 },
+      { text: '¿Qué aparato transforma la electricidad en calor?', type: 'mc', opts: ['El hervidor','El parlante','El ventilador','La linterna'], correct: 0 },
+      { text: '¿Qué aparato transforma la electricidad en movimiento?', type: 'mc', opts: ['La plancha','El ventilador','La ampolleta','La estufa'], correct: 1 },
+      { text: '¿Qué aparato transforma la electricidad en sonido?', type: 'mc', opts: ['El refrigerador','El hervidor','El parlante','La lámpara'], correct: 2 },
+      { text: 'Un televisor transforma la electricidad en luz y también en sonido.', type: 'tf', correct: true, explanation: 'La pantalla da luz y los parlantes dan sonido: un aparato puede hacer más de una transformación.' },
+      { text: '¿Para qué sirven las pilas y baterías?', type: 'mc', opts: ['Para guardar energía y entregarla a aparatos que se pueden llevar','Para enfriar los aparatos','Para apagar la luz','Para hacer más largos los cables'], correct: 0 },
+      { text: '¿Qué usa una central hidroeléctrica para producir electricidad?', type: 'mc', opts: ['El viento','La fuerza del agua','La luz del Sol','Carbón quemado'], correct: 1 },
+      { text: '¿Qué usa una central eólica para producir electricidad?', type: 'mc', opts: ['El viento','El agua de los ríos','El petróleo','La luz de la Luna'], correct: 0 },
+      { text: '¿Qué central produce electricidad quemando carbón, petróleo o gas?', type: 'mc', opts: ['Solar','Eólica','Termoeléctrica','Hidroeléctrica'], correct: 2 },
+      { text: 'La energía solar es renovable: no se acaba.', type: 'tf', correct: true, explanation: 'El Sol sigue brillando cada día. Lo mismo pasa con el viento y el agua de los ríos.' },
+      { text: 'Las centrales termoeléctricas no contaminan el aire.', type: 'tf', correct: false, explanation: 'Queman carbón, petróleo o gas, y eso contamina el aire. Además esos combustibles se acaban.' },
+      { text: 'Si frotas un globo en tu pelo y luego atrae papelitos, eso es…', type: 'mc', opts: ['Corriente de un enchufe','Electricidad estática','Energía solar','Un circuito cerrado'], correct: 1 },
+      { text: 'Los rayos de una tormenta son una descarga de electricidad.', type: 'tf', correct: true, explanation: 'Un rayo es una descarga gigante de electricidad estática acumulada en las nubes.' },
+      { text: '¿Por qué en el norte de Chile hay muchas plantas solares?', type: 'mc', opts: ['Porque llueve mucho','Porque hay mucho viento helado','Porque hay mucho sol en el desierto','Porque hay muchos ríos'], correct: 2 },
+    ]
+  },
+  {
+    icon: '🔌', title: 'Circuitos eléctricos',
+    desc: 'Prueba Global 20 nov · partes, abierto/cerrado, serie/paralelo',
+    color: 'linear-gradient(135deg,#e67e22,#c0392b)', shadow: '#922b21',
+    questions: [
+      { text: '¿Qué es un circuito eléctrico?', type: 'mc', opts: ['Un camino cerrado por donde circula la corriente','Una pila grande','Un tipo de ampolleta','Una central eléctrica'], correct: 0 },
+      { text: 'En un circuito, ¿qué parte da la energía para que circule la corriente?', type: 'mc', opts: ['La ampolleta','El interruptor','La pila (fuente de energía)','El cable'], correct: 2 },
+      { text: 'En un circuito, ¿qué parte lleva la corriente de un lugar a otro?', type: 'mc', opts: ['El cable (conductor)','La ampolleta','El interruptor','El plástico'], correct: 0 },
+      { text: '¿Para qué sirve el interruptor en un circuito?', type: 'mc', opts: ['Para dar energía','Para abrir o cerrar el circuito (apagar o prender)','Para dar luz','Para calentar el cable'], correct: 1 },
+      { text: 'La ampolleta, el motor y el timbre son ejemplos de…', type: 'mc', opts: ['Fuentes de energía','Aislantes','Receptores: usan la energía y la transforman','Interruptores'], correct: 2 },
+      { text: 'En un circuito CERRADO la ampolleta se enciende.', type: 'tf', correct: true, explanation: 'Cerrado = el camino está completo, así que la corriente puede circular.' },
+      { text: 'En un circuito ABIERTO la corriente circula y la ampolleta se enciende.', type: 'tf', correct: false, explanation: 'Abierto = el camino está cortado. La corriente no circula y la ampolleta queda apagada.' },
+      { text: 'Si un cable del circuito queda suelto, el circuito está…', type: 'mc', opts: ['Cerrado','Abierto','En paralelo','Cargado'], correct: 1 },
+      { text: 'Armaste un circuito y la ampolleta no prende. ¿Cuál NO es una posible causa?', type: 'mc', opts: ['La pila está agotada','Hay un cable suelto','La ampolleta está quemada','Los cables son de cobre'], correct: 3 },
+      { text: 'Cuando apretamos el interruptor para prender la luz, el circuito queda…', type: 'mc', opts: ['Abierto','Cerrado','Roto','Sin pila'], correct: 1 },
+      { text: 'En un circuito EN SERIE las ampolletas están…', type: 'mc', opts: ['Una detrás de otra, en un solo camino','Cada una en su propio camino','Sin cables','Sin pila'], correct: 0 },
+      { text: 'En un circuito en serie, si una ampolleta se quema, las demás se apagan.', type: 'tf', correct: true, explanation: 'Hay un solo camino: si se corta en un punto, la corriente deja de circular por todo el circuito.' },
+      { text: 'En un circuito EN PARALELO, si una ampolleta se quema…', type: 'mc', opts: ['Se apagan todas','Las demás siguen encendidas','Explota la pila','Se enciende el doble'], correct: 1 },
+      { text: 'Las luces de una casa están conectadas en paralelo.', type: 'tf', correct: true, explanation: 'Por eso puedes apagar la luz de tu pieza y la del living sigue encendida.' },
+      { text: '¿Qué orden es correcto? La corriente sale de la pila, pasa por el cable, llega a la ampolleta y…', type: 'mc', opts: ['Se queda en la ampolleta','Vuelve a la pila por otro cable','Sale al aire','Se va al enchufe'], correct: 1 },
+    ]
+  },
+  {
+    icon: '🧪', title: 'Conductores y aislantes',
+    desc: 'Prueba Global 20 nov · qué materiales dejan pasar la corriente',
+    color: 'linear-gradient(135deg,#16a085,#2980b9)', shadow: '#0e6655',
+    questions: [
+      { text: '¿Qué es un material conductor?', type: 'mc', opts: ['Uno que NO deja pasar la corriente','Uno que deja pasar la corriente con facilidad','Uno que produce electricidad','Uno que guarda el calor'], correct: 1 },
+      { text: '¿Qué es un material aislante?', type: 'mc', opts: ['Uno que deja pasar la corriente','Uno que NO deja pasar la corriente','Uno que es siempre de metal','Uno que da luz'], correct: 1 },
+      { text: '¿Cuál de estos materiales es CONDUCTOR?', type: 'mc', opts: ['Plástico','Madera','Cobre','Goma'], correct: 2 },
+      { text: '¿Cuál de estos materiales es AISLANTE?', type: 'mc', opts: ['Aluminio','Hierro','Vidrio','Cobre'], correct: 2 },
+      { text: 'Una cuchara de metal es conductora.', type: 'tf', correct: true, explanation: 'Casi todos los metales son buenos conductores de la electricidad.' },
+      { text: 'Una regla de plástico es conductora.', type: 'tf', correct: false, explanation: 'El plástico es aislante: no deja pasar la corriente.' },
+      { text: 'La mina (grafito) de un lápiz deja pasar la corriente.', type: 'tf', correct: true, explanation: '¡Ojo, pregunta trampa! El grafito no es metal, pero SÍ es conductor.' },
+      { text: '¿Cuál de estos objetos es AISLANTE?', type: 'mc', opts: ['Un clip','Una moneda','Un palo de helado','Un clavo'], correct: 2 },
+      { text: '¿Cuál de estos objetos es CONDUCTOR?', type: 'mc', opts: ['Una goma de borrar','Un clip de metal','Una hoja de papel','Un lápiz de cera'], correct: 1 },
+      { text: '¿Por qué los cables tienen cobre por dentro?', type: 'mc', opts: ['Porque el cobre es aislante','Porque el cobre es conductor y lleva la corriente','Porque el cobre es barato y blando','Porque el cobre da luz'], correct: 1 },
+      { text: '¿Por qué los cables están forrados de plástico?', type: 'mc', opts: ['Para que se vean bonitos','Porque el plástico es aislante y nos protege','Para que la corriente vaya más rápido','Porque el plástico es conductor'], correct: 1 },
+      { text: '¿Por qué las herramientas de un electricista tienen mango de goma?', type: 'mc', opts: ['Porque la goma es conductora','Porque la goma es aislante y lo protege','Para que pesen menos','Para que no se oxiden'], correct: 1 },
+      { text: 'El agua de la llave conduce la electricidad.', type: 'tf', correct: true, explanation: 'El agua de la llave (y más aún el agua con sal) conduce la corriente. Por eso es peligroso mezclar agua y electricidad.' },
+      { text: 'En el experimento, pones un objeto en el circuito y la ampolleta se enciende. El objeto es…', type: 'mc', opts: ['Aislante','Conductor','Una pila','Un interruptor'], correct: 1 },
+      { text: 'En el experimento, pones un objeto en el circuito y la ampolleta NO se enciende. El objeto es…', type: 'mc', opts: ['Conductor','Aislante','De cobre','Una ampolleta'], correct: 1 },
+      { text: '¿Qué grupo tiene SOLO aislantes?', type: 'mc', opts: ['Plástico, goma, madera','Cobre, plástico, vidrio','Hierro, aluminio, oro','Madera, clip, goma'], correct: 0 },
+    ]
+  },
+  {
+    icon: '💡', title: 'Uso responsable y seguridad',
+    desc: 'Prueba Global 20 nov · ahorrar energía y cuidarse',
+    color: 'linear-gradient(135deg,#27ae60,#16a085)', shadow: '#1a5c2e',
+    questions: [
+      { text: '¿Cuál es una buena forma de ahorrar electricidad?', type: 'mc', opts: ['Dejar la luz prendida al salir de la pieza','Apagar la luz al salir de la pieza','Dejar el refrigerador abierto','Dejar la tele prendida sin verla'], correct: 1 },
+      { text: 'Un cargador enchufado sin el celular no gasta nada de electricidad.', type: 'tf', correct: false, explanation: 'Los aparatos enchufados siguen gastando un poco aunque no se usen. Lo mejor es desenchufarlos.' },
+      { text: '¿Qué ampolletas gastan menos electricidad?', type: 'mc', opts: ['Las LED','Las más grandes','Las de colores','Todas gastan lo mismo'], correct: 0 },
+      { text: 'De día, antes de prender la luz, conviene…', type: 'mc', opts: ['Cerrar las cortinas','Abrir las cortinas y aprovechar la luz del sol','Prender todas las luces','Desenchufar el refrigerador'], correct: 1 },
+      { text: '¿Por qué es importante ahorrar electricidad?', type: 'mc', opts: ['Porque producirla cuesta dinero y muchas centrales contaminan','Porque la electricidad es dañina para las plantas','Porque así las ampolletas brillan más','No es importante'], correct: 0 },
+      { text: 'Si gastamos menos electricidad, contaminamos menos.', type: 'tf', correct: true, explanation: 'Se necesita producir menos energía, y muchas centrales (las termoeléctricas) contaminan al producirla.' },
+      { text: '¿Qué NO se debe hacer nunca?', type: 'mc', opts: ['Desenchufar tomando el enchufe','Meter un clip o los dedos en el enchufe','Apagar la luz al salir','Avisar a un adulto si un cable está pelado'], correct: 1 },
+      { text: 'Se puede usar el secador de pelo con las manos mojadas sin peligro.', type: 'tf', correct: false, explanation: 'El agua conduce la electricidad. Con las manos mojadas la corriente puede pasar por tu cuerpo.' },
+      { text: '¿Qué hay que hacer si ves un cable pelado o dañado?', type: 'mc', opts: ['Tocarlo para ver si funciona','Arreglarlo con cinta tú sola','No tocarlo y avisar a un adulto','Mojarlo para enfriarlo'], correct: 2 },
+      { text: '¿Por qué es peligroso conectar muchos aparatos en el mismo enchufe?', type: 'mc', opts: ['Porque se gastan las pilas','Porque se sobrecarga y puede causar un incendio','Porque los aparatos funcionan más lento','No es peligroso'], correct: 1 },
+      { text: '¿Cuál es la forma correcta de desenchufar un aparato?', type: 'mc', opts: ['Tirar fuerte del cable','Tomar el enchufe y sacarlo','Cortar el cable','Mojar el enchufe primero'], correct: 1 },
+      { text: 'Es seguro encumbrar volantines cerca de los cables del tendido eléctrico.', type: 'tf', correct: false, explanation: 'Si el volantín toca los cables, la corriente puede llegar hasta ti. Siempre en lugares abiertos y lejos de los cables.' },
+      { text: 'Si alguien está recibiendo una descarga eléctrica, lo correcto es…', type: 'mc', opts: ['Tomarlo de la mano para sacarlo','No tocarlo y avisar a un adulto para que corte la luz','Echarle agua','Esperar a que pase solo'], correct: 1 },
+      { text: '¿Cuál de estas fuentes de energía es renovable y no contamina el aire?', type: 'mc', opts: ['Carbón','Petróleo','Energía solar','Gas'], correct: 2 },
+    ]
+  },
   {
     icon: '🫁', title: 'Los Órganos',
     desc: 'Conoce los órganos del sistema digestivo',
