@@ -151,3 +151,19 @@ Los cambios tardan 1-3 minutos en verse en la web. Recarga forzada con Ctrl+Shif
 - Tono motivador, nombre "Millaray" en los mensajes de feedback
 - Mantener el estilo visual existente (colores por materia definidos en CSS)
 - No crear archivos nuevos — todo va en `index.html`
+
+## Ensayo Prueba Global (pg-) — Matemática
+
+Motor aparte, prefijo `pg-` / `PG_`. Pantallas `pg-intro-screen`, `pg-quiz-screen`,
+`pg-result-screen`; se entra por `.pg-entry` en `mode-screen`. Banco en `PG_PREGUNTAS`:
+
+```js
+{ eje:'F', t:'Título', q:'Texto con {7/8} o {1 1/2}', fig: fn opcional que devuelve SVG/HTML,
+  opts:['A','B','C','D'], ok:1, err:['error que delata A', null, ...], exp:'paso a paso' }
+```
+
+`err[ok]` debe ser `null` y todos los demás deben tener texto: el informe al papá usa esa
+etiqueta. Estado en `localStorage['milla_pg_global_mate_v1']`. Al entregar hace
+`POST /api/app/milla/resultado` (plataforma familiar), que guarda y avisa por Telegram
+(`server/plataforma/resultados.py` en el servidor). Para una prueba nueva, cambiar el campo
+`prueba` del POST, porque el servidor compara contra el intento anterior de la misma prueba.
