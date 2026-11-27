@@ -994,6 +994,74 @@
       box-shadow: 0 6px 0 #0f5028; transition: transform .1s, box-shadow .1s;
     }
     #sb-next-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #0f5028; }
+
+    /* ════ PRUEBA GLOBAL MATEMÁTICA (pg-) ════ */
+    .pg-entry { width: 100%; margin-bottom: 14px; border: none; border-radius: 20px; padding: 16px 18px;
+      background: linear-gradient(135deg, #c0392b, #e67e22); color: #fff; font-family: 'Nunito', sans-serif;
+      font-weight: 900; font-size: clamp(1rem, 4vw, 1.2rem); cursor: pointer; box-shadow: 0 6px 0 #7b241c;
+      display: flex; align-items: center; gap: 12px; text-align: left; }
+    .pg-entry:active { transform: translateY(4px); box-shadow: 0 2px 0 #7b241c; }
+    .pg-entry .icon { font-size: 2.2rem; }
+    .pg-entry small { display: block; font-weight: 700; font-size: .8rem; opacity: .9; }
+    .pg-card { background: #fff; border-radius: 22px; padding: clamp(18px,5vw,28px); box-shadow: 0 8px 28px rgba(192,57,43,.12); margin-bottom: 14px; }
+    .pg-card h3 { color: #a93226; font-weight: 900; margin-bottom: 8px; }
+    .pg-card p, .pg-card li { color: #444; font-weight: 600; line-height: 1.5; font-size: .95rem; }
+    .pg-card ul { padding-left: 20px; margin: 6px 0; }
+    #pg-last { text-align: center; color: #666; font-weight: 700; margin: 8px 0 14px; font-size: .9rem; }
+    #pg-progress-label { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-weight: 800; color: #555; font-size: .85rem; }
+    #pg-eje-pill { color: #fff; border-radius: 50px; padding: 3px 10px; font-size: .78rem; white-space: nowrap; }
+    #pg-progress-track { height: 10px; background: #f2dede; border-radius: 10px; overflow: hidden; margin-bottom: 14px; }
+    #pg-progress-fill { height: 100%; background: linear-gradient(90deg,#e67e22,#c0392b); transition: width .3s; }
+    #pg-q-title { color: #a93226; font-weight: 900; font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
+    #pg-q-text { color: #222; font-weight: 700; font-size: clamp(1rem,3.8vw,1.15rem); line-height: 1.6; }
+    #pg-q-fig { text-align: center; }
+    .pg-fig { width: 100%; max-width: 340px; margin: 12px auto 0; display: block; font-family: 'Nunito', sans-serif; }
+    .pg-table { margin: 12px auto 0; border-collapse: collapse; font-weight: 700; font-size: .9rem; }
+    .pg-table th, .pg-table td { border: 2px solid #ccc; padding: 6px 9px; text-align: center; }
+    .pg-table th { background: #fdebd0; }
+    #pg-options { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; }
+    .pg-opt { width: 100%; border: 2px solid #f2d7d5; border-radius: 14px; padding: 12px 14px; background: #fff;
+      font-family: 'Nunito', sans-serif; font-weight: 700; font-size: clamp(.92rem,3.4vw,1.02rem); color: #222;
+      cursor: pointer; text-align: left; display: flex; align-items: center; gap: 10px; line-height: 1.5;
+      transition: background .15s, border-color .15s, opacity .3s; }
+    .pg-opt.mono span:last-child { font-family: ui-monospace, Consolas, monospace; }
+    .pg-opt:hover:not(.locked) { border-color: #e67e22; }
+    .pg-opt.sel { background: #fdebd0; border-color: #c0392b; box-shadow: 0 0 0 2px #c0392b inset; }
+    .pg-opt.locked { opacity: .45; cursor: wait; }
+    .pg-opt-label { background: linear-gradient(135deg,#e67e22,#c0392b); color: #fff; border-radius: 8px; padding: 2px 9px; font-size: .8rem; font-weight: 900; flex-shrink: 0; }
+    .pg-nav { display: flex; gap: 10px; margin-bottom: 16px; }
+    .pg-nav button { flex: 1; border: none; border-radius: 14px; padding: 13px; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1rem; cursor: pointer; color: #fff; }
+    #pg-prev-btn { background: #b2babb; flex: .6; }
+    #pg-prev-btn:disabled { opacity: .4; cursor: default; }
+    #pg-next-btn { background: linear-gradient(135deg,#e67e22,#c0392b); box-shadow: 0 5px 0 #7b241c; }
+    #pg-dots { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; }
+    .pg-dot { border: 2px solid var(--c); background: #fff; color: #555; border-radius: 8px; padding: 4px 0; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: .75rem; cursor: pointer; }
+    .pg-dot.done { background: var(--c); color: #fff; }
+    .pg-dot.cur { outline: 3px solid #222; outline-offset: 1px; }
+    .pg-fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: .82em; line-height: 1.05; margin: 0 2px; }
+    .pg-fr > span:first-child { border-bottom: 2px solid currentColor; padding: 0 3px; }
+    .pg-fr > span:last-child { padding: 0 3px; }
+    .pg-mix { white-space: nowrap; }
+    #pg-res-title { text-align: center; color: #a93226; font-weight: 900; font-size: clamp(1.3rem,5vw,1.7rem); margin: 10px 0 4px; }
+    #pg-res-score { text-align: center; font-size: 1.15rem; color: #333; margin-bottom: 14px; }
+    .pg-eje-row { display: flex; align-items: center; gap: 8px; margin: 7px 0; font-weight: 800; font-size: .88rem; }
+    .pg-eje-name { width: 42%; color: #333; }
+    .pg-eje-bar { flex: 1; height: 14px; background: #eee; border-radius: 8px; overflow: hidden; }
+    .pg-eje-bar span { display: block; height: 100%; border-radius: 8px; }
+    .pg-eje-val { width: 34px; text-align: right; color: #555; }
+    .pg-send { text-align: center; font-weight: 800; font-size: .9rem; padding: 10px; border-radius: 12px; margin-bottom: 14px; background: #f4f6f7; color: #555; }
+    .pg-send.ok { background: #d4f8e8; color: #1a6a3a; }
+    .pg-send.fail { background: #fdecea; color: #922b21; }
+    .pg-retry { margin-left: 6px; border: none; border-radius: 8px; padding: 4px 10px; background: #c0392b; color: #fff; font-weight: 800; cursor: pointer; font-family: 'Nunito', sans-serif; }
+    .pg-rev { background: #fff; border-radius: 14px; margin-bottom: 8px; border-left: 6px solid #27ae60; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+    .pg-rev.bad { border-left-color: #e74c3c; }
+    .pg-rev summary { padding: 11px 14px; font-weight: 800; cursor: pointer; color: #333; }
+    .pg-rev-mark { display: inline-block; width: 20px; font-weight: 900; }
+    .pg-rev.ok .pg-rev-mark { color: #27ae60; } .pg-rev.bad .pg-rev-mark { color: #e74c3c; }
+    .pg-rev-body { padding: 0 14px 12px; font-size: .92rem; line-height: 1.55; color: #333; font-weight: 600; }
+    .pg-rev-body p { margin-top: 6px; }
+    .pg-rev-tu { color: #922b21; } .pg-rev-ok { color: #1a6a3a; font-weight: 800; }
+    .pg-rev-exp { background: #fef9e7; border-radius: 10px; padding: 8px 10px; }
   </style>
 </head>
 <body>
@@ -1350,10 +1418,75 @@
     <button class="back-home-btn" onclick="showScreen('home-screen')">🏠 Volver al menú principal</button>
   </div>
 
+  <!-- ════════ PANTALLA: PRUEBA GLOBAL — INTRO ════════ -->
+  <div id="pg-intro-screen" class="screen">
+    <div class="back-row" style="margin-bottom:6px"><button class="back-btn" onclick="showScreen('mode-screen')">← Matemática</button></div>
+    <h2 class="screen-title" style="color:#a93226">📝 Ensayo Prueba Global</h2>
+    <p class="screen-sub">Matemática 5° básico · 30 preguntas de alternativas</p>
+    <div class="pg-card">
+      <h3>¿Cómo funciona?</h3>
+      <ul>
+        <li>Son los mismos 5 temas de la guía del profe: fracciones, decimales, geometría, medición y datos.</li>
+        <li>Es como la prueba de verdad: <b>no te digo si está bien hasta que entregues</b>.</li>
+        <li>Puedes volver atrás y cambiar respuestas con los números de abajo.</li>
+        <li>Usa cuaderno y lápiz para hacer los cálculos. ¡Lee cada pregunta con calma!</li>
+        <li>Si cierras la app, tus respuestas quedan guardadas.</li>
+      </ul>
+      <p style="margin-top:8px">Al terminar verás la corrección de cada pregunta, paso a paso. 💪</p>
+    </div>
+    <p id="pg-last"></p>
+    <div class="result-actions">
+      <button id="pg-resume-btn" class="action-btn" style="display:none;background:linear-gradient(135deg,#27ae60,#1a7a40)" onclick="pgStart(true)">▶️ Continuar donde quedé</button>
+      <button class="action-btn" style="background:linear-gradient(135deg,#e67e22,#c0392b)" onclick="pgOpenNueva()">🚀 Empezar prueba nueva</button>
+    </div>
+  </div>
+
+  <!-- ════════ PANTALLA: PRUEBA GLOBAL — PREGUNTA ════════ -->
+  <div id="pg-quiz-screen" class="screen">
+    <div id="pg-progress-label">
+      <button class="back-btn" onclick="pgSalir()">← Salir</button>
+      <span id="pg-prog-text">Pregunta 1 de 30</span>
+      <span id="pg-eje-pill">Eje</span>
+    </div>
+    <div id="pg-progress-track"><div id="pg-progress-fill" style="width:0%"></div></div>
+    <div class="pg-card">
+      <div id="pg-q-title"></div>
+      <div id="pg-q-text"></div>
+      <div id="pg-q-fig"></div>
+    </div>
+    <div id="pg-options"></div>
+    <div class="pg-nav">
+      <button id="pg-prev-btn" onclick="pgPrev()">← Anterior</button>
+      <button id="pg-next-btn" onclick="pgNext()">Siguiente →</button>
+    </div>
+    <div id="pg-dots"></div>
+  </div>
+
+  <!-- ════════ PANTALLA: PRUEBA GLOBAL — CORRECCIÓN ════════ -->
+  <div id="pg-result-screen" class="screen">
+    <h2 id="pg-res-title">¡Bien hecho, Millaray!</h2>
+    <p id="pg-res-score"></p>
+    <div id="pg-send-status" class="pg-send"></div>
+    <div class="pg-card">
+      <h3>Por tema</h3>
+      <div id="pg-res-ejes"></div>
+    </div>
+    <h3 style="color:#a93226;font-weight:900;margin:6px 4px 10px">Corrección pregunta por pregunta</h3>
+    <div id="pg-res-review"></div>
+    <div class="result-actions" style="margin-top:14px">
+      <button class="action-btn" style="background:linear-gradient(135deg,#e67e22,#c0392b)" onclick="pgRepetir()">🔄 Hacer la prueba de nuevo</button>
+      <button class="action-btn btn-home" onclick="showScreen('home-screen')">🏠 Menú principal</button>
+    </div>
+  </div>
+
   <!-- ════════ PANTALLA: MODO (Matemática) ════════ -->
   <div id="mode-screen" class="screen">
     <h2 class="screen-title">🔢 Matemática</h2>
     <p class="screen-sub">Elige qué tipo de operación practicar</p>
+    <button class="pg-entry" onclick="pgOpenIntro()">
+      <span class="icon">📝</span>
+      <span>Ensayo Prueba Global<small>30 alternativas · lunes 30 nov · con corrección</small></span>
+    </button>
     <div class="mode-grid">
       <button class="card-btn mode-mult" onclick="pickMode('mult')">
         <span class="icon">✖️</span>
@@ -3498,6 +3631,7 @@ function vtLoad() {
 function vtSave() {
   try { localStorage.setItem(VT_KEY, JSON.stringify(vtState)); }
   catch (e) { /* modo privado o sin espacio: la sesión sigue funcionando igual */ }
+  Plataforma.guardar(() => ({ vt: vtState, sb: sbState }));
 }
 
 function vtShuffle(a) {
@@ -4030,6 +4164,7 @@ function sbLoad() {
 }
 function sbSave() {
   try { localStorage.setItem(SB_KEY, JSON.stringify(sbState)); } catch (e) {}
+  Plataforma.guardar(() => ({ vt: vtState, sb: sbState }));
 }
 
 // ── Home ────────────────────────────────────────────────────
@@ -4243,6 +4378,546 @@ function sbFinish() {
 }
 
 // ════════════════════════════════════════
+//  Puente con la plataforma familiar (server/plataforma/api.py)
+//  Si la app corre servida por la plataforma y hay sesión, sincroniza vtState
+//  y sbState con el servidor además de localStorage. Si no hay plataforma
+//  disponible (GitHub Pages, sin sesión, sin red), sigue funcionando solo con
+//  localStorage, como hasta ahora.
+// ════════════════════════════════════════
+function avisoPlataforma(msg) {
+  let t = document.getElementById('plataforma-aviso');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'plataforma-aviso';
+    t.style.cssText = 'position:fixed;left:50%;bottom:20px;transform:translateX(-50%);' +
+      'background:#1D7A70;color:#fff;padding:.6rem 1.1rem;border-radius:10px;' +
+      'font:600 .85rem system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);' +
+      'z-index:9999;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;text-align:center';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.style.opacity = '1';
+  clearTimeout(avisoPlataforma._t);
+  avisoPlataforma._t = setTimeout(() => { t.style.opacity = '0'; }, 3000);
+}
+
+function crearPuentePlataforma(app, aplicar) {
+  let version = 0, listo = false, enVuelo = null, pendiente = null;
+
+  function iniciar() {
+    fetch('/api/app/' + app, { credentials: 'include' })
+      .then(r => r.ok ? r.json() : null)
+      .then(j => {
+        if (!j) return;
+        version = j.version || 0;
+        listo = true;
+        if (j.datos != null) aplicar(j.datos, 'inicial');
+      })
+      .catch(() => { /* sin plataforma: sigue con localStorage */ });
+  }
+
+  function _enviar(obtenerDatos) {
+    enVuelo = fetch('/api/app/' + app, {
+      method: 'PUT', credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ datos: obtenerDatos(), version })
+    }).then(async r => {
+      if (r.status === 409) {
+        const j = await r.json();
+        version = j.version;
+        if (j.datos != null) {
+          aplicar(j.datos, 'conflicto');
+          avisoPlataforma('Se actualizó con cambios guardados desde otro dispositivo');
+        }
+        return;
+      }
+      if (r.ok) { const j = await r.json(); version = j.version; }
+    }).catch(() => {})
+      .finally(() => {
+        enVuelo = null;
+        if (pendiente) { const p = pendiente; pendiente = null; guardar(p); }
+      });
+  }
+
+  let temporizador = null;
+  function guardar(obtenerDatos) {
+    if (!listo) return;
+    if (enVuelo) { pendiente = obtenerDatos; return; }
+    clearTimeout(temporizador);
+    temporizador = setTimeout(() => _enviar(obtenerDatos), 800);
+  }
+
+  return { iniciar, guardar };
+}
+
+function aplicarDesdePlataforma(datos) {
+  if (datos.vt) vtState = datos.vt;
+  if (datos.sb) sbState = datos.sb;
+  vtRefreshEntryPill();
+  sbRefreshEntryPill();
+}
+const Plataforma = crearPuentePlataforma('milla', aplicarDesdePlataforma);
+
+// ════════════════════════════════════════
+//  PRUEBA GLOBAL MATEMÁTICA (pg-) — 30 alternativas
+//  Espejo de la "Guía de refuerzo Global 5° básico" del profesor: mismos
+//  5 ejes y mismo tipo de problema, con otros números y contextos.
+//  Funciona como una prueba de verdad: responde todo, entrega, y recién
+//  ahí se corrige. Al entregar manda el resultado a la plataforma
+//  (POST /api/app/milla/resultado), que se lo avisa al papá por Telegram.
+//  Cada alternativa incorrecta lleva el error típico que delata (err[]),
+//  así el análisis dice QUÉ se equivocó, no solo cuántas.
+// ════════════════════════════════════════
+const PG_THINK_MS = 1300;  // freno anti-impulso (reflexividad p1), igual que vt-
+const PG_FAST_S = 12;      // respuesta incorrecta en menos de esto = posible apuro
+const PG_KEY = 'milla_pg_global_mate_v1';
+
+const PG_EJES = {
+  F: { name: 'Fracciones', icon: '🍕', color: '#e67e22' },
+  D: { name: 'Decimales', icon: '🔟', color: '#2980b9' },
+  G: { name: 'Geometría y plano', icon: '📐', color: '#8e44ad' },
+  M: { name: 'Medición y áreas', icon: '📏', color: '#27ae60' },
+  E: { name: 'Datos y azar', icon: '📊', color: '#e91e8c' },
+};
+
+// ── Figuras (SVG en línea) ───────────────────────────────────
+function pgSvgGrid100(n) {
+  let s = '<svg viewBox="0 0 204 204" class="pg-fig" style="max-width:190px">';
+  for (let i = 0; i < 100; i++) {
+    const c = Math.floor(i / 10), r = i % 10;   // se pinta por columnas
+    s += `<rect x="${2 + c * 20}" y="${2 + r * 20}" width="20" height="20" fill="${i < n ? '#f39c12' : '#fff'}" stroke="#555" stroke-width="1"/>`;
+  }
+  return s + '</svg>';
+}
+function pgSvgQuads() {
+  const lab = (x, t) => `<text x="${x}" y="118" text-anchor="middle" font-size="16" font-weight="800" fill="#333">${t}</text>`;
+  return '<svg viewBox="0 0 330 125" class="pg-fig">' +
+    '<polygon points="15,90 75,90 95,30 35,30" fill="#d6eaf8" stroke="#1a5276" stroke-width="2.5"/>' + lab(55, 'A') +
+    '<polygon points="125,90 205,90 205,30 125,30" fill="#d5f5e3" stroke="#1a7a43" stroke-width="2.5"/>' + lab(165, 'B') +
+    '<polygon points="230,90 320,90 295,30 255,30" fill="#fdebd0" stroke="#a04000" stroke-width="2.5"/>' + lab(275, 'C') +
+    '</svg>';
+}
+function pgSvgRotation() {
+  const P = (pts) => pts.map(([x, y]) => `${150 + 28 * x},${150 - 28 * y}`).join(' ');
+  const orig = [[1, 0], [4, 0], [4, 1], [2, 1], [2, 3], [1, 3]];
+  const rot = orig.map(([x, y]) => [-y, x]);
+  let g = '';
+  for (let i = 10; i <= 290; i += 28) g += `<line x1="${i}" y1="10" x2="${i}" y2="290" stroke="#eee"/><line x1="10" y1="${i}" x2="290" y2="${i}" stroke="#eee"/>`;
+  return '<svg viewBox="0 0 300 300" class="pg-fig" style="max-width:240px">' + g +
+    `<polygon points="${P(orig)}" fill="#aed6f1" stroke="#1a5276" stroke-width="2.5"/>` +
+    `<polygon points="${P(rot)}" fill="#f5b7b1" stroke="#922b21" stroke-width="2.5"/>` +
+    '<circle cx="150" cy="150" r="5" fill="#000"/><text x="138" y="170" font-size="15" font-weight="800">O</text>' +
+    '<text x="215" y="185" font-size="13" font-weight="800" fill="#1a5276">partida</text>' +
+    '<text x="40" y="70" font-size="13" font-weight="800" fill="#922b21">imagen</text></svg>';
+}
+function pgSvgIrregular() {
+  const u = 34, ox = 10, oy = 10;
+  let g = '';
+  for (let c = 0; c <= 7; c++) g += `<line x1="${ox + c * u}" y1="${oy}" x2="${ox + c * u}" y2="${oy + 4 * u}" stroke="#999"/>`;
+  for (let r = 0; r <= 4; r++) g += `<line x1="${ox}" y1="${oy + r * u}" x2="${ox + 7 * u}" y2="${oy + r * u}" stroke="#999"/>`;
+  const pts = [[1, 1], [5, 1], [6, 2], [5, 3], [1, 3], [0, 2]].map(([x, y]) => `${ox + x * u},${oy + y * u}`).join(' ');
+  return `<svg viewBox="0 0 ${2 * ox + 7 * u} ${2 * oy + 4 * u}" class="pg-fig">` +
+    `<polygon points="${pts}" fill="#bbb" fill-opacity=".85" stroke="#333" stroke-width="2.5"/>` + g + '</svg>';
+}
+function pgSvgBars() {
+  const d = [['Fruta', 8], ['Yogur', 6], ['Sándwich', 11], ['Galletas', 3], ['Barra cereal', 7]];
+  const x0 = 40, y0 = 200, h = 14;
+  let s = '<svg viewBox="0 0 340 235" class="pg-fig">';
+  for (let v = 0; v <= 12; v += 2) s += `<line x1="${x0}" y1="${y0 - v * h}" x2="335" y2="${y0 - v * h}" stroke="#ddd"/><text x="${x0 - 6}" y="${y0 - v * h + 4}" font-size="11" text-anchor="end">${v}</text>`;
+  d.forEach(([n, v], i) => {
+    const x = x0 + 12 + i * 58;
+    s += `<rect x="${x}" y="${y0 - v * h}" width="38" height="${v * h}" fill="#e91e8c" fill-opacity=".8"/>` +
+      `<text x="${x + 19}" y="${y0 + 15}" font-size="10.5" text-anchor="middle" font-weight="700">${n}</text>`;
+  });
+  s += `<line x1="${x0}" y1="${y0}" x2="335" y2="${y0}" stroke="#333"/><line x1="${x0}" y1="${y0}" x2="${x0}" y2="25" stroke="#333"/>`;
+  s += '<text x="12" y="16" font-size="11" font-weight="800">N° de estudiantes</text>';
+  return s + '</svg>';
+}
+function pgSvgLine() {
+  const d = [['Lun', 14], ['Mar', 17], ['Mié', 21], ['Jue', 16], ['Vie', null]];
+  const x0 = 40, y0 = 190, h = 7;   // eje de 0 a 25 °C
+  let s = '<svg viewBox="0 0 330 225" class="pg-fig">';
+  for (let v = 0; v <= 25; v += 5) s += `<line x1="${x0}" y1="${y0 - v * h}" x2="320" y2="${y0 - v * h}" stroke="#ddd"/><text x="${x0 - 6}" y="${y0 - v * h + 4}" font-size="11" text-anchor="end">${v}</text>`;
+  const X = i => x0 + 30 + i * 62;
+  let pts = [];
+  d.forEach(([n, v], i) => {
+    s += `<text x="${X(i)}" y="${y0 + 16}" font-size="11.5" text-anchor="middle" font-weight="700">${n}</text>`;
+    if (v != null) pts.push([X(i), y0 - v * h]);
+  });
+  s += `<polyline points="${pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="#2980b9" stroke-width="2.5"/>`;
+  pts.forEach(([x, y]) => s += `<circle cx="${x}" cy="${y}" r="4.5" fill="#2980b9"/>`);
+  s += `<text x="${X(4)}" y="${y0 - 80}" font-size="20" text-anchor="middle" fill="#c0392b" font-weight="900">?</text>`;
+  s += `<line x1="${x0}" y1="${y0}" x2="320" y2="${y0}" stroke="#333"/><line x1="${x0}" y1="${y0}" x2="${x0}" y2="15" stroke="#333"/>`;
+  s += '<text x="8" y="12" font-size="11" font-weight="800">°C</text>';
+  return s + '</svg>';
+}
+const PG_TABLA_BIBLIO = '<table class="pg-table"><tr><th>Día</th><td>Lunes</td><td>Martes</td><td>Miércoles</td><td>Jueves</td></tr>' +
+  '<tr><th>Libros</th><td>14</td><td>11</td><td>?</td><td>17</td></tr></table>';
+
+// ── Banco de preguntas ───────────────────────────────────────
+// ok = índice correcto · err[i] = error que delata la alternativa i (null en la correcta)
+const PG_PREGUNTAS = [
+  // ═══ FRACCIONES (guía: problemas 1–6) ═══
+  { eje: 'F', t: 'La colecta solidaria',
+    q: 'El curso juntó {7/8} kg de semillas el lunes y {5/8} kg el martes. ¿Cuántos kilogramos juntaron en total?',
+    opts: ['{12/16} kg', '{1 1/2} kg', '{1 2/8} kg', '{2 1/2} kg'], ok: 1,
+    err: ['sumó también los denominadores', null, 'se equivocó al pasar a número mixto', 'se equivocó al pasar a número mixto'],
+    exp: 'Mismo denominador: se suman solo los numeradores. {7/8} + {5/8} = {12/8}. Como 12 ÷ 8 = 1 y sobran 4: {12/8} = {1 4/8} = {1 1/2} kg. El denominador no cambia porque son octavos: cuentas cuántos octavos hay.' },
+  { eje: 'F', t: 'Preparación de jugo',
+    q: 'En una jarra había {3/5} L de jugo y se agregaron {1/2} L. ¿Cuánto jugo hay ahora?',
+    opts: ['{4/7} L', '{9/10} L', '{1 1/10} L', '{1 1/5} L'], ok: 2,
+    err: ['sumó numeradores y denominadores', 'amplificó solo una fracción', null, 'no amplificó bien al común denominador'],
+    exp: 'Denominadores distintos: se busca uno común. 10 sirve para 5 y para 2. {3/5} = {6/10} y {1/2} = {5/10}. Entonces {6/10} + {5/10} = {11/10} = {1 1/10} L.' },
+  { eje: 'F', t: 'Corregir el error',
+    q: 'Para un mural hay {7/4} m de cinta y se usan {2/3} m. Benja dice que sobran {5/1} m, porque restó numeradores y denominadores. ¿Cuál es su error y cuánto sobra de verdad?',
+    opts: ['No hay error: sobran 5 m', 'Restó numeradores y denominadores; sobran {5/12} m', 'Restó numeradores y denominadores; sobran {13/12} m', 'Debía sumar; sobran {29/12} m'], ok: 2,
+    err: ['no ve el error de restar numerador y denominador', 'amplificó mal los numeradores', null, 'confundió la operación'],
+    exp: 'No se restan los denominadores. Común denominador 12: {7/4} = {21/12} y {2/3} = {8/12}. {21/12} − {8/12} = {13/12} = {1 1/12} m. (¡Sobrar 5 m es imposible si había menos de 2 m!)' },
+  { eje: 'F', t: 'Excursión familiar',
+    q: 'Una ruta mide {17/10} km. Una familia camina {4/10} km, descansa y luego camina {7/10} km más. ¿Cuánto le falta para llegar?',
+    opts: ['{11/10} km', '{6/10} km', '{13/10} km', '{1 1/10} km'], ok: 1,
+    err: ['respondió lo recorrido, no lo que falta', null, 'restó solo el primer tramo', 'respondió lo recorrido, no lo que falta'],
+    exp: 'Primero lo recorrido: {4/10} + {7/10} = {11/10} km. Lo que falta: {17/10} − {11/10} = {6/10} km.' },
+  { eje: 'F', t: 'El taller de pintura',
+    q: 'Un tarro tiene {5/4} L de pintura. Se usan {1/2} L y después se agregan {2/3} L. ¿Cuánta pintura queda?',
+    opts: ['{9/12} L', '{1/12} L', '{2 5/12} L', '{1 5/12} L'], ok: 3,
+    err: ['olvidó sumar lo que se agregó', 'restó las dos cantidades (no leyó "se agregan")', 'sumó todo (no restó lo que se usó)', null],
+    exp: 'La operación es {5/4} − {1/2} + {2/3}. Con denominador 12: {15/12} − {6/12} + {8/12} = {17/12} = {1 5/12} L.' },
+  { eje: 'F', t: 'Desafío de cocina',
+    q: 'Para una receta se necesitan {5/2} kg de harina. Hay {3/4} kg en una bolsa y {5/8} kg en otra. Si se compra una bolsa más de {1 1/4} kg, ¿alcanza la harina?',
+    opts: ['Sí, y sobra {1/8} kg', 'No, falta {1/8} kg', 'Sí, alcanza justo, sin que sobre nada', 'No, todavía faltan {1 1/8} kg'], ok: 0,
+    err: [null, 'se equivocó al comparar {9/8} con {10/8}', 'se equivocó al comparar {9/8} con {10/8}', 'no sumó la bolsa nueva'],
+    exp: 'En octavos: hay {6/8} + {5/8} = {11/8} kg. Se necesitan {5/2} = {20/8} kg, así que faltan {9/8} kg. La bolsa nueva es {1 1/4} = {10/8} kg: alcanza y sobra {1/8} kg.' },
+
+  // ═══ DECIMALES (guía: problemas 7–12) ═══
+  { eje: 'D', t: 'Pintura en una cuadrícula', fig: () => pgSvgGrid100(37),
+    q: 'La cuadrícula tiene 100 partes iguales. ¿Qué fracción y qué decimal representan la parte pintada?',
+    opts: ['{37/100} y 0,37', '{37/10} y 3,7', '{63/100} y 0,63', '{37/100} y 0,037'], ok: 0,
+    err: [null, 'confundió décimos con centésimos', 'contó la parte sin pintar', 'puso un cero de más (milésimos)'],
+    exp: 'Hay 3 columnas completas (30) y 7 cuadritos más: 37 de 100. Eso es {37/100} = 0,37 (3 décimos y 7 centésimos).' },
+  { eje: 'D', t: 'La carrera escolar',
+    q: 'Cuatro estudiantes corrieron en 12,406 s; 12,460 s; 12,046 s y 12,404 s. ¿Cuál es el orden de MENOR a MAYOR?',
+    opts: ['12,460 < 12,406 < 12,404 < 12,046', '12,046 < 12,406 < 12,404 < 12,460', '12,046 < 12,404 < 12,406 < 12,460', '12,404 < 12,046 < 12,406 < 12,460'], ok: 2,
+    err: ['ordenó de mayor a menor', 'comparó mal las milésimas', null, 'no comparó cifra por cifra desde la izquierda'],
+    exp: 'Se compara cifra por cifra desde la izquierda. Todos tienen 12. En los décimos: 0 es el menor → 12,046. Los otros tienen 4 décimos; en centésimos 0 < 6 → 12,404 y 12,406 van antes que 12,460; y en milésimos 4 < 6. El más rápido es 12,046 s (el menor tiempo).' },
+  { eje: 'D', t: 'Corregir el error',
+    q: 'Sofía dice que 5,08 es mayor que 5,8 "porque 08 tiene dos cifras". ¿Qué es correcto?',
+    opts: ['Sofía tiene razón', '5,8 es mayor, porque 5,8 = 5,80 y 80 centésimos es más que 8 centésimos', 'Son iguales, porque el 0 no vale nada', '5,08 es mayor, porque 8 centésimos es más que 8 décimos'], ok: 1,
+    err: ['cree que más cifras = número mayor', null, 'cree que el 0 intermedio no importa', 'confunde el valor de décimos y centésimos'],
+    exp: 'Se iguala la cantidad de decimales: 5,8 = 5,80. Comparamos 5,80 con 5,08: 80 centésimos > 8 centésimos. Entonces 5,8 > 5,08.' },
+  { eje: 'D', t: 'Agua para el huerto',
+    q: 'Un estanque tiene 92,5 L. En la mañana se usan 38,75 L y al mediodía se agregan 16,045 L. ¿Cuántos litros quedan? ¿Supera los 70 L?',
+    opts: ['69,795 L; no supera los 70 L', '70,795 L; sí supera los 70 L', '37,705 L; no supera los 70 L', '69,795 L; sí supera los 70 L'], ok: 0,
+    err: [null, 'error al restar con reserva (canje)', 'restó lo que se agregó en vez de sumarlo', 'calculó bien pero comparó mal con 70'],
+    exp: '92,500 − 38,750 = 53,750 L. Luego 53,750 + 16,045 = 69,795 L. Como 69,795 < 70, no supera los 70 L. Truco: completar con ceros para alinear las comas.' },
+  { eje: 'D', t: 'Materiales del curso',
+    q: 'La meta es juntar 20,5 kg de papel. Los grupos juntaron 7,6 kg; 5,245 kg y 4,38 kg. ¿Cuántos kilogramos faltan para la meta?',
+    opts: ['17,225 kg', '3,725 kg', '2,275 kg', '3,275 kg'], ok: 3,
+    err: ['respondió lo reunido, no lo que falta', 'error al restar con reserva', 'error al alinear las comas', null],
+    exp: 'Reunido: 7,600 + 5,245 + 4,380 = 17,225 kg. Falta: 20,500 − 17,225 = 3,275 kg.' },
+  { eje: 'D', t: 'Desafío de medición',
+    q: 'Un deportista corre 3,475 km en la mañana y 1,36 km en la tarde. Su meta es 6 km. Una compañera dice que le faltan 1,265 km. ¿Qué es correcto?',
+    opts: ['Faltan 1,165 km; con 1,2 km más SÍ alcanza la meta', 'La compañera tiene razón; con 1,2 km más no alcanza la meta', 'Faltan 1,165 km; con 1,2 km más todavía no alcanza', 'Faltan 1,165 km; con 1,2 km más llega exactamente a 6 km'], ok: 0,
+    err: [null, 'no verificó el cálculo de la compañera', 'comparó mal 1,2 con 1,165', 'comparó mal 1,2 con 1,165'],
+    exp: 'Recorrido: 3,475 + 1,360 = 4,835 km. Falta: 6,000 − 4,835 = 1,165 km. Como 1,200 > 1,165, con 1,2 km más llega a 6,035 km: sí alcanza la meta.' },
+
+  // ═══ GEOMETRÍA Y PLANO (guía: problemas 13–18) ═══
+  { eje: 'G', t: 'Señales del parque', fig: pgSvgQuads,
+    q: '¿Cuál de los cuadriláteros tiene EXACTAMENTE un par de lados paralelos?',
+    opts: ['La figura A', 'La figura B', 'La figura C', 'Ninguna'], ok: 2,
+    err: ['confundió paralelogramo (2 pares) con trapecio', 'confundió rectángulo (2 pares) con trapecio', null, 'no reconoce el trapecio'],
+    exp: 'C es un trapecio: solo el lado de arriba y el de abajo son paralelos. A (paralelogramo) y B (rectángulo) tienen DOS pares de lados paralelos.' },
+  { eje: 'G', t: 'Envases y cuerpos',
+    q: 'Un estudiante dice que un cubo y una pirámide de base cuadrada tienen ambos 6 caras y 8 vértices. ¿Cuál es la descripción correcta?',
+    opts: ['Ambos: 6 caras, 12 aristas, 8 vértices', 'Cubo: 6 caras, 8 aristas, 12 vértices. Pirámide: 5 caras, 5 aristas, 8 vértices', 'Cubo: 6 caras, 12 aristas, 8 vértices. Pirámide: 5 caras, 8 aristas, 5 vértices', 'Cubo: 6 caras, 12 aristas, 8 vértices. Pirámide: 4 caras, 8 aristas, 4 vértices'], ok: 2,
+    err: ['no distingue pirámide de prisma', 'confunde aristas con vértices', null, 'olvidó contar la base de la pirámide'],
+    exp: 'Cubo: 6 caras, 12 aristas, 8 vértices. Pirámide de base cuadrada: 1 base + 4 triángulos = 5 caras; 4 aristas en la base + 4 que suben = 8 aristas; 4 vértices en la base + la punta = 5 vértices.' },
+  { eje: 'G', t: 'Diseño de una cancha',
+    q: 'Una cancha tiene vértices A(1,2), B(7,2), C(7,5) y D(1,5). Al unirlos en orden, ¿qué figura se forma y cuáles son sus medidas?',
+    opts: ['Un rectángulo de 6 por 3 unidades', 'Un cuadrado de 6 por 6 unidades', 'Un rectángulo de 7 por 5 unidades', 'Un rectángulo de 6 por 4 unidades'], ok: 0,
+    err: [null, 'no calculó el alto', 'usó las coordenadas como medidas', 'contó mal la distancia vertical'],
+    exp: 'Largo: de x = 1 a x = 7 hay 7 − 1 = 6 unidades. Alto: de y = 2 a y = 5 hay 5 − 2 = 3 unidades. Lados distintos y ángulos rectos: rectángulo de 6 por 3.' },
+  { eje: 'G', t: 'El mapa de la feria',
+    q: 'El puesto de libros está en (3,5) y el de juegos en (9,5). Se pondrá una mesa justo a mitad de camino. ¿Dónde va la mesa?',
+    opts: ['(12,5)', '(6,10)', '(5,6)', '(6,5)'], ok: 3,
+    err: ['sumó las coordenadas x', 'sumó las coordenadas y', 'invirtió el orden (x,y)', null],
+    exp: 'Los dos puestos están a la misma altura (y = 5). Entre x = 3 y x = 9 hay 6 unidades; la mitad es 3, así que x = 3 + 3 = 6. La mesa va en (6,5): 6 a la derecha y 5 hacia arriba desde el origen.' },
+  { eje: 'G', t: 'Transformaciones en el plano',
+    q: 'El triángulo P(1,1), Q(3,1), R(1,4) se traslada 2 unidades a la DERECHA y luego se refleja respecto de la recta vertical x = 6. ¿Dónde quedan los vértices al final?',
+    opts: ['P(3,1), Q(5,1), R(3,4)', 'P(9,1), Q(7,1), R(9,4)', 'P(9,1), Q(11,1), R(9,4)', 'P(1,3), Q(3,3), R(1,6)'], ok: 1,
+    err: ['hizo solo la traslación', null, 'no invirtió la figura al reflejar (la trasladó)', 'trasladó hacia arriba en vez de a la derecha'],
+    exp: 'Traslación (+2 en x): P(3,1), Q(5,1), R(3,4). Reflexión en x = 6: cada punto queda a la misma distancia al otro lado. P está a 3 de la recta → queda en 9. Q está a 1 → queda en 7. Resultado: P(9,1), Q(7,1), R(9,4). Los tres triángulos son congruentes.' },
+  { eje: 'G', t: 'Desafío de rotación', fig: pgSvgRotation,
+    q: 'Observa la figura de partida (azul) y su imagen (roja). O es el centro del giro. Un compañero dice que fue una traslación. ¿Qué transformación es?',
+    opts: ['Traslación, porque la figura se movió', 'Rotación de 180° en torno a O; son congruentes', 'Rotación de 90° en torno a O; son congruentes porque girar no cambia forma ni tamaño', 'Rotación de 90° en torno a O; no son congruentes porque cambió de posición'], ok: 2,
+    err: ['confunde traslación con rotación', 'midió mal el ángulo de giro', null, 'cree que cambiar de posición cambia la figura'],
+    exp: 'La figura giró un cuarto de vuelta (90°) alrededor de O: en una traslación no cambiaría su orientación. Rotar, trasladar o reflejar nunca cambia la forma ni el tamaño: las figuras son congruentes.' },
+
+  // ═══ MEDICIÓN Y ÁREAS (guía: problemas 19–24) ═══
+  { eje: 'M', t: 'La ruta de ciclismo',
+    q: 'Una ruta tiene 3,2 km de camino principal y 450 m de sendero. ¿Cuánto mide en total, en metros?',
+    opts: ['453,2 m', '3 650 m', '32 450 m', '3 245 m'], ok: 1,
+    err: ['sumó sin convertir km a m', null, 'convirtió mal km a m', 'convirtió mal km a m'],
+    exp: '1 km = 1 000 m, así que 3,2 km = 3 200 m. Total: 3 200 + 450 = 3 650 m.' },
+  { eje: 'M', t: 'Corregir el error',
+    q: 'Una terraza rectangular mide 4 m de largo y 2 m de ancho. Diego calcula 8 m² y dice que equivalen a 800 cm². ¿Cuál es la equivalencia correcta?',
+    opts: ['800 cm² (Diego tiene razón)', '8 000 cm²', '80 000 cm²', '8 000 000 cm²'], ok: 2,
+    err: ['usó 1 m = 100 cm para el área', 'convirtió mal unidades de área', null, 'usó la conversión a mm²'],
+    exp: '1 m² es un cuadrado de 100 cm × 100 cm = 10 000 cm². Entonces 8 m² = 8 × 10 000 = 80 000 cm². (Y en mm² serían 8 000 000.)' },
+  { eje: 'M', t: 'Diseño del huerto',
+    q: 'Un huerto rectangular debe tener 40 m² de área y 26 m de perímetro. Sus lados son números enteros. ¿Cuáles son sus medidas?',
+    opts: ['4 m por 10 m', '2 m por 20 m', '6 m por 7 m', '5 m por 8 m'], ok: 3,
+    err: ['cumple el área pero no el perímetro', 'cumple el área pero no el perímetro', 'cumple el perímetro pero no el área', null],
+    exp: '5 × 8 = 40 m² ✓ y 5 + 8 + 5 + 8 = 26 m ✓. Las otras: 4 × 10 tiene perímetro 28; 2 × 20 tiene 44; 6 × 7 tiene área 42.' },
+  { eje: 'M', t: 'Banderín y letrero',
+    q: 'Un banderín triangular tiene base 18 cm y altura 10 cm. Un letrero con forma de paralelogramo tiene base 15 cm, altura 8 cm y lado oblicuo 10 cm. ¿Qué es correcto?',
+    opts: ['Banderín 90 cm² y letrero 120 cm²: el letrero tiene más área', 'Banderín 180 cm² y letrero 120 cm²: el banderín tiene más área', 'Banderín 90 cm² y letrero 150 cm²: el letrero tiene más área', 'Banderín 180 cm² y letrero 150 cm²: el banderín tiene más área'], ok: 0,
+    err: [null, 'olvidó dividir por 2 en el triángulo', 'usó el lado oblicuo como altura', 'olvidó dividir por 2 y usó el lado oblicuo'],
+    exp: 'Triángulo: base × altura ÷ 2 = 18 × 10 ÷ 2 = 90 cm². Paralelogramo: base × altura = 15 × 8 = 120 cm². La altura es la perpendicular (8), NO el lado oblicuo (10).' },
+  { eje: 'M', t: 'Cubierta de una mesa',
+    q: 'La cubierta de una mesa es un trapecio de bases 40 cm y 60 cm, con altura 30 cm. Se cubrirán dos mesas iguales. ¿Cuál es el área de una cubierta y cuánto material se necesita para las dos?',
+    opts: ['3 000 cm² y 6 000 cm²', '1 500 cm² y 3 000 cm²', '72 000 cm² y 144 000 cm²', '1 500 cm² y 1 500 cm²'], ok: 1,
+    err: ['olvidó dividir por 2 en el trapecio', null, 'multiplicó las tres medidas', 'olvidó que son dos mesas'],
+    exp: 'Trapecio: (base mayor + base menor) × altura ÷ 2 = (60 + 40) × 30 ÷ 2 = 100 × 30 ÷ 2 = 1 500 cm². Dos mesas: 2 × 1 500 = 3 000 cm².' },
+  { eje: 'M', t: 'Desafío de superficie irregular', fig: pgSvgIrregular,
+    q: 'Cada cuadrado de la cuadrícula mide 1 cm². ¿Cuál es el área de la región gris?',
+    opts: ['12 cm²', '8 cm²', '10 cm²', '9 cm²'], ok: 2,
+    err: ['contó los medios cuadrados como enteros', 'no contó los medios cuadrados', null, 'contó mal los medios cuadrados'],
+    exp: 'Cuadrados completos: 8. Medios cuadrados (triángulos): 4, y 2 medios forman 1 entero, así que valen 2. Área = 8 + 2 = 10 cm².' },
+
+  // ═══ DATOS Y AZAR (guía: problemas 25–30) ═══
+  { eje: 'E', t: 'Preferencias de colación', fig: pgSvgBars,
+    q: 'El gráfico muestra la colación preferida de un grupo (cada uno eligió una sola). ¿Cuántos respondieron y qué dos colaciones conviene priorizar?',
+    opts: ['35 estudiantes; sándwich y fruta', '35 estudiantes; galletas y yogur', '5 estudiantes; sándwich y fruta', '32 estudiantes; sándwich y fruta'], ok: 0,
+    err: [null, 'eligió las menos preferidas', 'contó las barras en vez de sumar sus valores', 'leyó mal algún valor del gráfico'],
+    exp: 'Total: 8 + 6 + 11 + 3 + 7 = 35 estudiantes. Las más elegidas son sándwich (11) y fruta (8).' },
+  { eje: 'E', t: 'Registro de la biblioteca', fig: () => PG_TABLA_BIBLIO,
+    q: 'En cuatro días se prestaron 60 libros en total. ¿Cuántos se prestaron el miércoles y qué día tuvo más préstamos?',
+    opts: ['18; el jueves', '42; el miércoles', '18; el miércoles', '8; el jueves'], ok: 2,
+    err: ['no comparó el dato que encontró', 'puso la suma de los otros días', null, 'se equivocó al restar'],
+    exp: 'Los otros días suman 14 + 11 + 17 = 42. Miércoles: 60 − 42 = 18. Como 18 > 17, el miércoles tuvo más préstamos.' },
+  { eje: 'E', t: 'La temperatura semanal', fig: pgSvgLine,
+    q: 'El gráfico muestra la temperatura de lunes a jueves. El viernes se registraron 12 °C, pero falta ese punto. ¿Cuál es la diferencia entre la mayor y la menor temperatura de la semana?',
+    opts: ['7 °C', '9 °C', '4 °C', '33 °C'], ok: 1,
+    err: ['no incluyó el dato del viernes', null, 'restó datos que no son el mayor y el menor', 'sumó en vez de restar'],
+    exp: 'Datos: 14, 17, 21, 16 y 12 (viernes). Mayor: 21 °C. Menor: 12 °C (¡el viernes!). Diferencia: 21 − 12 = 9 °C.' },
+  { eje: 'E', t: 'Promedio de lecturas',
+    q: 'Cuatro estudiantes leyeron 7, 11, 14 y 8 páginas. Un compañero sumó y dividió por 5. ¿Cuál es el promedio correcto y qué significa?',
+    opts: ['8 páginas: lo que leyó la mayoría', '40 páginas: lo que leyeron entre todos', '10 páginas: lo que leyó la mayoría', '10 páginas: lo que leería cada uno si todos hubieran leído lo mismo'], ok: 3,
+    err: ['dividió por 5 en vez de 4', 'confundió la suma con el promedio', 'no entiende qué representa el promedio', null],
+    exp: 'Suma: 7 + 11 + 14 + 8 = 40. Son 4 datos, así que 40 ÷ 4 = 10 páginas. El promedio es lo que tocaría a cada uno si se repartiera parejo.' },
+  { eje: 'E', t: 'Diagrama de tallo y hojas',
+    q: 'Tiempos (minutos): 15, 22, 19, 27, 24, 13, 22, 28. Luego llega un nuevo dato: 26. ¿Cuál es el diagrama de tallo y hojas correcto (tallo = decenas)?',
+    opts: ['1 | 3 5 9<br>2 | 2 4 6 7 8', '1 | 3 5 9<br>2 | 2 2 4 6 7 8', '1 | 3 5 9<br>2 | 2 2 4 7 8', '1 | 13 15 19<br>2 | 22 22 24 26 27 28'], ok: 1,
+    err: ['eliminó el dato repetido (22)', null, 'olvidó agregar el dato nuevo (26)', 'escribió el número completo en las hojas'],
+    exp: 'Tallo = decenas, hoja = unidades, ordenadas. Tallo 1: 13, 15, 19 → 3 5 9. Tallo 2: 22, 22, 24, 26, 27, 28 → 2 2 4 6 7 8. Los repetidos se escriben las dos veces.', mono: true },
+  { eje: 'E', t: 'Desafío de azar',
+    q: 'Una bolsa tiene 1 ficha azul, 7 verdes y 2 rojas, todas iguales en tamaño. Se saca una al azar. Una estudiante dice que sacar verde es SEGURO. ¿Qué es correcto?',
+    opts: ['Tiene razón: verde es seguro porque hay más verdes', 'Todos los colores son igual de probables porque hay 3 colores', 'Verde es imposible; roja es más probable que verde', 'Verde es posible (muy probable), no seguro; sacar amarilla es imposible; sacar alguna ficha es seguro'], ok: 3,
+    err: ['confunde muy probable con seguro', 'cree que cada color tiene la misma posibilidad', 'invierte la comparación de posibilidades', null],
+    exp: 'Verde no es seguro, porque también puede salir azul o roja; es lo más probable (7 de 10). Amarilla es imposible (no hay). Sacar alguna ficha es seguro. Roja (2 de 10) es menos probable que verde (7 de 10).' },
+];
+
+// ── Utilidades ───────────────────────────────────────────────
+function pgFmt(s) {
+  return String(s)
+    .replace(/\{(\d+) (\d+)\/(\d+)\}/g, '<span class="pg-mix">$1<span class="pg-fr"><span>$2</span><span>$3</span></span></span>')
+    .replace(/\{(\d+)\/(\d+)\}/g, '<span class="pg-fr"><span>$1</span><span>$2</span></span>');
+}
+function pgPlain(s) {  // para el informe por Telegram: {1 1/2} → 1 1/2
+  return String(s).replace(/<br>/g, ' / ').replace(/\{([^}]+)\}/g, '$1');
+}
+const PG_LETRAS = ['A', 'B', 'C', 'D'];
+
+let pg = null;          // estado en curso
+let pgLockT = null;
+let pgShownAt = 0;
+
+function pgNuevo() {
+  return { answers: Array(PG_PREGUNTAS.length).fill(null), times: Array(PG_PREGUNTAS.length).fill(0),
+    cambios: Array(PG_PREGUNTAS.length).fill(0), start: Date.now(), qi: 0, entregada: false };
+}
+function pgLoad() {
+  try { const s = JSON.parse(localStorage.getItem(PG_KEY)); if (s && s.answers && s.answers.length === PG_PREGUNTAS.length) return s; } catch (e) {}
+  return null;
+}
+function pgSave() { try { localStorage.setItem(PG_KEY, JSON.stringify(pg)); } catch (e) {} }
+
+// ── Intro ────────────────────────────────────────────────────
+function pgOpenIntro() {
+  const s = pgLoad();
+  const enCurso = s && !s.entregada && s.answers.some(a => a !== null);
+  document.getElementById('pg-resume-btn').style.display = enCurso ? 'block' : 'none';
+  document.getElementById('pg-last').innerHTML = (s && s.entregada && s.resultado)
+    ? `Última vez: <b>${s.resultado.correctas} de ${s.resultado.total}</b> (nota ${s.resultado.nota})` +
+      ` · <a href="#" onclick="pgVerUltima();return false">ver corrección</a>` : '';
+  showScreen('pg-intro-screen');
+}
+function pgStart(reanudar) {
+  pg = (reanudar && pgLoad()) || pgNuevo();
+  if (!reanudar) pgSave();
+  pgRender();
+  showScreen('pg-quiz-screen');
+}
+function pgVerUltima() { pg = pgLoad(); pgShowResult(); }
+
+// ── Pregunta ─────────────────────────────────────────────────
+function pgAccumTime() {
+  if (pgShownAt && pg) { pg.times[pg.qi] += Math.round((Date.now() - pgShownAt) / 1000); pgShownAt = 0; }
+}
+function pgRender() {
+  const i = pg.qi, P = PG_PREGUNTAS[i], E = PG_EJES[P.eje];
+  document.getElementById('pg-prog-text').textContent = `Pregunta ${i + 1} de ${PG_PREGUNTAS.length}`;
+  const resp = pg.answers.filter(a => a !== null).length;
+  document.getElementById('pg-progress-fill').style.width = (100 * resp / PG_PREGUNTAS.length) + '%';
+  const pill = document.getElementById('pg-eje-pill');
+  pill.textContent = `${E.icon} ${E.name}`; pill.style.background = E.color;
+  document.getElementById('pg-q-title').textContent = P.t;
+  document.getElementById('pg-q-text').innerHTML = pgFmt(P.q);
+  document.getElementById('pg-q-fig').innerHTML = P.fig ? P.fig() : '';
+  const wrap = document.getElementById('pg-options');
+  wrap.innerHTML = '';
+  P.opts.forEach((o, k) => {
+    const b = document.createElement('button');
+    b.className = 'pg-opt' + (pg.answers[i] === k ? ' sel' : '') + (pg.answers[i] === null ? ' locked' : '') + (P.mono ? ' mono' : '');
+    b.innerHTML = `<span class="pg-opt-label">${PG_LETRAS[k]}</span><span>${pgFmt(o)}</span>`;
+    b.onclick = () => pgPick(k);
+    wrap.appendChild(b);
+  });
+  // Freno anti-impulso: solo la primera vez que ve la pregunta sin responder
+  clearTimeout(pgLockT);
+  if (pg.answers[i] === null) {
+    pgLockT = setTimeout(() => wrap.querySelectorAll('.pg-opt').forEach(b => b.classList.remove('locked')), PG_THINK_MS);
+  }
+  document.getElementById('pg-prev-btn').disabled = i === 0;
+  const last = i === PG_PREGUNTAS.length - 1;
+  document.getElementById('pg-next-btn').textContent = last ? 'Revisar y entregar ✓' : 'Siguiente →';
+  pgRenderDots();
+  pgShownAt = Date.now();
+  window.scrollTo(0, 0);
+}
+function pgRenderDots() {
+  const d = document.getElementById('pg-dots');
+  d.innerHTML = PG_PREGUNTAS.map((P, k) =>
+    `<button class="pg-dot${pg.answers[k] !== null ? ' done' : ''}${k === pg.qi ? ' cur' : ''}" onclick="pgGo(${k})" style="--c:${PG_EJES[P.eje].color}">${k + 1}</button>`).join('');
+}
+function pgPick(k) {
+  const i = pg.qi;
+  const b = document.querySelectorAll('#pg-options .pg-opt')[k];
+  if (b && b.classList.contains('locked')) return;
+  if (pg.answers[i] !== null && pg.answers[i] !== k) pg.cambios[i]++;
+  pg.answers[i] = k;
+  document.querySelectorAll('#pg-options .pg-opt').forEach((x, j) => x.classList.toggle('sel', j === k));
+  pgSave();
+  pgRenderDots();
+  const resp = pg.answers.filter(a => a !== null).length;
+  document.getElementById('pg-progress-fill').style.width = (100 * resp / PG_PREGUNTAS.length) + '%';
+}
+function pgGo(k) { pgAccumTime(); pg.qi = k; pgSave(); pgRender(); }
+function pgPrev() { if (pg.qi > 0) pgGo(pg.qi - 1); }
+function pgNext() {
+  if (pg.qi < PG_PREGUNTAS.length - 1) return pgGo(pg.qi + 1);
+  pgAccumTime(); pgSave();
+  const faltan = pg.answers.map((a, k) => a === null ? k + 1 : null).filter(x => x);
+  if (faltan.length) {
+    if (!confirm(`Te faltan ${faltan.length} pregunta(s): ${faltan.join(', ')}.\n\n¿Quieres entregar igual?`)) { pgGo(faltan[0] - 1); return; }
+  } else if (!confirm('¿Revisaste todo, Millaray? Al entregar ya no puedes cambiar respuestas.')) { pgShownAt = Date.now(); return; }
+  pgEntregar();
+}
+function pgSalir() {
+  pgAccumTime(); pgSave();
+  showScreen('mode-screen');
+}
+
+// ── Corrección y análisis ────────────────────────────────────
+function pgNota(c, t) {  // escala chilena, 60 % de exigencia
+  const p = t ? c / t : 0;
+  const n = p >= 0.6 ? 4 + 3 * (p - 0.6) / 0.4 : 1 + 3 * p / 0.6;
+  return (Math.round(n * 10) / 10).toFixed(1).replace('.', ',');
+}
+function pgAnalizar() {
+  const det = PG_PREGUNTAS.map((P, k) => {
+    const a = pg.answers[k];
+    return { n: k + 1, eje: P.eje, titulo: P.t, elegida: a === null ? null : PG_LETRAS[a], correcta: PG_LETRAS[P.ok],
+      ok: a === P.ok, blanco: a === null, seg: pg.times[k], cambios: pg.cambios[k],
+      error: (a !== null && a !== P.ok) ? pgPlain(P.err[a] || '') : null };
+  });
+  const porEje = {};
+  Object.keys(PG_EJES).forEach(e => {
+    const xs = det.filter(d => d.eje === e);
+    porEje[e] = { nombre: PG_EJES[e].name, correctas: xs.filter(d => d.ok).length, total: xs.length };
+  });
+  const correctas = det.filter(d => d.ok).length;
+  const apuradas = det.filter(d => !d.ok && !d.blanco && d.seg < PG_FAST_S).map(d => d.n);
+  return { correctas, total: det.length, nota: pgNota(correctas, det.length), porEje, detalle: det, apuradas,
+    duracion_min: Math.round((Date.now() - pg.start) / 60000), tiempo_activo_min: Math.round(pg.times.reduce((a, b) => a + b, 0) / 60) };
+}
+function pgEntregar() {
+  pg.entregada = true;
+  pg.resultado = pgAnalizar();
+  pg.enviado = false;
+  pgSave();
+  pgShowResult();
+  pgEnviar();
+}
+function pgEnviar() {
+  const r = pg.resultado;
+  const estado = document.getElementById('pg-send-status');
+  estado.className = 'pg-send'; estado.textContent = 'Enviando resultado al papá…';
+  fetch('/api/app/milla/resultado', {
+    method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ prueba: 'global-mate-5b-2026-11', titulo: 'Ensayo Prueba Global Matemática 5° básico', ...r }),
+  }).then(x => {
+    if (!x.ok) throw new Error(x.status);
+    pg.enviado = true; pgSave();
+    estado.className = 'pg-send ok'; estado.textContent = '✅ Resultado enviado al papá';
+  }).catch(() => {
+    estado.className = 'pg-send fail';
+    estado.innerHTML = '⚠️ No se pudo enviar el resultado. Abre la app desde <b>casa.quantumcelc.cl</b> (con tu sesión) y vuelve a intentar. <button class="pg-retry" onclick="pgEnviar()">Reintentar</button>';
+  });
+}
+function pgShowResult() {
+  const r = pg.resultado;
+  const p = r.correctas / r.total;
+  document.getElementById('pg-res-title').textContent =
+    p >= 0.85 ? '¡Excelente, Millaray! 🌟' : p >= 0.6 ? '¡Bien hecho, Millaray! 💪' : 'Buen esfuerzo, Millaray 🌱';
+  document.getElementById('pg-res-score').innerHTML = `<b>${r.correctas}</b> de ${r.total} correctas · nota <b>${r.nota}</b>`;
+  document.getElementById('pg-res-ejes').innerHTML = Object.entries(r.porEje).map(([e, v]) => {
+    const E = PG_EJES[e], w = Math.round(100 * v.correctas / v.total);
+    return `<div class="pg-eje-row"><span class="pg-eje-name">${E.icon} ${E.name}</span>` +
+      `<span class="pg-eje-bar"><span style="width:${w}%;background:${E.color}"></span></span>` +
+      `<span class="pg-eje-val">${v.correctas}/${v.total}</span></div>`;
+  }).join('');
+  document.getElementById('pg-res-review').innerHTML = PG_PREGUNTAS.map((P, k) => {
+    const d = r.detalle[k];
+    const tu = d.blanco ? '<i>sin responder</i>' : `${d.elegida}) ${pgFmt(P.opts[pg.answers[k]])}`;
+    return `<details class="pg-rev ${d.ok ? 'ok' : 'bad'}"${d.ok ? '' : ' open'}>` +
+      `<summary><span class="pg-rev-mark">${d.ok ? '✓' : '✗'}</span> ${k + 1}. ${P.t}</summary>` +
+      `<div class="pg-rev-body"><p>${pgFmt(P.q)}</p>` +
+      (d.ok ? '' : `<p class="pg-rev-tu">Tu respuesta: ${tu}</p>`) +
+      `<p class="pg-rev-ok">Correcta: ${d.correcta}) ${pgFmt(P.opts[P.ok])}</p>` +
+      `<p class="pg-rev-exp">💡 ${pgFmt(P.exp)}</p></div></details>`;
+  }).join('');
+  const estado = document.getElementById('pg-send-status');
+  if (pg.enviado) { estado.className = 'pg-send ok'; estado.textContent = '✅ Resultado enviado al papá'; }
+  showScreen('pg-result-screen');
+}
+function pgRepetir() {
+  if (!confirm('¿Empezar la prueba de nuevo desde cero?')) return;
+  const prev = pgLoad();
+  pg = pgNuevo();
+  if (prev && prev.resultado) pg.anterior = { correctas: prev.resultado.correctas, nota: prev.resultado.nota };
+  pgSave(); pgRender(); showScreen('pg-quiz-screen');
+}
+
+function pgOpenNueva() {
+  const s = pgLoad();
+  if (s && !s.entregada && s.answers.some(a => a !== null) &&
+      !confirm('Tienes una prueba a medias. ¿Empezar una nueva y borrar esas respuestas?')) return;
+  pgStart(false);
+}
+
+// ════════════════════════════════════════
 //  INIT
 // ════════════════════════════════════════
 updateHdrScore();
@@ -4250,6 +4925,7 @@ renderEngBlocks();
 renderSciBlocks();
 vtRefreshEntryPill();
 sbRefreshEntryPill();
+Plataforma.iniciar();
 </script>
 </body>
 </html>
