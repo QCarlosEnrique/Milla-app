@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Estudia con Milla 📚</title>
+  <script>
+    // La copia de GitHub Pages no puede guardar en el servidor ni mandarle
+    // resultados al papá: siempre se usa la de la plataforma familiar.
+    if (location.hostname.endsWith('github.io')) {
+      location.replace('https://familia.quantumcelc.cl/apps/milla/index.html' + location.hash);
+    }
+  </script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
 
@@ -4873,7 +4880,7 @@ function pgEnviar() {
     estado.className = 'pg-send ok'; estado.textContent = '✅ Resultado enviado al papá';
   }).catch(() => {
     estado.className = 'pg-send fail';
-    estado.innerHTML = '⚠️ No se pudo enviar el resultado. Abre la app desde <b>casa.quantumcelc.cl</b> (con tu sesión) y vuelve a intentar. <button class="pg-retry" onclick="pgEnviar()">Reintentar</button>';
+    estado.innerHTML = '⚠️ No se pudo enviar el resultado. Abre la app desde <b>familia.quantumcelc.cl</b> (con tu sesión) y vuelve a intentar. <button class="pg-retry" onclick="pgEnviar()">Reintentar</button>';
   });
 }
 function pgShowResult() {
@@ -4926,6 +4933,8 @@ renderSciBlocks();
 vtRefreshEntryPill();
 sbRefreshEntryPill();
 Plataforma.iniciar();
+// Entrada directa al ensayo desde la casilla de la plataforma
+if (location.hash === '#prueba-global') pgOpenIntro();
 </script>
 </body>
 </html>
