@@ -1022,6 +1022,8 @@
     #pg-q-title { color: #a93226; font-weight: 900; font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
     #pg-q-text { color: #222; font-weight: 700; font-size: clamp(1rem,3.8vw,1.15rem); line-height: 1.6; }
     #pg-q-fig { text-align: center; }
+    #pg-q-txt:not(:empty) { background: #fef9e7; border-left: 5px solid #f39c12; border-radius: 12px; padding: 12px 14px; margin-bottom: 12px;
+      font-weight: 600; font-size: clamp(.92rem,3.4vw,1rem); line-height: 1.6; color: #333; max-height: 46vh; overflow-y: auto; }
     .pg-fig { width: 100%; max-width: 340px; margin: 12px auto 0; display: block; font-family: 'Nunito', sans-serif; }
     .pg-table { margin: 12px auto 0; border-collapse: collapse; font-weight: 700; font-size: .9rem; }
     .pg-table th, .pg-table td { border: 2px solid #ccc; padding: 6px 9px; text-align: center; }
@@ -1112,11 +1114,11 @@
 
     <!-- Grid 2×2 -->
     <div class="subjects-grid">
-      <button id="card-lang" class="subj-card small" onclick="showComingSoon('lang')">
-        <span class="soon-badge">Próximamente</span>
+      <button id="card-lang" class="subj-card small" onclick="pgOpenIntro('leng')">
         <span class="s-icon">📖</span>
         <span class="s-name">Lenguaje</span>
-        <span class="s-desc">Lectura y escritura</span>
+        <span class="s-desc">Ensayo Prueba Global</span>
+        <span class="s-cta-sm">Practicar →</span>
       </button>
 
       <button id="card-sci" class="subj-card small" onclick="showScreen('sci-blocks-screen')">
@@ -1427,16 +1429,16 @@
 
   <!-- ════════ PANTALLA: PRUEBA GLOBAL — INTRO ════════ -->
   <div id="pg-intro-screen" class="screen">
-    <div class="back-row" style="margin-bottom:6px"><button class="back-btn" onclick="showScreen('mode-screen')">← Matemática</button></div>
+    <div class="back-row" style="margin-bottom:6px"><button class="back-btn" id="pg-intro-back" onclick="showScreen(pgT().back)">← Volver</button></div>
     <h2 class="screen-title" style="color:#a93226">📝 Ensayo Prueba Global</h2>
-    <p class="screen-sub">Matemática 5° básico · 30 preguntas de alternativas</p>
+    <p class="screen-sub" id="pg-intro-sub">5° básico · 30 preguntas de alternativas</p>
     <div class="pg-card">
       <h3>¿Cómo funciona?</h3>
       <ul>
-        <li>Son los mismos 5 temas de la guía del profe: fracciones, decimales, geometría, medición y datos.</li>
+        <li id="pg-intro-temas"></li>
         <li>Es como la prueba de verdad: <b>no te digo si está bien hasta que entregues</b>.</li>
         <li>Puedes volver atrás y cambiar respuestas con los números de abajo.</li>
-        <li>Usa cuaderno y lápiz para hacer los cálculos. ¡Lee cada pregunta con calma!</li>
+        <li id="pg-intro-tip"></li>
         <li>Si cierras la app, tus respuestas quedan guardadas.</li>
       </ul>
       <p style="margin-top:8px">Al terminar verás la corrección de cada pregunta, paso a paso. 💪</p>
@@ -1458,6 +1460,7 @@
     <div id="pg-progress-track"><div id="pg-progress-fill" style="width:0%"></div></div>
     <div class="pg-card">
       <div id="pg-q-title"></div>
+      <div id="pg-q-txt"></div>
       <div id="pg-q-text"></div>
       <div id="pg-q-fig"></div>
     </div>
@@ -1490,7 +1493,7 @@
   <div id="mode-screen" class="screen">
     <h2 class="screen-title">🔢 Matemática</h2>
     <p class="screen-sub">Elige qué tipo de operación practicar</p>
-    <button class="pg-entry" onclick="pgOpenIntro()">
+    <button class="pg-entry" onclick="pgOpenIntro('mate')">
       <span class="icon">📝</span>
       <span>Ensayo Prueba Global<small>30 alternativas · lunes 30 nov · con corrección</small></span>
     </button>
@@ -4477,9 +4480,8 @@ const Plataforma = crearPuentePlataforma('milla', aplicarDesdePlataforma);
 // ════════════════════════════════════════
 const PG_THINK_MS = 1300;  // freno anti-impulso (reflexividad p1), igual que vt-
 const PG_FAST_S = 12;      // respuesta incorrecta en menos de esto = posible apuro
-const PG_KEY = 'milla_pg_global_mate_v1';
 
-const PG_EJES = {
+const PG_EJES_MATE = {
   F: { name: 'Fracciones', icon: '🍕', color: '#e67e22' },
   D: { name: 'Decimales', icon: '🔟', color: '#2980b9' },
   G: { name: 'Geometría y plano', icon: '📐', color: '#8e44ad' },
@@ -4563,7 +4565,7 @@ const PG_TABLA_BIBLIO = '<table class="pg-table"><tr><th>Día</th><td>Lunes</td>
 
 // ── Banco de preguntas ───────────────────────────────────────
 // ok = índice correcto · err[i] = error que delata la alternativa i (null en la correcta)
-const PG_PREGUNTAS = [
+const PG_PREG_MATE = [
   // ═══ FRACCIONES (guía: problemas 1–6) ═══
   { eje: 'F', t: 'La colecta solidaria',
     q: 'El curso juntó {7/8} kg de semillas el lunes y {5/8} kg el martes. ¿Cuántos kilogramos juntaron en total?',
@@ -4725,6 +4727,205 @@ const PG_PREGUNTAS = [
     exp: 'Verde no es seguro, porque también puede salir azul o roja; es lo más probable (7 de 10). Amarilla es imposible (no hay). Sacar alguna ficha es seguro. Roja (2 de 10) es menos probable que verde (7 de 10).' },
 ];
 
+
+// ── Ensayo Prueba Global de LENGUAJE (temario oficial, unidades 3 y 4) ──
+// No hubo guía del profesor: sigue el temario del colegio. "Trabaja con las
+// palabras" (temas del libro) se cubre con vocabulario en contexto (L4).
+const PG_TEXTO_1 = '<b>Texto 1 · El cóndor andino</b><br>' +
+  'El cóndor andino es una de las aves voladoras más grandes del mundo: con las alas abiertas puede medir más de tres metros. ' +
+  'Vive en la cordillera de los Andes, desde Venezuela hasta el sur de Chile. Se alimenta principalmente de animales muertos, ' +
+  'por lo que ayuda a mantener limpio su ambiente. Puede planear durante horas casi sin mover las alas, aprovechando las corrientes ' +
+  'de aire caliente. Hoy está en peligro por la caza y el envenenamiento, y por eso en Chile está protegido por ley.';
+const PG_TEXTO_2 = '<b>Texto 2 · El guardián del cielo</b><br>' +
+  'Cuenta mi abuelo que, cuando él era niño, el cóndor era el guardián del cielo. Cada mañana, al salir el sol, el ave abría ' +
+  'sus alas enormes como una manta negra sobre la cordillera, y el viento le obedecía. "El cóndor no se apura", decía mi abuelo, ' +
+  '"porque sabe que el cielo entero es su casa".';
+
+const PG_EJES_LENG = {
+  O: { name: 'Ortografía', icon: '✏️', color: '#e67e22' },
+  P: { name: 'Adjetivos y afijos', icon: '🧩', color: '#2980b9' },
+  L: { name: 'Comprensión lectora', icon: '📖', color: '#27ae60' },
+  V: { name: 'Poesía y métrica', icon: '🎵', color: '#8e44ad' },
+  T: { name: 'Conectores, reportaje y registros', icon: '🗞️', color: '#e91e8c' },
+};
+
+const PG_PREG_LENG = [
+  // ═══ ORTOGRAFÍA: tilde diacrítica y c, s, z ═══
+  { eje: 'O', t: 'Tilde diacrítica',
+    q: '¿Cuál oración está escrita correctamente?',
+    opts: ['¿Tu quieres que te de el libro?', '¿Tú quieres que te dé el libro?', '¿Tú quieres que té dé el libro?', '¿Tu quieres que te dé él libro?'], ok: 1,
+    err: ['no reconoce tú (persona) ni dé (verbo dar)', null, 'confunde té (bebida) con te (pronombre)', 'confunde tu/tú y el/él'],
+    exp: '"Tú" lleva tilde porque es la persona (tú quieres). "Dé" lleva tilde porque es el verbo dar. "Te" (pronombre) y "el" (artículo, va antes de un sustantivo: el libro) van sin tilde.' },
+  { eje: 'O', t: 'El y él',
+    q: 'Completa la oración: "___ perro es de ___".',
+    opts: ['Él / el', 'El / el', 'El / él', 'Él / él'], ok: 2,
+    err: ['invirtió el artículo y el pronombre', 'no reconoce el pronombre él', null, 'puso tilde también al artículo'],
+    exp: 'El primero acompaña al sustantivo "perro": es artículo, sin tilde (El perro). El segundo reemplaza a una persona (de él = de ese niño): es pronombre, con tilde.' },
+  { eje: 'O', t: 'Si y sí',
+    q: 'Completa: "___ estudias, te irá bien." —¿Vienes a la biblioteca? —___, voy contigo.',
+    opts: ['Si / Sí', 'Sí / Si', 'Si / Si', 'Sí / Sí'], ok: 0,
+    err: [null, 'invirtió condición y afirmación', 'no reconoce el sí de afirmación', 'puso tilde también al si de condición'],
+    exp: '"Si" sin tilde expresa una condición (si estudias...). "Sí" con tilde es la afirmación, lo contrario de "no".' },
+  { eje: 'O', t: 'Plural con z',
+    q: '¿Cuál es el plural correcto de "lápiz"?',
+    opts: ['lápizes', 'lápises', 'lapizes', 'lápices'], ok: 3,
+    err: ['no cambió la z por c', 'cambió la z por s', 'no cambió la z por c y olvidó la tilde', null],
+    exp: 'Las palabras que terminan en z la cambian por c en el plural: lápiz → lápices, luz → luces, pez → peces.' },
+  { eje: 'O', t: 'Uso de c, s y z',
+    q: '¿Cuál palabra está bien escrita?',
+    opts: ['pansito', 'lucesita', 'pececito', 'florsita'], ok: 2,
+    err: ['escribió -sito en vez de -cito', 'escribió -sita en vez de -cita', null, 'escribió -sita en vez de -cita'],
+    exp: 'Los diminutivos terminados en -cito / -cita / -ecito se escriben con c: pancito, lucecita, pececito, florcita.' },
+  { eje: 'O', t: 'Palabras con -ción y -sión',
+    q: '¿Cuál palabra está bien escrita?',
+    opts: ['televición', 'canción', 'confución', 'explocion'], ok: 1,
+    err: ['escribió -ción en una palabra con -sión', null, 'escribió -ción en una palabra con -sión', 'escribió -cion en una palabra con -sión (y sin tilde)'],
+    exp: 'Canción va con -ción. Las otras se escriben con -sión: televisión, confusión, explosión. Pista: si existe una palabra de la familia con s (confuso, explosivo), se escribe -sión.' },
+
+  // ═══ ADJETIVOS Y AFIJOS ═══
+  { eje: 'P', t: 'Encontrar los adjetivos',
+    q: 'En la oración "La niña curiosa abrió la caja vieja", ¿cuáles son los adjetivos?',
+    opts: ['niña y caja', 'curiosa y vieja', 'abrió y caja', 'la y curiosa'], ok: 1,
+    err: ['confunde sustantivo con adjetivo', null, 'confunde verbo con adjetivo', 'confunde artículo con adjetivo'],
+    exp: 'Los adjetivos dicen cómo es el sustantivo: la niña es curiosa, la caja es vieja. "Niña" y "caja" son sustantivos; "abrió" es verbo; "la" es artículo.' },
+  { eje: 'P', t: 'Concordancia del adjetivo',
+    q: 'Completa: "Las montañas estaban ___ después de la tormenta".',
+    opts: ['nevado', 'nevada', 'nevados', 'nevadas'], ok: 3,
+    err: ['no concordó en género ni número', 'no concordó en número', 'no concordó en género', null],
+    exp: 'El adjetivo concuerda con el sustantivo en género y número. "Montañas" es femenino y plural → nevadas.' },
+  { eje: 'P', t: 'Grado del adjetivo',
+    q: 'En "Este helado está riquísimo", el adjetivo está en grado:',
+    opts: ['Positivo', 'Comparativo', 'Superlativo', 'No es un adjetivo'], ok: 2,
+    err: ['no reconoce el sufijo -ísimo', 'cree que compara con otra cosa', null, 'no reconoce el adjetivo'],
+    exp: '"Riquísimo" lleva el sufijo -ísimo, que expresa la cualidad en el grado máximo: es superlativo. Positivo sería "rico"; comparativo, "más rico que...".' },
+  { eje: 'P', t: 'El prefijo des-',
+    q: '¿Qué significa el prefijo "des-" en "deshacer" y "desordenar"?',
+    opts: ['Volver a hacer', 'Lo contrario o lo opuesto', 'Antes de', 'Muy grande'], ok: 1,
+    err: ['confunde des- con re-', null, 'confunde des- con pre-', 'confunde des- con super-'],
+    exp: '"Des-" indica lo contrario: deshacer es lo opuesto de hacer, desordenar lo opuesto de ordenar. "Volver a" es re- (rehacer); "antes de" es pre- (prehistoria).' },
+  { eje: 'P', t: 'El sufijo -ería',
+    q: 'En "panadería", "librería" y "zapatería", el sufijo "-ería" indica:',
+    opts: ['La persona que hace algo', 'Algo pequeño', 'El lugar donde se hace o vende algo', 'Una acción'], ok: 2,
+    err: ['confunde -ería con -ero (panadero)', 'confunde -ería con -ito', null, 'no reconoce el significado del sufijo'],
+    exp: '"-ería" forma nombres de lugares donde se hace o vende algo: la panadería vende pan. La persona sería el panadero (-ero).' },
+  { eje: 'P', t: 'Prefijo y sufijo',
+    q: '¿Qué palabra tiene prefijo Y sufijo?',
+    opts: ['rehacer', 'mesita', 'reutilizable', 'casa'], ok: 2,
+    err: ['solo tiene prefijo (re-)', 'solo tiene sufijo (-ita)', null, 'no tiene afijos'],
+    exp: 'Re-utiliz-able: "re-" es el prefijo (volver a) y "-able" el sufijo (que se puede). "Rehacer" solo tiene prefijo, "mesita" solo sufijo y "casa" ninguno.' },
+
+  // ═══ COMPRENSIÓN LECTORA ═══
+  { eje: 'L', t: 'Propósito del texto', txt: PG_TEXTO_1,
+    q: '¿Cuál es el propósito principal del Texto 1?',
+    opts: ['Entretener con una historia inventada', 'Convencer al lector de cazar cóndores', 'Informar sobre las características del cóndor andino', 'Expresar los sentimientos del autor'], ok: 2,
+    err: ['no distingue texto informativo de narrativo', 'no comprendió el texto', null, 'confunde texto informativo con poético'],
+    exp: 'El Texto 1 entrega datos reales (tamaño, dónde vive, qué come, por qué está en peligro): su propósito es informar.' },
+  { eje: 'L', t: 'Vocabulario en contexto', txt: PG_TEXTO_1,
+    q: 'En el Texto 1, "Puede <b>planear</b> durante horas casi sin mover las alas". ¿Qué significa "planear" aquí?',
+    opts: ['Hacer un plan para el futuro', 'Volar deslizándose en el aire sin mover las alas', 'Aterrizar sobre una planicie', 'Caminar por la cordillera'], ok: 1,
+    err: ['usó el otro significado de la palabra, sin mirar el contexto', null, 'no usó las pistas del contexto', 'no usó las pistas del contexto'],
+    exp: 'La pista está en la misma oración: "casi sin mover las alas, aprovechando las corrientes de aire". Planear es volar deslizándose. Una misma palabra puede tener varios significados: el contexto dice cuál es.' },
+  { eje: 'L', t: 'Sintetizar información', txt: PG_TEXTO_1,
+    q: '¿Cuál es el mejor resumen del Texto 1?',
+    opts: ['El cóndor mide más de tres metros con las alas abiertas.', 'El cóndor andino es un ave enorme de los Andes, que se alimenta de animales muertos y está protegida porque está en peligro.', 'El cóndor vive en Venezuela.', 'Los cóndores son malos porque comen animales muertos.'], ok: 1,
+    err: ['eligió un solo detalle, no la idea completa', null, 'eligió un detalle incompleto', 'agregó una opinión que el texto no dice'],
+    exp: 'Un buen resumen junta las ideas principales con pocas palabras: qué es, dónde vive, qué come y su situación. Un detalle suelto no es un resumen, y no se agregan opiniones.' },
+  { eje: 'L', t: 'Lenguaje figurado', txt: PG_TEXTO_2,
+    q: 'En el Texto 2, "abría sus alas enormes <b>como una manta negra sobre la cordillera</b>". ¿Qué quiere decir?',
+    opts: ['Que el cóndor llevaba una manta', 'Que sus alas eran tan grandes que parecían cubrir la cordillera', 'Que la cordillera era de color negro', 'Que hacía frío en la cordillera'], ok: 1,
+    err: ['lo leyó en sentido literal', null, 'no entendió la comparación', 'no entendió la comparación'],
+    exp: 'Es lenguaje figurado: no hay una manta de verdad. Se compara las alas con una manta para mostrar lo grandes y oscuras que se ven sobre la cordillera.' },
+  { eje: 'L', t: 'Comparar textos', txt: PG_TEXTO_1 + '<br><br>' + PG_TEXTO_2,
+    q: '¿Qué tienen en común los dos textos?',
+    opts: ['Los dos son textos informativos con datos', 'Los dos cuentan una leyenda inventada', 'Los dos hablan del cóndor y destacan su gran tamaño y su vuelo', 'Los dos dicen que el cóndor está en peligro'], ok: 2,
+    err: ['no distinguió el tipo de cada texto', 'no distinguió el tipo de cada texto', null, 'atribuyó a los dos un dato que está en uno solo'],
+    exp: 'Ambos tratan del cóndor y muestran sus alas enormes y su vuelo. Pero solo el Texto 1 informa con datos y dice que está en peligro; el Texto 2 es un recuerdo contado con lenguaje poético.' },
+  { eje: 'L', t: 'Diferencia entre textos', txt: PG_TEXTO_1 + '<br><br>' + PG_TEXTO_2,
+    q: '¿En qué se diferencian el Texto 1 y el Texto 2?',
+    opts: ['El Texto 1 entrega datos para informar; el Texto 2 cuenta un recuerdo con lenguaje poético', 'El Texto 1 es una leyenda; el Texto 2 es una noticia', 'El Texto 1 habla del cóndor; el Texto 2 habla del abuelo y no del cóndor', 'No tienen ninguna diferencia'], ok: 0,
+    err: [null, 'invirtió el tipo de los textos', 'no identificó el tema del Texto 2', 'no comparó la forma de los textos'],
+    exp: 'Mismo tema, distinto propósito y forma: el Texto 1 informa con datos objetivos; el Texto 2 narra un recuerdo y usa comparaciones y personificación ("el viento le obedecía").' },
+
+  // ═══ POESÍA: FIGURAS LITERARIAS Y MÉTRICA ═══
+  { eje: 'V', t: 'Figura literaria',
+    q: '¿Qué figura literaria hay en "Tus ojos son dos luceros"?',
+    opts: ['Comparación', 'Metáfora', 'Personificación', 'Hipérbole'], ok: 1,
+    err: ['confunde metáfora con comparación (no hay "como")', null, 'confunde metáfora con personificación', 'confunde metáfora con hipérbole'],
+    exp: 'Es una metáfora: dice que los ojos SON luceros, sin usar "como". Si dijera "tus ojos brillan como luceros" sería una comparación.' },
+  { eje: 'V', t: 'Figura literaria',
+    q: '¿Qué figura literaria hay en "El viento silbaba enojado entre los árboles"?',
+    opts: ['Hipérbole', 'Comparación', 'Onomatopeya', 'Personificación'], ok: 3,
+    err: ['confunde personificación con hipérbole', 'confunde personificación con comparación', 'confunde personificación con onomatopeya', null],
+    exp: 'Personificación: se le dan acciones o sentimientos humanos a algo que no es persona. El viento no puede estar "enojado".' },
+  { eje: 'V', t: 'Figura literaria',
+    q: '¿Qué figura literaria hay en "Te lo he dicho un millón de veces"?',
+    opts: ['Hipérbole', 'Metáfora', 'Personificación', 'Comparación'], ok: 0,
+    err: [null, 'confunde hipérbole con metáfora', 'confunde hipérbole con personificación', 'confunde hipérbole con comparación'],
+    exp: 'Hipérbole: una exageración para dar fuerza a lo que se dice. Nadie lo dijo de verdad un millón de veces.' },
+  { eje: 'V', t: 'Sinalefa',
+    q: '¿En cuál de estos versos hay sinalefa?',
+    opts: ['Los pájaros vuelan', 'Mi perro corre', 'Canta el gallo en la mañana', 'Las flores son lindas'], ok: 2,
+    err: ['no reconoce cuándo se juntan las vocales', 'no reconoce cuándo se juntan las vocales', null, 'no reconoce cuándo se juntan las vocales'],
+    exp: 'Hay sinalefa cuando una palabra termina en vocal y la siguiente empieza con vocal: se pronuncian en una sola sílaba. "Can-ta_el ga-llo_en la ma-ña-na". En los otros versos no se juntan vocales.' },
+  { eje: 'V', t: 'Ley del acento final',
+    q: '¿Cuántas sílabas métricas tiene el verso "Mi corazón"?',
+    opts: ['3', '4', '5', '6'], ok: 2,
+    err: ['restó una sílaba en vez de sumarla', 'no aplicó la ley del acento final', null, 'sumó de más'],
+    exp: 'Mi-co-ra-zón tiene 4 sílabas. Termina en palabra aguda (corazón), así que se SUMA 1: 4 + 1 = 5 sílabas métricas.' },
+  { eje: 'V', t: 'Ley del acento final',
+    q: '¿Cuántas sílabas métricas tiene el verso "Bajo el cielo pálido"?',
+    opts: ['8', '7', '5', '6'], ok: 3,
+    err: ['sumó en vez de restar', 'no aplicó la ley del acento final', 'contó mal las sílabas', null],
+    exp: 'Con sinalefa: Ba-jo_el-cie-lo-pá-li-do = 7 sílabas. Termina en palabra esdrújula (pálido), así que se RESTA 1: 7 − 1 = 6. (Aguda +1, grave igual, esdrújula −1.)' },
+
+  // ═══ CONECTORES, REPORTAJE Y REGISTROS DE HABLA ═══
+  { eje: 'T', t: 'Conector adversativo',
+    q: 'Completa: "Quería ir al parque, ___ empezó a llover".',
+    opts: ['porque', 'pero', 'además', 'entonces'], ok: 1,
+    err: ['usó un conector de causa', null, 'usó un conector que suma ideas', 'usó un conector de consecuencia'],
+    exp: 'Las dos ideas se oponen (quería ir / empezó a llover): se necesita un conector adversativo, como "pero", "sin embargo" o "aunque".' },
+  { eje: 'T', t: 'Reconocer conectores',
+    q: '¿Cuál de estos conectores es adversativo?',
+    opts: ['y', 'por lo tanto', 'también', 'sin embargo'], ok: 3,
+    err: ['confunde adversativo con copulativo', 'confunde adversativo con consecutivo', 'confunde adversativo con aditivo', null],
+    exp: 'Los adversativos oponen o contrastan ideas: pero, sin embargo, aunque, no obstante. "Y" y "también" suman; "por lo tanto" indica consecuencia.' },
+  { eje: 'T', t: 'El reportaje',
+    q: '¿Cuál es el propósito principal de un reportaje?',
+    opts: ['Informar en profundidad sobre un tema, con datos, entrevistas y testimonios', 'Contar una historia inventada con personajes', 'Convencer de comprar un producto', 'Expresar sentimientos con versos y rima'], ok: 0,
+    err: [null, 'confunde reportaje con cuento', 'confunde reportaje con afiche publicitario', 'confunde reportaje con poema'],
+    exp: 'El reportaje es un texto periodístico que investiga un tema a fondo: reúne datos, entrevistas, testimonios y fotografías.' },
+  { eje: 'T', t: 'Partes del reportaje',
+    q: '¿Qué elemento es propio de un reportaje?',
+    opts: ['Estrofas con rima', 'Una moraleja al final', 'Testimonios de personas entrevistadas', 'Personajes fantásticos'], ok: 2,
+    err: ['confunde con el poema', 'confunde con la fábula', null, 'confunde con el cuento o la leyenda'],
+    exp: 'El reportaje incluye testimonios y entrevistas a personas que saben del tema o lo vivieron. La moraleja es de la fábula, la rima del poema.' },
+  { eje: 'T', t: 'Registro formal',
+    q: '¿En qué situación corresponde usar un registro de habla formal?',
+    opts: ['Conversar con amigas en el recreo', 'Exponer un trabajo frente al curso y la directora', 'Mandarle un mensaje a tu hermano', 'Jugar con tu primo'], ok: 1,
+    err: ['no relaciona el registro con la situación', null, 'no relaciona el registro con la situación', 'no relaciona el registro con la situación'],
+    exp: 'El registro formal se usa en situaciones serias o con personas con las que no hay confianza (una exposición, la directora). Con amigos y familia se usa el informal.' },
+  { eje: 'T', t: 'Identificar el registro',
+    q: '"Oye, ¿cachai que mañana no hay clases?" ¿Qué registro de habla es?',
+    opts: ['Formal, porque es una pregunta', 'Formal, porque usa palabras correctas', 'Ninguno, porque es una conversación', 'Informal, porque usa expresiones coloquiales como "oye" y "cachai"'], ok: 3,
+    err: ['no reconoce las marcas del registro informal', 'no reconoce las marcas del registro informal', 'no sabe que toda forma de hablar tiene un registro', null],
+    exp: 'Es informal: usa expresiones coloquiales ("oye", "cachai") propias de una conversación con confianza. En registro formal diríamos: "¿Sabías que mañana no hay clases?".' },
+];
+
+const PG_TESTS = {
+  mate: { prueba: 'global-mate-5b-2026-11', titulo: 'Ensayo Prueba Global Matemática 5° básico',
+    nombre: 'Matemática', key: 'milla_pg_global_mate_v1', back: 'mode-screen',
+    ejes: PG_EJES_MATE, preguntas: PG_PREG_MATE,
+    temas: 'Son los mismos 5 temas de la guía del profe: fracciones, decimales, geometría, medición y datos.',
+    tip: 'Usa cuaderno y lápiz para hacer los cálculos. ¡Lee cada pregunta con calma!' },
+  leng: { prueba: 'global-leng-5b-2026-11', titulo: 'Ensayo Prueba Global Lenguaje 5° básico',
+    nombre: 'Lenguaje', key: 'milla_pg_global_leng_v1', back: 'home-screen',
+    ejes: PG_EJES_LENG, preguntas: PG_PREG_LENG,
+    temas: 'Son los temas de las unidades 3 y 4: ortografía, adjetivos y afijos, lectura, poesía y métrica, conectores, reportaje y registros de habla.',
+    tip: 'En las preguntas de lectura, lee el texto completo antes de mirar las alternativas. ¡Con calma!' },
+};
+let pgTest = 'mate';
+function pgT() { return PG_TESTS[pgTest]; }
+
 // ── Utilidades ───────────────────────────────────────────────
 function pgFmt(s) {
   return String(s)
@@ -4741,17 +4942,23 @@ let pgLockT = null;
 let pgShownAt = 0;
 
 function pgNuevo() {
-  return { answers: Array(PG_PREGUNTAS.length).fill(null), times: Array(PG_PREGUNTAS.length).fill(0),
-    cambios: Array(PG_PREGUNTAS.length).fill(0), start: Date.now(), qi: 0, entregada: false };
+  return { answers: Array(pgT().preguntas.length).fill(null), times: Array(pgT().preguntas.length).fill(0),
+    cambios: Array(pgT().preguntas.length).fill(0), start: Date.now(), qi: 0, entregada: false };
 }
 function pgLoad() {
-  try { const s = JSON.parse(localStorage.getItem(PG_KEY)); if (s && s.answers && s.answers.length === PG_PREGUNTAS.length) return s; } catch (e) {}
+  try { const s = JSON.parse(localStorage.getItem(pgT().key)); if (s && s.answers && s.answers.length === pgT().preguntas.length) return s; } catch (e) {}
   return null;
 }
-function pgSave() { try { localStorage.setItem(PG_KEY, JSON.stringify(pg)); } catch (e) {} }
+function pgSave() { try { localStorage.setItem(pgT().key, JSON.stringify(pg)); } catch (e) {} }
 
 // ── Intro ────────────────────────────────────────────────────
-function pgOpenIntro() {
+function pgOpenIntro(test) {
+  if (test) pgTest = test;
+  const T = pgT();
+  document.getElementById('pg-intro-sub').textContent = `${T.nombre} 5° básico · ${T.preguntas.length} preguntas de alternativas`;
+  document.getElementById('pg-intro-temas').textContent = T.temas;
+  document.getElementById('pg-intro-tip').textContent = T.tip;
+  document.getElementById('pg-intro-back').textContent = T.back === 'mode-screen' ? '← Matemática' : '← Menú';
   const s = pgLoad();
   const enCurso = s && !s.entregada && s.answers.some(a => a !== null);
   document.getElementById('pg-resume-btn').style.display = enCurso ? 'block' : 'none';
@@ -4773,15 +4980,16 @@ function pgAccumTime() {
   if (pgShownAt && pg) { pg.times[pg.qi] += Math.round((Date.now() - pgShownAt) / 1000); pgShownAt = 0; }
 }
 function pgRender() {
-  const i = pg.qi, P = PG_PREGUNTAS[i], E = PG_EJES[P.eje];
-  document.getElementById('pg-prog-text').textContent = `Pregunta ${i + 1} de ${PG_PREGUNTAS.length}`;
+  const i = pg.qi, P = pgT().preguntas[i], E = pgT().ejes[P.eje];
+  document.getElementById('pg-prog-text').textContent = `Pregunta ${i + 1} de ${pgT().preguntas.length}`;
   const resp = pg.answers.filter(a => a !== null).length;
-  document.getElementById('pg-progress-fill').style.width = (100 * resp / PG_PREGUNTAS.length) + '%';
+  document.getElementById('pg-progress-fill').style.width = (100 * resp / pgT().preguntas.length) + '%';
   const pill = document.getElementById('pg-eje-pill');
   pill.textContent = `${E.icon} ${E.name}`; pill.style.background = E.color;
   document.getElementById('pg-q-title').textContent = P.t;
   document.getElementById('pg-q-text').innerHTML = pgFmt(P.q);
   document.getElementById('pg-q-fig').innerHTML = P.fig ? P.fig() : '';
+  document.getElementById('pg-q-txt').innerHTML = P.txt || '';
   const wrap = document.getElementById('pg-options');
   wrap.innerHTML = '';
   P.opts.forEach((o, k) => {
@@ -4797,7 +5005,7 @@ function pgRender() {
     pgLockT = setTimeout(() => wrap.querySelectorAll('.pg-opt').forEach(b => b.classList.remove('locked')), PG_THINK_MS);
   }
   document.getElementById('pg-prev-btn').disabled = i === 0;
-  const last = i === PG_PREGUNTAS.length - 1;
+  const last = i === pgT().preguntas.length - 1;
   document.getElementById('pg-next-btn').textContent = last ? 'Revisar y entregar ✓' : 'Siguiente →';
   pgRenderDots();
   pgShownAt = Date.now();
@@ -4805,8 +5013,8 @@ function pgRender() {
 }
 function pgRenderDots() {
   const d = document.getElementById('pg-dots');
-  d.innerHTML = PG_PREGUNTAS.map((P, k) =>
-    `<button class="pg-dot${pg.answers[k] !== null ? ' done' : ''}${k === pg.qi ? ' cur' : ''}" onclick="pgGo(${k})" style="--c:${PG_EJES[P.eje].color}">${k + 1}</button>`).join('');
+  d.innerHTML = pgT().preguntas.map((P, k) =>
+    `<button class="pg-dot${pg.answers[k] !== null ? ' done' : ''}${k === pg.qi ? ' cur' : ''}" onclick="pgGo(${k})" style="--c:${pgT().ejes[P.eje].color}">${k + 1}</button>`).join('');
 }
 function pgPick(k) {
   const i = pg.qi;
@@ -4818,12 +5026,12 @@ function pgPick(k) {
   pgSave();
   pgRenderDots();
   const resp = pg.answers.filter(a => a !== null).length;
-  document.getElementById('pg-progress-fill').style.width = (100 * resp / PG_PREGUNTAS.length) + '%';
+  document.getElementById('pg-progress-fill').style.width = (100 * resp / pgT().preguntas.length) + '%';
 }
 function pgGo(k) { pgAccumTime(); pg.qi = k; pgSave(); pgRender(); }
 function pgPrev() { if (pg.qi > 0) pgGo(pg.qi - 1); }
 function pgNext() {
-  if (pg.qi < PG_PREGUNTAS.length - 1) return pgGo(pg.qi + 1);
+  if (pg.qi < pgT().preguntas.length - 1) return pgGo(pg.qi + 1);
   pgAccumTime(); pgSave();
   const faltan = pg.answers.map((a, k) => a === null ? k + 1 : null).filter(x => x);
   if (faltan.length) {
@@ -4833,7 +5041,7 @@ function pgNext() {
 }
 function pgSalir() {
   pgAccumTime(); pgSave();
-  showScreen('mode-screen');
+  showScreen(pgT().back);
 }
 
 // ── Corrección y análisis ────────────────────────────────────
@@ -4843,16 +5051,16 @@ function pgNota(c, t) {  // escala chilena, 60 % de exigencia
   return (Math.round(n * 10) / 10).toFixed(1).replace('.', ',');
 }
 function pgAnalizar() {
-  const det = PG_PREGUNTAS.map((P, k) => {
+  const det = pgT().preguntas.map((P, k) => {
     const a = pg.answers[k];
     return { n: k + 1, eje: P.eje, titulo: P.t, elegida: a === null ? null : PG_LETRAS[a], correcta: PG_LETRAS[P.ok],
       ok: a === P.ok, blanco: a === null, seg: pg.times[k], cambios: pg.cambios[k],
       error: (a !== null && a !== P.ok) ? pgPlain(P.err[a] || '') : null };
   });
   const porEje = {};
-  Object.keys(PG_EJES).forEach(e => {
+  Object.keys(pgT().ejes).forEach(e => {
     const xs = det.filter(d => d.eje === e);
-    porEje[e] = { nombre: PG_EJES[e].name, correctas: xs.filter(d => d.ok).length, total: xs.length };
+    porEje[e] = { nombre: pgT().ejes[e].name, correctas: xs.filter(d => d.ok).length, total: xs.length };
   });
   const correctas = det.filter(d => d.ok).length;
   const apuradas = det.filter(d => !d.ok && !d.blanco && d.seg < PG_FAST_S).map(d => d.n);
@@ -4873,7 +5081,7 @@ function pgEnviar() {
   estado.className = 'pg-send'; estado.textContent = 'Enviando resultado al papá…';
   fetch('/api/app/milla/resultado', {
     method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ prueba: 'global-mate-5b-2026-11', titulo: 'Ensayo Prueba Global Matemática 5° básico', ...r }),
+    body: JSON.stringify({ prueba: pgT().prueba, titulo: pgT().titulo, ...r }),
   }).then(x => {
     if (!x.ok) throw new Error(x.status);
     pg.enviado = true; pgSave();
@@ -4890,12 +5098,12 @@ function pgShowResult() {
     p >= 0.85 ? '¡Excelente, Millaray! 🌟' : p >= 0.6 ? '¡Bien hecho, Millaray! 💪' : 'Buen esfuerzo, Millaray 🌱';
   document.getElementById('pg-res-score').innerHTML = `<b>${r.correctas}</b> de ${r.total} correctas · nota <b>${r.nota}</b>`;
   document.getElementById('pg-res-ejes').innerHTML = Object.entries(r.porEje).map(([e, v]) => {
-    const E = PG_EJES[e], w = Math.round(100 * v.correctas / v.total);
+    const E = pgT().ejes[e], w = Math.round(100 * v.correctas / v.total);
     return `<div class="pg-eje-row"><span class="pg-eje-name">${E.icon} ${E.name}</span>` +
       `<span class="pg-eje-bar"><span style="width:${w}%;background:${E.color}"></span></span>` +
       `<span class="pg-eje-val">${v.correctas}/${v.total}</span></div>`;
   }).join('');
-  document.getElementById('pg-res-review').innerHTML = PG_PREGUNTAS.map((P, k) => {
+  document.getElementById('pg-res-review').innerHTML = pgT().preguntas.map((P, k) => {
     const d = r.detalle[k];
     const tu = d.blanco ? '<i>sin responder</i>' : `${d.elegida}) ${pgFmt(P.opts[pg.answers[k]])}`;
     return `<details class="pg-rev ${d.ok ? 'ok' : 'bad'}"${d.ok ? '' : ' open'}>` +
@@ -4934,7 +5142,8 @@ vtRefreshEntryPill();
 sbRefreshEntryPill();
 Plataforma.iniciar();
 // Entrada directa al ensayo desde la casilla de la plataforma
-if (location.hash === '#prueba-global') pgOpenIntro();
+if (location.hash === '#prueba-global') pgOpenIntro('mate');
+if (location.hash === '#prueba-lenguaje') pgOpenIntro('leng');
 </script>
 </body>
 </html>
