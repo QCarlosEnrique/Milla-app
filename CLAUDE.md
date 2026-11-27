@@ -167,3 +167,5 @@ etiqueta. Estado en `localStorage['milla_pg_global_mate_v1']`. Al entregar hace
 `POST /api/app/milla/resultado` (plataforma familiar), que guarda y avisa por Telegram
 (`server/plataforma/resultados.py` en el servidor). Para una prueba nueva, cambiar el campo
 `prueba` del POST, porque el servidor compara contra el intento anterior de la misma prueba.
+
+Hay varias pruebas en `PG_TESTS` (`mate`, `leng`), cada una con su `key` de localStorage, `prueba` (id), `ejes`, `preguntas` y pantalla de vuelta (`back`). `pgT()` devuelve la activa; `pgOpenIntro('leng')` la cambia. Una pregunta puede llevar `txt` (texto de lectura que se muestra arriba). Entradas directas por hash: `#prueba-global` (mate) y `#prueba-lenguaje` (leng). Para agregar otra prueba: nuevo banco + entrada en `PG_TESTS` + un botón que llame a `pgOpenIntro('<id>')`.
