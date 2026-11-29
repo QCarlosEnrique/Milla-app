@@ -1074,6 +1074,8 @@
     /* Refuerzo (modo práctica): corrección inmediata */
     .pg-entry.ref { background: linear-gradient(135deg, #16a085, #2980b9); box-shadow: 0 6px 0 #145a6e; }
     .pg-entry.ref:active { box-shadow: 0 2px 0 #145a6e; }
+    .pg-entry.ing { background: linear-gradient(135deg, #8e44ad, #2980b9); box-shadow: 0 6px 0 #5b2c6f; }
+    .pg-entry.ing:active { box-shadow: 0 2px 0 #5b2c6f; }
     #pg-q-chk:not(:empty) { margin-top: 12px; background: #eaf2f8; border: 2px dashed #2980b9; border-radius: 12px; padding: 9px 12px;
       font-weight: 800; font-size: .9rem; color: #1a5276; line-height: 1.45; }
     .pg-opt.good { background: #d4f8e8; border-color: #27ae60; box-shadow: 0 0 0 2px #27ae60 inset; opacity: 1; }
@@ -1163,7 +1165,12 @@
   <!-- ════════ PANTALLA: INGLÉS — BLOQUES ════════ -->
   <div id="eng-blocks-screen" class="screen">
     <h2 class="screen-title">🌎 Inglés</h2>
-    <p class="screen-sub">Units 1, 2 &amp; 3 · Prueba Global · Elige un bloque</p>
+    <p class="screen-sub">Prueba Global: miércoles 2 de diciembre · Units 5 a 8</p>
+
+    <button class="pg-entry ing" onclick="pgOpenIntro('ing')">
+      <span class="icon">📝</span>
+      <span>Ensayo Prueba Global<small>Units 5-8 · 34 preguntas · el resultado le llega al papá</small></span>
+    </button>
 
     <button class="vt-entry" onclick="vtOpenHome()">
       <span class="vt-e-icon">🧠</span>
@@ -5137,6 +5144,195 @@ const PG_PREG_LENG = [
     exp: 'Es informal: usa expresiones coloquiales ("oye", "cachai") propias de una conversación con confianza. En registro formal diríamos: "¿Sabías que mañana no hay clases?".' },
 ];
 
+// ═══ INGLÉS: Prueba Global 2-dic-2026 · We Belong 1, Units 5-8 ═══
+// Ejemplos y ejercicios sacados del Student's Book y el Workbook (fotos en
+// FAMILIA/.../Millaray/COLEGIO/2026/Inglés/_fuentes/2026-11-29_Libros_U5-8/)
+const PG_EJES_ING = {
+  N: { name: 'Unit 5 · Countable / uncountable', icon: '🍎', color: '#e67e22' },
+  B: { name: 'Unit 6 · Past simple (be, -ed)', icon: '🐼', color: '#27ae60' },
+  J: { name: 'Unit 7 · Jobs y past irregular', icon: '👩‍🚒', color: '#c0392b' },
+  W: { name: 'Unit 8 · will / going to', icon: '✈️', color: '#2980b9' },
+};
+const PG_PREG_ING = [
+  // ═══ UNIT 5: There's a lot of food! ═══
+  { eje: 'N', t: 'Contable o incontable',
+    q: 'Which word is <b>uncountable</b>?',
+    opts: ['banana', 'egg', 'milk', 'grape'], ok: 2,
+    err: ['confunde contable e incontable', 'confunde contable e incontable', null, 'confunde contable e incontable'],
+    exp: 'Milk (leche) no se puede contar: no decimos "two milks". Banana, egg y grape sí se cuentan: one banana, two bananas.' },
+  { eje: 'N', t: 'a / an / some',
+    q: 'Choose the correct option: "I usually have ___ milk for breakfast."',
+    opts: ['a', 'some', 'an', 'many'], ok: 1,
+    err: ['usó a/an con un incontable', null, 'usó a/an con un incontable', 'usó many con un incontable'],
+    exp: 'Milk es incontable: no lleva a/an. En oraciones afirmativas usamos some → some milk. Many es solo para cosas que se cuentan (many bananas).' },
+  { eje: 'N', t: 'some / any',
+    q: "Choose the correct option: \"We haven't got ___ butter in the fridge.\"",
+    opts: ['some', 'a', 'any', 'many'], ok: 2,
+    err: ['usó some en negativa o pregunta', 'usó a/an con un incontable', null, 'usó many con un incontable'],
+    exp: "Es negativa (haven't got), así que va any → We haven't got any butter. Some es para oraciones afirmativas (I've got some butter)." },
+  { eje: 'N', t: 'There is / there are',
+    q: 'Complete: "There ___ three tomatoes in my lunchbox."',
+    opts: ['is', 'am', "isn't", 'are'], ok: 3,
+    err: ['usó is con plural (there is/are)', 'no conoce there is/are', 'usó is con plural (there is/are)', null],
+    exp: 'Three tomatoes es plural → There are. There is es para una sola cosa (There is a banana) o para incontables (There is some water).' },
+  { eje: 'N', t: 'Is there...? / Are there...?',
+    q: '"___ any street food near your house?" — "Yes, there is."',
+    opts: ['Is there', 'Are there', 'There is', 'Is it'], ok: 0,
+    err: [null, 'usó are con un incontable', 'no invirtió el orden en la pregunta', 'confunde there is con it is'],
+    exp: 'Street food es incontable y la respuesta dice "there is" → la pregunta es Is there...? En las preguntas, is va primero: Is there any street food?' },
+  { eje: 'N', t: 'How much / how many',
+    q: '"___ cycle lanes are there in your town?" — "A lot."',
+    opts: ['How much', 'How', 'What much', 'How many'], ok: 3,
+    err: ['confunde how much y how many', 'no completó la pregunta de cantidad', 'usó una forma que no existe', null],
+    exp: 'Cycle lanes es plural y se cuenta → How many. How much es para incontables: How much traffic is there?' },
+  { eje: 'N', t: 'Lee bien la pregunta',
+    q: 'Read carefully. Which ingredient do you <b>NOT</b> use to make a chocolate cake?',
+    opts: ['butter', 'eggs', 'sauce', 'chocolate'], ok: 2,
+    err: ['no leyó el NOT de la pregunta', 'no leyó el NOT de la pregunta', null, 'no leyó el NOT de la pregunta'],
+    exp: 'La pregunta dice NOT: el ingrediente que NO se usa. Un queque de chocolate lleva butter (mantequilla), eggs (huevos) y chocolate, pero no sauce (salsa). Ojo con las palabras chicas como NOT: cambian toda la pregunta.' },
+  { eje: 'N', t: 'Places in a town',
+    q: '"I want to <b>borrow</b> a book." Where do you go?',
+    opts: ['museum', 'library', 'bookshop', 'music venue'], ok: 1,
+    err: ['confunde los lugares de la ciudad', null, 'no distinguió borrow (pedir prestado) de buy (comprar)', 'confunde los lugares de la ciudad'],
+    exp: 'Library = biblioteca: ahí pides libros prestados (borrow). ¡Ojo! Library NO es librería: la tienda de libros es bookshop, y ahí se compran (buy).' },
+
+  // ═══ UNIT 6: Save the animals! ═══
+  { eje: 'B', t: 'There was / there were',
+    q: 'Complete: "In the 1990s there ___ more than a million saigas."',
+    opts: ['were', 'was', 'are', 'is'], ok: 0,
+    err: [null, 'confunde was y were (singular/plural)', 'usó presente con un tiempo pasado', 'usó presente con un tiempo pasado'],
+    exp: 'In the 1990s es pasado y "a million saigas" es plural → there were. Was es para singular: there was a problem.' },
+  { eje: 'B', t: 'Past simple de be',
+    q: '"Mammoths ___ reptiles. They were mammals."',
+    opts: ["wasn't", "weren't", 'were', "didn't"], ok: 1,
+    err: ['confunde was y were (singular/plural)', null, 'no leyó el contexto (afirmativo o negativo)', 'usó did con el verbo be'],
+    exp: "Mammoths es plural → were. Y la segunda oración dice que eran mamíferos, así que NO eran reptiles → weren't." },
+  { eje: 'B', t: 'Preguntas con was / were',
+    q: "\"___ there any baiji dolphins in 2002?\" — \"No, there weren't.\"",
+    opts: ['Was', 'Did', 'Were', 'Are'], ok: 2,
+    err: ['confunde was y were (singular/plural)', 'usó did con el verbo be', null, 'usó presente con un tiempo pasado'],
+    exp: "Dolphins es plural, 2002 es pasado y la respuesta dice \"there weren't\" → Were there...? Con el verbo be no se usa did." },
+  { eje: 'B', t: 'Ortografía del -ed',
+    q: 'What is the past simple of <b>study</b>?',
+    opts: ['studyed', 'studed', 'studyied', 'studied'], ok: 3,
+    err: ['no aplicó la regla consonante + y → ied', 'escribió mal el pasado regular', 'escribió mal el pasado regular', null],
+    exp: 'Study termina en consonante + y: la y cambia a i y se agrega -ed → studied (igual que carry → carried).' },
+  { eje: 'B', t: 'Ortografía del -ed',
+    q: 'Choose the correct option: "The bus ___ at the station yesterday."',
+    opts: ['stoped', 'stopped', 'stopping', 'stops'], ok: 1,
+    err: ['no dobló la consonante final', null, 'usó -ing en vez de pasado', 'usó presente en vez de pasado'],
+    exp: 'Stop termina en consonante + vocal + consonante: se dobla la última letra → stopped (igual que travel → travelled).' },
+  { eje: 'B', t: 'Negativo en pasado',
+    q: '"I started my science project last weekend, but I ___ it."',
+    opts: ["didn't finish", "didn't finished", 'not finished', "don't finish"], ok: 0,
+    err: [null, "puso -ed después de didn't", 'olvidó did en la negativa', 'usó presente en vez de pasado'],
+    exp: "Negativo en pasado: didn't + verbo SIN -ed → I didn't finish. El pasado ya está \"dentro\" de did." },
+  { eje: 'B', t: 'Past time expressions',
+    q: 'Which one is a <b>past</b> time expression?',
+    opts: ['tomorrow', 'next week', 'now', 'last night'], ok: 3,
+    err: ['no reconoce las expresiones de tiempo pasado', 'no reconoce las expresiones de tiempo pasado', 'no reconoce las expresiones de tiempo pasado', null],
+    exp: 'Last night (anoche) habla del pasado, igual que yesterday, last weekend, in 2017. Tomorrow y next week son futuro; now es presente.' },
+  { eje: 'B', t: 'Describing animals',
+    q: '"A turtle has got a hard ___ on its back."',
+    opts: ['fin', 'beak', 'shell', 'horn'], ok: 2,
+    err: ['confunde partes del cuerpo de los animales', 'confunde partes del cuerpo de los animales', null, 'confunde partes del cuerpo de los animales'],
+    exp: 'Shell = caparazón (tortuga, caracol). Fin = aleta, beak = pico, horn = cuerno.' },
+
+  // ═══ UNIT 7: People we admire ═══
+  { eje: 'J', t: 'Jobs: Who am I?',
+    q: "\"I look after people's teeth.\" Who am I?",
+    opts: ['a dentist', 'a doctor', 'a nurse', 'a chef'], ok: 0,
+    err: [null, 'confunde las profesiones', 'confunde las profesiones', 'confunde las profesiones'],
+    exp: 'Dentist = dentista (cuida los dientes: teeth). Doctor y nurse cuidan la salud en general; chef cocina.' },
+  { eje: 'J', t: 'Jobs',
+    q: 'Complete: "A ___ repairs cars and machines."',
+    opts: ['pilot', 'manager', 'web designer', 'mechanic'], ok: 3,
+    err: ['confunde las profesiones', 'confunde las profesiones', 'confunde las profesiones', null],
+    exp: 'Mechanic = mecánico/a. Pilot = piloto, manager = jefe/a (organiza a otros trabajadores), web designer = hace páginas web.' },
+  { eje: 'J', t: 'Jobs',
+    q: 'Choose the correct option. An <b>accountant</b> ___.',
+    opts: ['looks after sick people', 'works with money', 'sells things in a shop', 'makes websites'], ok: 1,
+    err: ['confunde las profesiones', null, 'confunde las profesiones', 'confunde las profesiones'],
+    exp: 'Accountant = contador/a: trabaja con dinero. Looks after sick people = nurse; sells things in a shop = sales assistant; makes websites = web designer.' },
+  { eje: 'J', t: 'Verbos irregulares',
+    q: '"Thomas woke up that morning and ___ houses under water."',
+    opts: ['seed', 'see', 'saw', 'seen'], ok: 2,
+    err: ['agregó -ed a un verbo irregular', 'usó presente en vez de pasado', null, 'usó participio en vez de pasado'],
+    exp: 'See es irregular: see → saw. No se le agrega -ed. Otros del libro: go → went, have → had, come → came, give → gave, take → took.' },
+  { eje: 'J', t: 'Verbos irregulares',
+    q: 'What is the past simple of <b>go</b>?',
+    opts: ['went', 'goed', 'gone', 'wented'], ok: 0,
+    err: [null, 'agregó -ed a un verbo irregular', 'usó participio en vez de pasado', 'agregó -ed a un verbo irregular'],
+    exp: 'Go → went. Es irregular: no lleva -ed. (Gone existe, pero no es el past simple.)' },
+  { eje: 'J', t: 'Preguntas con did',
+    q: '"___ you have dinner with your family last night?" — "Yes, I did."',
+    opts: ['Do', 'Was', 'Were', 'Did'], ok: 3,
+    err: ['usó presente en vez de pasado', 'usó be en vez de did', 'usó be en vez de did', null],
+    exp: 'Pregunta en pasado con un verbo normal (have) → Did + sujeto + verbo. La respuesta corta "Yes, I did" también te da la pista.' },
+  { eje: 'J', t: 'Preguntas con did',
+    q: 'Choose the correct option: "What did Easton ___?"',
+    opts: ['designed', 'design', 'designs', 'designing'], ok: 1,
+    err: ['puso -ed después de did', null, 'puso -s después de did', 'puso -ing después de did'],
+    exp: 'Después de did el verbo va sin cambios: What did Easton design? (no designed). El pasado ya lo marca did.' },
+  { eje: 'J', t: 'ago',
+    q: '"I started at this school eight months ___."',
+    opts: ['before', 'last', 'ago', 'in'], ok: 2,
+    err: ['confunde ago con otras expresiones de tiempo', 'confunde ago con otras expresiones de tiempo', null, 'confunde ago con otras expresiones de tiempo'],
+    exp: 'Ago = hace (tiempo): eight months ago = hace ocho meses. Va DESPUÉS del tiempo: two days ago, five years ago.' },
+  { eje: 'J', t: 'Describing people',
+    q: "\"You aren't rude: you always say 'please' and 'thank you'.\" You are ___.",
+    opts: ['polite', 'lazy', 'careless', 'unkind'], ok: 0,
+    err: [null, 'confunde los adjetivos para describir personas', 'confunde los adjetivos para describir personas', 'confunde los adjetivos para describir personas'],
+    exp: 'Polite = educado/a (lo contrario de rude). Lazy = flojo/a, careless = descuidado/a, unkind = poco amable.' },
+
+  // ═══ UNIT 8: It's going to be fun! ═══
+  { eje: 'W', t: 'will: predicciones',
+    q: '"In the future, people ___ holidays on the Moon."',
+    opts: ['will has', 'wills have', 'are have', 'will have'], ok: 3,
+    err: ['puso -s después de will', 'puso -s a will', 'mezcló be con el verbo', null],
+    exp: 'Will + verbo sin cambios, para todas las personas: people will have, she will have (nunca will has).' },
+  { eje: 'W', t: "will / won't",
+    q: '"VR glasses are expensive now, but soon they ___ cost a lot."',
+    opts: ['will', "won't", "don't", "aren't"], ok: 1,
+    err: ['no leyó el contexto (afirmativo o negativo)', null, 'usó presente en vez de futuro', 'usó be en vez de will'],
+    exp: "\"but soon\" anuncia lo contrario: ahora son caros, pero pronto NO costarán mucho → won't (= will not)." },
+  { eje: 'W', t: 'Preguntas con will',
+    q: 'Choose the correct question.',
+    opts: ['Will be it expensive?', 'It will be expensive?', 'Will it be expensive?', 'Will it is expensive?'], ok: 2,
+    err: ['desordenó la pregunta con will', 'desordenó la pregunta con will', null, 'usó is después de will'],
+    exp: "Pregunta con will: Will + sujeto + verbo → Will it be expensive? Respuesta corta: Yes, it will. / No, it won't." },
+  { eje: 'W', t: 'be going to',
+    q: '"My brother ___ study for an exam this weekend."',
+    opts: ['is going to', 'are going to', 'going to', 'is go to'], ok: 0,
+    err: [null, 'usó are con he/she', 'olvidó el verbo be en going to', 'olvidó going en going to'],
+    exp: 'Going to necesita el verbo be: I am / he-she-it is / we-you-they are + going to + verbo. My brother = he → is going to.' },
+  { eje: 'W', t: 'be going to: negativo',
+    q: '"We ___ going to play video games this evening."',
+    opts: ["isn't", 'not', "don't", "aren't"], ok: 3,
+    err: ['usó is con we/they', 'olvidó el verbo be en going to', "usó don't en vez de be", null],
+    exp: "Con we va are → negativo aren't: We aren't going to play. Going to no usa don't." },
+  { eje: 'W', t: 'be going to: preguntas',
+    q: '"What ___ you going to do this summer?"',
+    opts: ['do', 'are', 'will', 'is'], ok: 1,
+    err: ['usó do en vez de be', null, 'mezcló will con going to', 'usó is con you'],
+    exp: 'Pregunta con going to: palabra de pregunta + be + sujeto + going to + verbo → What are you going to do? Respuesta: I\'m going to...' },
+  { eje: 'W', t: 'will o going to',
+    q: 'Which sentence is a <b>plan</b> (something you have already decided)?',
+    opts: ['I think it will be sunny tomorrow.', 'Cars will fly in 2060.', "I'm going to visit my cousin on Saturday.", "You'll love it!"], ok: 2,
+    err: ['confunde predicción (will) con plan (going to)', 'confunde predicción (will) con plan (going to)', null, 'confunde predicción (will) con plan (going to)'],
+    exp: 'Para planes ya decididos usamos going to. Will es para predicciones: lo que creemos que va a pasar (I think it will be sunny).' },
+  { eje: 'W', t: 'Places to stay',
+    q: '"We stayed at a ___. We slept in a tent under the stars!"',
+    opts: ['hotel', 'campsite', 'youth hostel', 'B&B'], ok: 1,
+    err: ['confunde los lugares para alojarse', null, 'confunde los lugares para alojarse', 'confunde los lugares para alojarse'],
+    exp: 'Campsite = camping (con carpa: tent). Hotel, youth hostel (albergue juvenil) y B&B (casa con desayuno) son con cama.' },
+  { eje: 'W', t: 'Holiday activities',
+    q: "\"It's a sunny day. Let's ___ a bike ride in the park.\"",
+    opts: ['go for', 'go to', 'go on', 'go'], ok: 0,
+    err: [null, 'confunde go / go on / go for', 'confunde go / go on / go for', 'confunde go / go on / go for'],
+    exp: 'Go for a bike ride / a walk / a pizza. Go on a bus tour / a day trip. Go to a water park / a concert. Go camping / go sightseeing.' },
+];
+
 const PG_TESTS = {
   mate: { prueba: 'global-mate-5b-2026-11', titulo: 'Ensayo Prueba Global Matemática 5° básico',
     nombre: 'Matemática', key: 'milla_pg_global_mate_v1', back: 'mode-screen',
@@ -5148,6 +5344,11 @@ const PG_TESTS = {
     ejes: PG_EJES_LENG, preguntas: PG_PREG_LENG,
     temas: 'Son los temas de las unidades 3 y 4: ortografía, adjetivos y afijos, lectura, poesía y métrica, conectores, reportaje y registros de habla.',
     tip: 'En las preguntas de lectura, lee el texto completo antes de mirar las alternativas. ¡Con calma!' },
+  ing: { prueba: 'global-ing-5b-2026-12', titulo: 'Ensayo Prueba Global Inglés 5° básico',
+    nombre: 'Inglés', key: 'milla_pg_global_ing_v1', back: 'eng-blocks-screen',
+    ejes: PG_EJES_ING, preguntas: PG_PREG_ING,
+    temas: 'Units 5 a 8 del libro We Belong: countable/uncountable (some, any, how much/many), past simple (was/were, -ed y verbos irregulares), jobs, will y going to.',
+    tip: 'Lee la oración COMPLETA antes de elegir: muchas veces la pista está al final (plural, negativo, "yesterday", la respuesta corta...).' },
   ref: { prueba: 'refuerzo-mate-5b-2026-11', titulo: 'Refuerzo Matemática (antes de la Prueba Global)',
     nombre: 'Refuerzo Matemática', key: 'milla_pg_refuerzo_mate_v1', back: 'mode-screen', practica: true,
     ejes: PG_EJES_MATE, preguntas: PG_PREG_REF,
@@ -5203,7 +5404,7 @@ function pgOpenIntro(test) {
   document.getElementById('pg-intro-nav').textContent = T.nav || 'Puedes volver atrás y cambiar respuestas con los números de abajo.';
   document.querySelector('#pg-intro-screen .screen-title').textContent = T.practica ? '💪 Refuerzo para la prueba' : '📝 Ensayo Prueba Global';
   document.querySelector('#pg-intro-screen .action-btn:last-child').textContent = T.practica ? '🚀 Empezar refuerzo' : '🚀 Empezar prueba nueva';
-  document.getElementById('pg-intro-back').textContent = T.back === 'mode-screen' ? '← Matemática' : '← Menú';
+  document.getElementById('pg-intro-back').textContent = T.back === 'mode-screen' ? '← Matemática' : T.back === 'eng-blocks-screen' ? '← Inglés' : '← Menú';
   const s = pgLoad();
   const enCurso = s && !s.entregada && s.answers.some(a => a !== null);
   document.getElementById('pg-resume-btn').style.display = enCurso ? 'block' : 'none';
@@ -5444,6 +5645,7 @@ Plataforma.iniciar();
 if (location.hash === '#prueba-global') pgOpenIntro('mate');
 if (location.hash === '#prueba-lenguaje') pgOpenIntro('leng');
 if (location.hash === '#refuerzo-mate') pgOpenIntro('ref');
+if (location.hash === '#prueba-ingles') pgOpenIntro('ing');
 </script>
 </body>
 </html>
