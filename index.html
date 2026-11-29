@@ -1071,6 +1071,22 @@
     .pg-rev-body p { margin-top: 6px; }
     .pg-rev-tu { color: #922b21; } .pg-rev-ok { color: #1a6a3a; font-weight: 800; }
     .pg-rev-exp { background: #fef9e7; border-radius: 10px; padding: 8px 10px; }
+    /* Refuerzo (modo práctica): corrección inmediata */
+    .pg-entry.ref { background: linear-gradient(135deg, #16a085, #2980b9); box-shadow: 0 6px 0 #145a6e; }
+    .pg-entry.ref:active { box-shadow: 0 2px 0 #145a6e; }
+    #pg-q-chk:not(:empty) { margin-top: 12px; background: #eaf2f8; border: 2px dashed #2980b9; border-radius: 12px; padding: 9px 12px;
+      font-weight: 800; font-size: .9rem; color: #1a5276; line-height: 1.45; }
+    .pg-opt.good { background: #d4f8e8; border-color: #27ae60; box-shadow: 0 0 0 2px #27ae60 inset; opacity: 1; }
+    .pg-opt.bad { background: #fdecea; border-color: #e74c3c; opacity: .7; cursor: default; text-decoration: line-through; }
+    .pg-opt.fin { cursor: default; }
+    #pg-fb:not(:empty) { border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; font-weight: 700; line-height: 1.55; font-size: .95rem; }
+    #pg-fb.ok { background: #d4f8e8; color: #145a32; }
+    #pg-fb.try { background: #fef5e7; color: #7e5109; border: 2px solid #f5b041; }
+    #pg-fb.no { background: #fdecea; color: #78281f; }
+    #pg-fb .pg-fb-exp { display: block; margin-top: 8px; background: #fff; border-radius: 10px; padding: 8px 10px; color: #333; font-weight: 600; }
+    .pg-dot.okd { background: #27ae60; border-color: #27ae60; color: #fff; }
+    .pg-dot.fixd { background: #f39c12; border-color: #f39c12; color: #fff; }
+    .pg-dot.badd { background: #e74c3c; border-color: #e74c3c; color: #fff; }
   </style>
 </head>
 <body>
@@ -1436,8 +1452,8 @@
       <h3>¿Cómo funciona?</h3>
       <ul>
         <li id="pg-intro-temas"></li>
-        <li>Es como la prueba de verdad: <b>no te digo si está bien hasta que entregues</b>.</li>
-        <li>Puedes volver atrás y cambiar respuestas con los números de abajo.</li>
+        <li id="pg-intro-reglas">Es como la prueba de verdad: <b>no te digo si está bien hasta que entregues</b>.</li>
+        <li id="pg-intro-nav">Puedes volver atrás y cambiar respuestas con los números de abajo.</li>
         <li id="pg-intro-tip"></li>
         <li>Si cierras la app, tus respuestas quedan guardadas.</li>
       </ul>
@@ -1463,8 +1479,10 @@
       <div id="pg-q-txt"></div>
       <div id="pg-q-text"></div>
       <div id="pg-q-fig"></div>
+      <div id="pg-q-chk"></div>
     </div>
     <div id="pg-options"></div>
+    <div id="pg-fb"></div>
     <div class="pg-nav">
       <button id="pg-prev-btn" onclick="pgPrev()">← Anterior</button>
       <button id="pg-next-btn" onclick="pgNext()">Siguiente →</button>
@@ -1496,6 +1514,10 @@
     <button class="pg-entry" onclick="pgOpenIntro('mate')">
       <span class="icon">📝</span>
       <span>Ensayo Prueba Global<small>30 alternativas · lunes 30 nov · con corrección</small></span>
+    </button>
+    <button class="pg-entry ref" onclick="pgOpenIntro('ref')">
+      <span class="icon">💪</span>
+      <span>Refuerzo para la prueba<small>31 preguntas · te corrige al tiro · restas con decimales y usar todos los datos</small></span>
     </button>
     <div class="mode-grid">
       <button class="card-btn mode-mult" onclick="pickMode('mult')">
@@ -4728,6 +4750,210 @@ const PG_PREG_MATE = [
 ];
 
 
+// ── REFUERZO Matemática (modo práctica: corrige al tiro, pista y 2° intento) ──
+// Hecho tras el ensayo del 28-nov (21/30). Ataca sus dos patrones:
+// (1) restar decimales con canje; (2) usar solo parte de los datos/condiciones.
+// h = pista que ve tras el primer error · chk = muestra el recordatorio "¿usé todos los datos?"
+const PG_TABLA_VENTAS = '<table class="pg-table"><tr><th>Día</th><td>Lun</td><td>Mar</td><td>Mié</td><td>Jue</td><td>Vie</td></tr>' +
+  '<tr><th>Ventas</th><td>23</td><td>31</td><td>18</td><td>27</td><td>?</td></tr></table>';
+const PG_PREG_REF = [
+  // ═══ DECIMALES: restar pidiendo prestado ═══
+  { eje: 'D', t: 'Restar pidiendo prestado',
+    q: 'Calcula: 7,3 − 2,48',
+    opts: ['4,82', '5,18', '4,92', '9,78'], ok: 0,
+    err: [null, 'restó el número chico del grande en cada columna (no pidió prestado)', 'pidió prestado pero no le restó 1 a la columna que prestó', 'sumó en vez de restar'],
+    h: 'Escribe 7,3 como 7,30 para que las dos tengan centésimos. Cuando arriba hay menos que abajo, pide prestado a la columna de la izquierda… ¡y a esa columna réstale 1!',
+    exp: '7,30 − 2,48. Centésimos: 0 − 8 no se puede → pido 1 décimo: 10 − 8 = 2. Décimos: el 3 prestó, quedó 2; 2 − 4 no se puede → pido 1 unidad: 12 − 4 = 8. Unidades: el 7 prestó, quedó 6; 6 − 2 = 4. Resultado: 4,82. Comprueba sumando: 4,82 + 2,48 = 7,30 ✓' },
+  { eje: 'D', t: 'Restar desde un número entero',
+    q: 'Calcula: 10 − 3,65',
+    opts: ['7,65', '6,35', '7,45', '13,65'], ok: 1,
+    err: ['restó el número chico del grande en cada columna (no pidió prestado)', null, 'pidió prestado pero no le restó 1 a la columna que prestó', 'sumó en vez de restar'],
+    h: 'Escribe 10 como 10,00. Los ceros no tienen nada que prestar: el préstamo viene desde el 10, en cadena.',
+    exp: '10,00 − 3,65. El 10 presta: queda 9 unidades, 9 décimos y 10 centésimos. Centésimos: 10 − 5 = 5. Décimos: 9 − 6 = 3. Unidades: 9 − 3 = 6. Resultado: 6,35. Comprueba: 6,35 + 3,65 = 10,00 ✓' },
+  { eje: 'D', t: 'La cinta del mural',
+    q: 'Una cinta mide 5,2 m. Se cortan 1,75 m para un mural. ¿Cuánta cinta queda?',
+    opts: ['4,55 m', '6,95 m', '3,55 m', '3,45 m'], ok: 3,
+    err: ['restó el número chico del grande en cada columna (no pidió prestado)', 'sumó en vez de restar', 'pidió prestado pero no le restó 1 a la columna que prestó', null],
+    h: 'Escribe 5,2 como 5,20. Fíjate en cada columna: ¿arriba hay menos que abajo? Entonces pide prestado.',
+    exp: '5,20 − 1,75. Centésimos: 0 − 5 → pido prestado: 10 − 5 = 5. Décimos: el 2 prestó, quedó 1; 1 − 7 → pido prestado: 11 − 7 = 4. Unidades: el 5 prestó, quedó 4; 4 − 1 = 3. Quedan 3,45 m. Comprueba: 3,45 + 1,75 = 5,20 ✓' },
+  { eje: 'D', t: '¿Está bien la resta de Tomás?',
+    q: 'Tomás calculó 6,4 − 2,75 = 4,35. ¿Qué es correcto?',
+    opts: ['Está bien', 'Está mal: es 3,65, porque 3,65 + 2,75 = 6,40', 'Está mal: es 4,75', 'Está mal: es 9,15'], ok: 1,
+    err: ['no comprobó el resultado', null, 'pidió prestado pero no le restó 1 a la columna que prestó', 'sumó en vez de restar'],
+    h: 'Una resta se comprueba sumando: resultado + lo que restaste tiene que dar el número del principio. Prueba con 4,35 + 2,75.',
+    exp: 'Tomás restó el número chico del grande en cada columna, sin pedir prestado. Lo correcto: 6,40 − 2,75 = 3,65. Comprobación: 3,65 + 2,75 = 6,40 ✓ (y 4,35 + 2,75 = 7,10, que no es 6,40).' },
+  { eje: 'D', t: 'Restar con milésimos',
+    q: 'Calcula: 4,005 − 1,8',
+    opts: ['3,805', '2,205', '3,205', '3,825'], ok: 1,
+    err: ['restó el número chico del grande en cada columna (no pidió prestado)', null, 'pidió prestado pero no le restó 1 a la columna que prestó', 'alineó mal las comas (puso 1,8 como 0,18)'],
+    h: 'Escribe 1,8 como 1,800, con la coma justo debajo de la coma. Después resta columna por columna.',
+    exp: '4,005 − 1,800. Milésimos: 5 − 0 = 5. Centésimos: 0 − 0 = 0. Décimos: 0 − 8 → pido 1 unidad: 10 − 8 = 2. Unidades: el 4 prestó, quedó 3; 3 − 1 = 2. Resultado: 2,205.' },
+  { eje: 'D', t: 'El jugo del cumpleaños', chk: true,
+    q: 'Una botella tiene 2 L de jugo. Se sirve un vaso de 0,35 L y otro de 0,8 L. ¿Cuánto jugo queda en la botella?',
+    opts: ['1,65 L', '0,85 L', '1,15 L', '1,57 L'], ok: 1,
+    err: ['restó solo el primer vaso (no usó todos los datos)', null, 'respondió lo que se sirvió, no lo que queda', 'leyó 0,8 como 0,08 (alineó mal la coma)'],
+    h: 'Son DOS vasos. Primero suma lo que se sirvió en los dos y después réstalo de 2,00.',
+    exp: 'Se sirvió 0,35 + 0,80 = 1,15 L. Queda 2,00 − 1,15 = 0,85 L.' },
+  { eje: 'D', t: 'La piscina inflable', chk: true,
+    q: 'Una piscina inflable tiene 85,4 L de agua. Se botan 27,65 L y después se agregan 12,08 L. ¿Cuántos litros tiene ahora?',
+    opts: ['57,75 L', '45,67 L', '69,83 L', '80,93 L'], ok: 2,
+    err: ['olvidó sumar lo que se agregó (no usó todos los datos)', 'restó lo que se agregó en vez de sumarlo', null, 'pidió prestado pero no le restó 1 a la columna que prestó'],
+    h: 'Hay DOS pasos: primero resta lo que se botó (85,40 − 27,65) y después SUMA lo que se agregó.',
+    exp: 'Paso 1: 85,40 − 27,65 = 57,75 L. Paso 2: 57,75 + 12,08 = 69,83 L.' },
+  { eje: 'D', t: 'La meta de tapitas', chk: true,
+    q: 'La meta del curso es juntar 15 kg de tapitas. Tres grupos juntaron 6,8 kg; 3,45 kg y 2,9 kg. ¿Cuántos kilos faltan para la meta?',
+    opts: ['13,15 kg', '2,95 kg', '2,66 kg', '1,85 kg'], ok: 3,
+    err: ['respondió lo reunido, no lo que falta', 'pidió prestado pero no le restó 1 a la columna que prestó', 'leyó 2,9 como 2,09 (alineó mal la coma)', null],
+    h: 'Primero suma los TRES grupos (con las comas alineadas: 6,80 + 3,45 + 2,90). Después resta ese total de 15,00.',
+    exp: 'Reunido: 6,80 + 3,45 + 2,90 = 13,15 kg. Falta: 15,00 − 13,15 = 1,85 kg.' },
+  { eje: 'D', t: '¿Llega a la meta?',
+    q: 'A Millaray le faltan 0,85 km para completar su caminata de 3 km. Si camina 0,9 km más, ¿llega a la meta?',
+    opts: ['Sí: 0,9 = 0,90 y 0,90 es mayor que 0,85', 'No: 0,85 es mayor porque tiene más cifras', 'No: porque 9 es menor que 85', 'Llega justo, sin que sobre nada'], ok: 0,
+    err: [null, 'cree que más cifras = número mayor', 'comparó 9 con 85 sin igualar los decimales', 'comparó mal 0,9 con 0,85'],
+    h: 'Para comparar decimales, iguala la cantidad de cifras después de la coma: 0,9 es lo mismo que 0,90.',
+    exp: '0,9 = 0,90. Comparamos 0,90 con 0,85: 90 centésimos es más que 85 centésimos. Sí llega, y le sobran 0,05 km.' },
+  { eje: 'D', t: 'El número mayor',
+    q: '¿Cuál es el número MAYOR?',
+    opts: ['2,609', '2,7', '2,65', '2,071'], ok: 1,
+    err: ['cree que más cifras = número mayor', null, 'comparó 65 con 7 sin igualar los decimales', 'cree que más cifras = número mayor'],
+    h: 'Completa con ceros para que todos tengan 3 decimales: 2,609 · 2,700 · 2,650 · 2,071. Ahora compara.',
+    exp: 'Con 3 decimales: 2,609 · 2,700 · 2,650 · 2,071. Todos tienen 2 unidades; en los décimos gana el 7. El mayor es 2,7.' },
+
+  // ═══ MEDICIÓN: cumplir TODAS las condiciones ═══
+  { eje: 'M', t: 'Metros cuadrados a centímetros cuadrados',
+    q: '¿A cuántos cm² equivalen 3 m²?',
+    opts: ['300 cm²', '3 000 cm²', '30 000 cm²', '300 000 cm²'], ok: 2,
+    err: ['usó 1 m = 100 cm para el área', 'convirtió mal unidades de área', null, 'convirtió mal unidades de área'],
+    h: 'Para ÁREA no basta con 1 m = 100 cm. 1 m² es un cuadrado de 100 cm por 100 cm: ¿cuántos cm² tiene?',
+    exp: '1 m² = 100 cm × 100 cm = 10 000 cm². Entonces 3 m² = 3 × 10 000 = 30 000 cm².' },
+  { eje: 'M', t: 'Centímetros cuadrados a metros cuadrados',
+    q: 'Una alfombra tiene 50 000 cm². ¿Cuántos m² son?',
+    opts: ['5 m²', '50 m²', '500 m²', '0,5 m²'], ok: 0,
+    err: [null, 'convirtió mal unidades de área', 'usó 1 m = 100 cm para el área', 'convirtió mal unidades de área'],
+    h: 'Recuerda: 1 m² = 10 000 cm². ¿Cuántas veces cabe 10 000 en 50 000?',
+    exp: '1 m² = 10 000 cm². 50 000 ÷ 10 000 = 5 m².' },
+  { eje: 'M', t: 'Rectángulo con dos condiciones', chk: true,
+    q: 'Un rectángulo tiene lados enteros, área 24 cm² y perímetro 20 cm. ¿Cuáles son sus medidas?',
+    opts: ['3 cm por 8 cm', '4 cm por 6 cm', '2 cm por 12 cm', '5 cm por 5 cm'], ok: 1,
+    err: ['cumple el área pero no el perímetro', null, 'cumple el área pero no el perímetro', 'cumple el perímetro pero no el área'],
+    h: 'Revisa CADA alternativa con las DOS condiciones: el área (largo × ancho) Y el perímetro (sumar los 4 lados).',
+    exp: '4 × 6 = 24 cm² ✓ y 4 + 6 + 4 + 6 = 20 cm ✓. En cambio 3 × 8 tiene perímetro 22; 2 × 12 tiene 28; y 5 × 5 tiene área 25.' },
+  { eje: 'M', t: 'El corral de las gallinas', chk: true,
+    q: 'Un corral rectangular debe tener 36 m² de área y 26 m de cerca alrededor (perímetro). Sus lados son números enteros. ¿Cuánto miden?',
+    opts: ['6 m por 6 m', '3 m por 12 m', '5 m por 8 m', '4 m por 9 m'], ok: 3,
+    err: ['cumple el área pero no el perímetro', 'cumple el área pero no el perímetro', 'cumple el perímetro pero no el área', null],
+    h: 'Hay dos condiciones. No basta con que dé 36 m²: además los 4 lados sumados tienen que dar 26 m.',
+    exp: '4 × 9 = 36 m² ✓ y 4 + 9 + 4 + 9 = 26 m ✓. 6 × 6 da perímetro 24; 3 × 12 da 30; 5 × 8 da área 40.' },
+  { eje: 'M', t: 'Camino a la casa de la abuela', chk: true,
+    q: 'Camila camina 1,5 km hasta el colegio y después 750 m hasta la casa de su abuela. ¿Cuántos METROS camina en total?',
+    opts: ['751,5 m', '15 750 m', '900 m', '2 250 m'], ok: 3,
+    err: ['sumó sin convertir km a m', 'convirtió mal km a m', 'convirtió mal km a m', null],
+    h: 'Antes de sumar, pasa todo a la misma unidad. 1 km = 1 000 m, así que 1,5 km = ¿cuántos metros?',
+    exp: '1,5 km = 1,5 × 1 000 = 1 500 m. Total: 1 500 + 750 = 2 250 m.' },
+  { eje: 'M', t: 'El jardín con dos formas', chk: true,
+    q: 'Un jardín está formado por un rectángulo de 8 m por 5 m y, pegado a él, un triángulo de base 8 m y altura 3 m. ¿Cuál es el área TOTAL del jardín?',
+    opts: ['52 m²', '40 m²', '64 m²', '12 m²'], ok: 0,
+    err: [null, 'calculó solo el rectángulo (no usó todos los datos)', 'olvidó dividir por 2 en el triángulo', 'calculó solo el triángulo (no usó todos los datos)'],
+    h: 'El jardín tiene DOS partes. Calcula el área de cada una y súmalas. Ojo: el triángulo es base × altura ÷ 2.',
+    exp: 'Rectángulo: 8 × 5 = 40 m². Triángulo: 8 × 3 ÷ 2 = 12 m². Total: 40 + 12 = 52 m².' },
+  { eje: 'M', t: 'Pintar la pared', chk: true,
+    q: 'Una pared rectangular mide 4 m de largo y 3 m de alto. Tiene una ventana de 1 m por 2 m que NO se pinta. ¿Cuántos m² se pintan?',
+    opts: ['12 m²', '14 m²', '10 m²', '9 m²'], ok: 2,
+    err: ['no restó la ventana (no usó todos los datos)', 'sumó la ventana en vez de restarla', null, 'sumó 1 + 2 en vez de multiplicar para el área de la ventana'],
+    h: 'Calcula el área de la pared y el área de la ventana. Lo que se pinta es la pared MENOS la ventana.',
+    exp: 'Pared: 4 × 3 = 12 m². Ventana: 1 × 2 = 2 m². Se pinta 12 − 2 = 10 m².' },
+
+  // ═══ DATOS Y AZAR: no dejar ningún dato afuera ═══
+  { eje: 'E', t: 'Las ventas de la semana', chk: true, fig: () => PG_TABLA_VENTAS,
+    q: 'La tabla muestra las empanadas vendidas de lunes a jueves. El viernes se vendieron 35. ¿Cuál es la diferencia entre el día de MÁS ventas y el de MENOS ventas de toda la semana?',
+    opts: ['13', '134', '12', '17'], ok: 3,
+    err: ['no incluyó el dato del viernes', 'sumó en vez de restar', 'restó datos que no son el mayor y el menor', null],
+    h: 'El dato del viernes está en el texto, no en la tabla. ¡También cuenta! Busca el mayor y el menor entre los CINCO días.',
+    exp: 'Datos: 23, 31, 18, 27 y 35 (viernes). Mayor: 35. Menor: 18. Diferencia: 35 − 18 = 17.' },
+  { eje: 'E', t: 'Tallo y hojas con dato nuevo', chk: true, mono: true,
+    q: 'Puntajes: 31, 24, 38, 24, 35, 29. Después llega un dato nuevo: 33. ¿Cuál es el diagrama de tallo y hojas correcto (tallo = decenas)?',
+    opts: ['2 | 4 9<br>3 | 1 3 5 8', '2 | 4 4 9<br>3 | 1 5 8', '2 | 4 4 9<br>3 | 1 3 5 8', '2 | 4 4 9 3<br>3 | 1 5 8'], ok: 2,
+    err: ['eliminó el dato repetido (24)', 'olvidó agregar el dato nuevo (33)', null, 'puso el dato nuevo en el tallo equivocado'],
+    h: 'Son 7 datos en total (6 + el nuevo). Cuenta las hojas del diagrama: tienen que ser 7. Los repetidos van dos veces.',
+    exp: 'Tallo 2: 24, 24, 29 → 4 4 9. Tallo 3: 31, 33, 35, 38 → 1 3 5 8. En total hay 7 hojas, una por dato.' },
+  { eje: 'E', t: 'Promedio de puntos',
+    q: 'Cinco amigos hicieron 6, 9, 4, 8 y 8 puntos en un juego. ¿Cuál es el promedio?',
+    opts: ['8 puntos', '35 puntos', '7 puntos', '8,75 puntos'], ok: 2,
+    err: ['eligió el dato más repetido, no el promedio', 'confundió la suma con el promedio', null, 'contó mal la cantidad de datos (dividió por 4)'],
+    h: 'Promedio: suma TODOS los datos y divide por cuántos datos hay. ¿Cuántos amigos son?',
+    exp: 'Suma: 6 + 9 + 4 + 8 + 8 = 35. Son 5 datos: 35 ÷ 5 = 7 puntos.' },
+  { eje: 'E', t: 'El dato que falta', chk: true,
+    q: 'En 5 días se vendieron 100 empanadas: lunes 18, martes 22, miércoles ?, jueves 25 y viernes 15. ¿Cuántas se vendieron el miércoles? ¿Fue el día de más ventas?',
+    opts: ['20; sí, el miércoles fue el día de más ventas', '80; el jueves fue el día de más ventas', '20; no, el día de más ventas fue el jueves', '35; sí, el miércoles fue el día de más ventas'], ok: 2,
+    err: ['no comparó el dato que encontró', 'puso la suma de los otros días', null, 'no restó todos los otros días (olvidó el viernes)'],
+    h: 'Son DOS preguntas. Primero suma los 4 días que conoces y réstalo de 100. Después compara ese número con todos los demás días.',
+    exp: 'Los otros días: 18 + 22 + 25 + 15 = 80. Miércoles: 100 − 80 = 20. Como 25 > 20, el día de más ventas fue el jueves.' },
+  { eje: 'E', t: 'Comparar en un gráfico', chk: true, fig: pgSvgBars,
+    q: 'Según el gráfico, ¿cuántos estudiantes MÁS prefieren sándwich que yogur y galletas JUNTOS?',
+    opts: ['5', '8', '2', '20'], ok: 2,
+    err: ['comparó solo con el yogur (no usó todos los datos)', 'comparó solo con las galletas (no usó todos los datos)', null, 'sumó en vez de restar'],
+    h: '"Juntos" significa sumar yogur + galletas primero. Después compara ese total con sándwich.',
+    exp: 'Yogur + galletas: 6 + 3 = 9. Sándwich: 11. Diferencia: 11 − 9 = 2 estudiantes más.' },
+  { eje: 'E', t: 'Seguro, posible o imposible',
+    q: 'Una bolsa tiene 3 fichas rojas y 5 azules. No hay fichas verdes. Se saca una sin mirar. ¿Qué es correcto?',
+    opts: ['Sacar azul es seguro, porque hay más azules', 'Sacar verde es imposible, y sacar una ficha roja o azul es seguro', 'Roja y azul son igual de probables porque son 2 colores', 'Sacar roja es más probable que sacar azul'], ok: 1,
+    err: ['confunde muy probable con seguro', null, 'cree que cada color tiene la misma posibilidad', 'invierte la comparación de posibilidades'],
+    h: '"Seguro" es que pasa SIEMPRE. Si hay 3 rojas, ¿puede salir roja? Entonces azul no es seguro.',
+    exp: 'Azul es lo más probable (5 de 8), pero no seguro: puede salir roja. Verde es imposible (no hay). Sacar roja o azul es seguro, porque no hay otra cosa en la bolsa.' },
+
+  // ═══ GEOMETRÍA: hacer TODOS los pasos ═══
+  { eje: 'G', t: 'Mover un punto', chk: true,
+    q: 'El punto A(2,3) se traslada 4 unidades a la derecha y 1 unidad hacia arriba. ¿Dónde queda?',
+    opts: ['(6,4)', '(6,3)', '(3,7)', '(2,4)'], ok: 0,
+    err: [null, 'hizo solo una parte del movimiento (olvidó subir)', 'confundió x con y', 'hizo solo una parte del movimiento (olvidó ir a la derecha)'],
+    h: 'Son DOS movimientos. "Derecha" cambia la x (el primer número); "arriba" cambia la y (el segundo).',
+    exp: 'Derecha 4: x = 2 + 4 = 6. Arriba 1: y = 3 + 1 = 4. Queda en (6,4).' },
+  { eje: 'G', t: 'Trasladar y después reflejar', chk: true,
+    q: 'El punto B(1,2) se traslada 3 unidades a la derecha y después se refleja respecto de la recta vertical x = 6. ¿Dónde queda al final?',
+    opts: ['(4,2)', '(11,2)', '(8,2)', '(10,2)'], ok: 2,
+    err: ['hizo solo la traslación', 'reflejó sin hacer primero la traslación', null, 'trasladó otra vez en vez de reflejar'],
+    h: 'Paso 1: traslada (¿dónde queda B?). Paso 2: mide cuánto le falta para llegar a x = 6 y ponlo a la misma distancia al otro lado.',
+    exp: 'Traslación: (1 + 3, 2) = (4,2). La recta x = 6 está a 2 unidades de 4, así que al reflejar queda 2 unidades al otro lado: 6 + 2 = 8. Final: (8,2).' },
+  { eje: 'G', t: 'Triángulo: dos transformaciones', chk: true,
+    q: 'El triángulo A(1,1), B(4,1), C(1,3) se traslada 1 unidad a la derecha y después se refleja respecto de la recta vertical x = 5. ¿Dónde quedan los vértices?',
+    opts: ['A(2,1), B(5,1), C(2,3)', 'A(9,1), B(6,1), C(9,3)', 'A(7,1), B(10,1), C(7,3)', 'A(8,1), B(5,1), C(8,3)'], ok: 3,
+    err: ['hizo solo la traslación', 'reflejó sin hacer primero la traslación', 'trasladó otra vez en vez de reflejar', null],
+    h: 'Primero suma 1 a cada x. Después, para cada punto, mide la distancia hasta x = 5 y ponlo a esa misma distancia al otro lado. Un punto que está SOBRE la recta no se mueve.',
+    exp: 'Traslación: A(2,1), B(5,1), C(2,3). Reflexión en x = 5: A está a 3 → queda en 8; B está sobre la recta → se queda en 5; C está a 3 → queda en 8. Final: A(8,1), B(5,1), C(8,3).' },
+  { eje: 'G', t: 'El cuarto vértice', chk: true,
+    q: 'Tres vértices de un rectángulo son A(2,1), B(6,1) y C(6,4). ¿Cuál es el cuarto vértice D y cuál es el área del rectángulo?',
+    opts: ['D(2,4); 14 unidades²', 'D(6,6); 12 unidades²', 'D(4,2); 12 unidades²', 'D(2,4); 12 unidades²'], ok: 3,
+    err: ['calculó el perímetro en vez del área', 'no usó las coordenadas de los otros vértices', 'confundió x con y', null],
+    h: 'Son DOS preguntas. D tiene la misma x que A y la misma y que C. Para el área: largo × ancho (no sumar los lados).',
+    exp: 'D(2,4). Largo: 6 − 2 = 4. Ancho: 4 − 1 = 3. Área: 4 × 3 = 12 unidades². (14 es el perímetro: 4 + 3 + 4 + 3.)' },
+  { eje: 'G', t: 'Figura con dos condiciones', chk: true,
+    q: '¿Qué cuadrilátero tiene sus 4 lados iguales Y ningún ángulo recto?',
+    opts: ['Cuadrado', 'Rombo', 'Rectángulo', 'Trapecio'], ok: 1,
+    err: ['cumple una condición pero no la otra (el cuadrado tiene ángulos rectos)', null, 'no cumple ninguna condición', 'no tiene sus 4 lados iguales'],
+    h: 'Revisa las DOS condiciones en cada figura: ¿4 lados iguales? ¿Sin ángulos rectos?',
+    exp: 'El rombo tiene 4 lados iguales y sus ángulos no son rectos. El cuadrado también tiene 4 lados iguales, pero sus 4 ángulos son rectos: cumple solo una condición.' },
+
+  // ═══ FRACCIONES: amplificar bien ═══
+  { eje: 'F', t: 'Sumar fracciones distintas',
+    q: 'Calcula: {3/4} + {1/6}',
+    opts: ['{11/12}', '{4/10}', '{4/12}', '{5/12}'], ok: 0,
+    err: [null, 'sumó numeradores y denominadores', 'no amplificó los numeradores', 'amplificó solo una de las fracciones'],
+    h: 'Busca un denominador común (12 sirve). Lo que multipliques ABAJO también lo multiplicas ARRIBA, en las dos fracciones.',
+    exp: '{3/4} = {9/12} (por 3 arriba y abajo) y {1/6} = {2/12} (por 2 arriba y abajo). {9/12} + {2/12} = {11/12}.' },
+  { eje: 'F', t: 'Restar fracciones distintas',
+    q: 'Calcula: {5/6} − {1/4}',
+    opts: ['{4/2}', '{4/12}', '{7/12}', '{9/12}'], ok: 2,
+    err: ['restó numeradores y denominadores', 'no amplificó los numeradores', null, 'amplificó solo una de las fracciones'],
+    h: 'Denominador común 12. {5/6} = {?/12} y {1/4} = {?/12}. Amplifica las DOS.',
+    exp: '{5/6} = {10/12} y {1/4} = {3/12}. {10/12} − {3/12} = {7/12}.' },
+  { eje: 'F', t: 'La pizza', chk: true,
+    q: 'Millaray se come {1/4} de una pizza y su hermano {1/3}. ¿Qué fracción de la pizza QUEDA?',
+    opts: ['{7/12}', '{2/7}', '{5/12}', '{8/12}'], ok: 2,
+    err: ['respondió lo que comieron, no lo que queda', 'sumó numeradores y denominadores', null, 'restó solo lo que comió uno (no usó todos los datos)'],
+    h: 'Dos pasos: primero suma lo que comieron los dos (en doceavos). Después réstalo de la pizza entera, que es {12/12}.',
+    exp: 'Comieron {1/4} + {1/3} = {3/12} + {4/12} = {7/12}. Queda {12/12} − {7/12} = {5/12}.' },
+];
+
 // ── Ensayo Prueba Global de LENGUAJE (temario oficial, unidades 3 y 4) ──
 // No hubo guía del profesor: sigue el temario del colegio. "Trabaja con las
 // palabras" (temas del libro) se cubre con vocabulario en contexto (L4).
@@ -4922,7 +5148,15 @@ const PG_TESTS = {
     ejes: PG_EJES_LENG, preguntas: PG_PREG_LENG,
     temas: 'Son los temas de las unidades 3 y 4: ortografía, adjetivos y afijos, lectura, poesía y métrica, conectores, reportaje y registros de habla.',
     tip: 'En las preguntas de lectura, lee el texto completo antes de mirar las alternativas. ¡Con calma!' },
+  ref: { prueba: 'refuerzo-mate-5b-2026-11', titulo: 'Refuerzo Matemática (antes de la Prueba Global)',
+    nombre: 'Refuerzo Matemática', key: 'milla_pg_refuerzo_mate_v1', back: 'mode-screen', practica: true,
+    ejes: PG_EJES_MATE, preguntas: PG_PREG_REF,
+    temas: 'Practicamos justo lo que más te costó en el ensayo: restar decimales pidiendo prestado, y usar TODOS los datos de cada problema.',
+    reglas: 'Aquí <b>te digo al tiro si está bien</b>. Si te equivocas, te doy una pista y puedes intentarlo una vez más.',
+    nav: 'Puedes moverte entre preguntas con los números de abajo, pero cada una se responde una sola vez.',
+    tip: 'Antes de marcar, pregúntate: ¿usé TODOS los datos? ¿cumple TODO lo que me piden?' },
 };
+const PG_CHK = '🔎 Antes de marcar: ¿usé <u>todos</u> los datos? ¿mi respuesta cumple <u>todo</u> lo que me piden?';
 let pgTest = 'mate';
 function pgT() { return PG_TESTS[pgTest]; }
 
@@ -4942,11 +5176,18 @@ let pgLockT = null;
 let pgShownAt = 0;
 
 function pgNuevo() {
-  return { answers: Array(pgT().preguntas.length).fill(null), times: Array(pgT().preguntas.length).fill(0),
-    cambios: Array(pgT().preguntas.length).fill(0), start: Date.now(), qi: 0, entregada: false };
+  const n = pgT().preguntas.length;
+  const s = { answers: Array(n).fill(null), times: Array(n).fill(0),
+    cambios: Array(n).fill(0), start: Date.now(), qi: 0, entregada: false };
+  // Modo práctica: answers = PRIMER intento (es lo que se califica); final = último intento
+  if (pgT().practica) { s.final = Array(n).fill(null); s.intentos = Array(n).fill(0); s.fallos = Array.from({ length: n }, () => []); s.res = Array(n).fill(false); }
+  return s;
 }
 function pgLoad() {
-  try { const s = JSON.parse(localStorage.getItem(pgT().key)); if (s && s.answers && s.answers.length === pgT().preguntas.length) return s; } catch (e) {}
+  try {
+    const s = JSON.parse(localStorage.getItem(pgT().key));
+    if (s && s.answers && s.answers.length === pgT().preguntas.length && (!pgT().practica || s.res)) return s;
+  } catch (e) {}
   return null;
 }
 function pgSave() { try { localStorage.setItem(pgT().key, JSON.stringify(pg)); } catch (e) {} }
@@ -4958,6 +5199,10 @@ function pgOpenIntro(test) {
   document.getElementById('pg-intro-sub').textContent = `${T.nombre} 5° básico · ${T.preguntas.length} preguntas de alternativas`;
   document.getElementById('pg-intro-temas').textContent = T.temas;
   document.getElementById('pg-intro-tip').textContent = T.tip;
+  document.getElementById('pg-intro-reglas').innerHTML = T.reglas || 'Es como la prueba de verdad: <b>no te digo si está bien hasta que entregues</b>.';
+  document.getElementById('pg-intro-nav').textContent = T.nav || 'Puedes volver atrás y cambiar respuestas con los números de abajo.';
+  document.querySelector('#pg-intro-screen .screen-title').textContent = T.practica ? '💪 Refuerzo para la prueba' : '📝 Ensayo Prueba Global';
+  document.querySelector('#pg-intro-screen .action-btn:last-child').textContent = T.practica ? '🚀 Empezar refuerzo' : '🚀 Empezar prueba nueva';
   document.getElementById('pg-intro-back').textContent = T.back === 'mode-screen' ? '← Matemática' : '← Menú';
   const s = pgLoad();
   const enCurso = s && !s.entregada && s.answers.some(a => a !== null);
@@ -4979,10 +5224,10 @@ function pgVerUltima() { pg = pgLoad(); pgShowResult(); }
 function pgAccumTime() {
   if (pgShownAt && pg) { pg.times[pg.qi] += Math.round((Date.now() - pgShownAt) / 1000); pgShownAt = 0; }
 }
-function pgRender() {
+function pgRender(keep) {
   const i = pg.qi, P = pgT().preguntas[i], E = pgT().ejes[P.eje];
   document.getElementById('pg-prog-text').textContent = `Pregunta ${i + 1} de ${pgT().preguntas.length}`;
-  const resp = pg.answers.filter(a => a !== null).length;
+  const resp = (pgT().practica ? pg.res.filter(x => x) : pg.answers.filter(a => a !== null)).length;
   document.getElementById('pg-progress-fill').style.width = (100 * resp / pgT().preguntas.length) + '%';
   const pill = document.getElementById('pg-eje-pill');
   pill.textContent = `${E.icon} ${E.name}`; pill.style.background = E.color;
@@ -4990,36 +5235,83 @@ function pgRender() {
   document.getElementById('pg-q-text').innerHTML = pgFmt(P.q);
   document.getElementById('pg-q-fig').innerHTML = P.fig ? P.fig() : '';
   document.getElementById('pg-q-txt').innerHTML = P.txt || '';
+  const prac = !!pgT().practica;
+  document.getElementById('pg-q-chk').innerHTML = (prac && P.chk) ? PG_CHK : '';
   const wrap = document.getElementById('pg-options');
   wrap.innerHTML = '';
+  // En práctica se bloquea para pensar también tras un error (antes del 2° intento)
+  const pensar = prac ? !pg.res[i] : pg.answers[i] === null;
   P.opts.forEach((o, k) => {
     const b = document.createElement('button');
-    b.className = 'pg-opt' + (pg.answers[i] === k ? ' sel' : '') + (pg.answers[i] === null ? ' locked' : '') + (P.mono ? ' mono' : '');
+    let cls = 'pg-opt' + (P.mono ? ' mono' : '');
+    if (prac) {
+      if (pg.fallos[i].includes(k)) cls += ' bad';
+      else if (pg.res[i] && k === P.ok) cls += ' good';
+      else if (pg.res[i]) cls += ' fin';
+      else cls += ' locked';
+    } else {
+      cls += (pg.answers[i] === k ? ' sel' : '') + (pensar ? ' locked' : '');
+    }
+    b.className = cls;
     b.innerHTML = `<span class="pg-opt-label">${PG_LETRAS[k]}</span><span>${pgFmt(o)}</span>`;
     b.onclick = () => pgPick(k);
     wrap.appendChild(b);
   });
-  // Freno anti-impulso: solo la primera vez que ve la pregunta sin responder
+  pgRenderFb();
+  // Freno anti-impulso
   clearTimeout(pgLockT);
-  if (pg.answers[i] === null) {
-    pgLockT = setTimeout(() => wrap.querySelectorAll('.pg-opt').forEach(b => b.classList.remove('locked')), PG_THINK_MS);
+  if (pensar) {
+    pgLockT = setTimeout(() => wrap.querySelectorAll('.pg-opt.locked').forEach(b => b.classList.remove('locked')), PG_THINK_MS);
   }
   document.getElementById('pg-prev-btn').disabled = i === 0;
   const last = i === pgT().preguntas.length - 1;
-  document.getElementById('pg-next-btn').textContent = last ? 'Revisar y entregar ✓' : 'Siguiente →';
+  document.getElementById('pg-next-btn').textContent = last ? (pgT().practica ? 'Terminar refuerzo ✓' : 'Revisar y entregar ✓') : 'Siguiente →';
   pgRenderDots();
   pgShownAt = Date.now();
-  window.scrollTo(0, 0);
+  if (keep) { const fb = document.getElementById('pg-fb'); if (fb.innerHTML) fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+  else window.scrollTo(0, 0);
+}
+function pgRenderFb() {
+  const fb = document.getElementById('pg-fb'), i = pg.qi, P = pgT().preguntas[i];
+  fb.className = ''; fb.innerHTML = '';
+  if (!pgT().practica || !pg.intentos[i]) return;
+  const exp = `<span class="pg-fb-exp">💡 ${pgFmt(P.exp)}</span>`;
+  if (pg.res[i] && pg.final[i] === P.ok) {
+    fb.className = 'ok';
+    fb.innerHTML = (pg.intentos[i] === 1 ? '✅ ¡Muy bien, Millaray!' : '✅ ¡Eso es! Lo corregiste tú sola. 💪') + exp;
+  } else if (pg.res[i]) {
+    fb.className = 'no';
+    fb.innerHTML = `La respuesta correcta era la <b>${PG_LETRAS[P.ok]}</b>. Mira cómo se hace, paso a paso:` + exp;
+  } else {
+    fb.className = 'try';
+    fb.innerHTML = `🤔 Esa no es. <b>Pista:</b> ${pgFmt(P.h || PG_CHK)}<br>Piénsalo con calma y elige otra.`;
+  }
 }
 function pgRenderDots() {
-  const d = document.getElementById('pg-dots');
-  d.innerHTML = pgT().preguntas.map((P, k) =>
-    `<button class="pg-dot${pg.answers[k] !== null ? ' done' : ''}${k === pg.qi ? ' cur' : ''}" onclick="pgGo(${k})" style="--c:${pgT().ejes[P.eje].color}">${k + 1}</button>`).join('');
+  const d = document.getElementById('pg-dots'), prac = !!pgT().practica;
+  d.innerHTML = pgT().preguntas.map((P, k) => {
+    let c = pg.answers[k] !== null ? ' done' : '';
+    if (prac && pg.res[k]) c = pg.answers[k] === P.ok ? ' okd' : (pg.final[k] === P.ok ? ' fixd' : ' badd');
+    return `<button class="pg-dot${c}${k === pg.qi ? ' cur' : ''}" onclick="pgGo(${k})" style="--c:${pgT().ejes[P.eje].color}">${k + 1}</button>`;
+  }).join('');
 }
 function pgPick(k) {
   const i = pg.qi;
   const b = document.querySelectorAll('#pg-options .pg-opt')[k];
   if (b && b.classList.contains('locked')) return;
+  if (pgT().practica) {
+    const P = pgT().preguntas[i];
+    if (pg.res[i] || pg.fallos[i].includes(k)) return;
+    pg.intentos[i]++;
+    if (pg.answers[i] === null) pg.answers[i] = k;   // se califica el primer intento
+    pg.final[i] = k;
+    if (k === P.ok) pg.res[i] = true;
+    else { pg.fallos[i].push(k); if (pg.intentos[i] >= 2) pg.res[i] = true; }
+    pgAccumTime(); pgSave(); pgRender(true);
+    const resp = pg.res.filter(x => x).length;
+    document.getElementById('pg-progress-fill').style.width = (100 * resp / pgT().preguntas.length) + '%';
+    return;
+  }
   if (pg.answers[i] !== null && pg.answers[i] !== k) pg.cambios[i]++;
   pg.answers[i] = k;
   document.querySelectorAll('#pg-options .pg-opt').forEach((x, j) => x.classList.toggle('sel', j === k));
@@ -5033,8 +5325,13 @@ function pgPrev() { if (pg.qi > 0) pgGo(pg.qi - 1); }
 function pgNext() {
   if (pg.qi < pgT().preguntas.length - 1) return pgGo(pg.qi + 1);
   pgAccumTime(); pgSave();
-  const faltan = pg.answers.map((a, k) => a === null ? k + 1 : null).filter(x => x);
-  if (faltan.length) {
+  const prac = !!pgT().practica;
+  const faltan = (prac ? pg.res.map((r, k) => r ? null : k + 1) : pg.answers.map((a, k) => a === null ? k + 1 : null)).filter(x => x);
+  if (prac) {
+    if (faltan.length) {
+      if (!confirm(`Te faltan ${faltan.length} pregunta(s): ${faltan.join(', ')}.\n\n¿Terminar igual?`)) { pgGo(faltan[0] - 1); return; }
+    }
+  } else if (faltan.length) {
     if (!confirm(`Te faltan ${faltan.length} pregunta(s): ${faltan.join(', ')}.\n\n¿Quieres entregar igual?`)) { pgGo(faltan[0] - 1); return; }
   } else if (!confirm('¿Revisaste todo, Millaray? Al entregar ya no puedes cambiar respuestas.')) { pgShownAt = Date.now(); return; }
   pgEntregar();
@@ -5055,7 +5352,8 @@ function pgAnalizar() {
     const a = pg.answers[k];
     return { n: k + 1, eje: P.eje, titulo: P.t, elegida: a === null ? null : PG_LETRAS[a], correcta: PG_LETRAS[P.ok],
       ok: a === P.ok, blanco: a === null, seg: pg.times[k], cambios: pg.cambios[k],
-      error: (a !== null && a !== P.ok) ? pgPlain(P.err[a] || '') : null };
+      error: (a !== null && a !== P.ok) ? pgPlain(P.err[a] || '') : null,
+      ...(pgT().practica ? { intentos: pg.intentos[k], segundo: a !== null && a !== P.ok && pg.final[k] === P.ok } : {}) };
   });
   const porEje = {};
   Object.keys(pgT().ejes).forEach(e => {
@@ -5096,7 +5394,8 @@ function pgShowResult() {
   const p = r.correctas / r.total;
   document.getElementById('pg-res-title').textContent =
     p >= 0.85 ? '¡Excelente, Millaray! 🌟' : p >= 0.6 ? '¡Bien hecho, Millaray! 💪' : 'Buen esfuerzo, Millaray 🌱';
-  document.getElementById('pg-res-score').innerHTML = `<b>${r.correctas}</b> de ${r.total} correctas · nota <b>${r.nota}</b>`;
+  document.getElementById('pg-res-score').innerHTML = `<b>${r.correctas}</b> de ${r.total} correctas` +
+    (pgT().practica ? ` al primer intento · nota <b>${r.nota}</b><br><small>Y corregiste tú sola <b>${r.detalle.filter(d => d.segundo).length}</b> con la pista 💪</small>` : ` · nota <b>${r.nota}</b>`);
   document.getElementById('pg-res-ejes').innerHTML = Object.entries(r.porEje).map(([e, v]) => {
     const E = pgT().ejes[e], w = Math.round(100 * v.correctas / v.total);
     return `<div class="pg-eje-row"><span class="pg-eje-name">${E.icon} ${E.name}</span>` +
@@ -5144,6 +5443,7 @@ Plataforma.iniciar();
 // Entrada directa al ensayo desde la casilla de la plataforma
 if (location.hash === '#prueba-global') pgOpenIntro('mate');
 if (location.hash === '#prueba-lenguaje') pgOpenIntro('leng');
+if (location.hash === '#refuerzo-mate') pgOpenIntro('ref');
 </script>
 </body>
 </html>
