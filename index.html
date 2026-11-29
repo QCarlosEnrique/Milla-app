@@ -1088,6 +1088,28 @@
     #pg-fb .pg-fb-exp { display: block; margin-top: 8px; background: #fff; border-radius: 10px; padding: 8px 10px; color: #333; font-weight: 600; }
     .pg-dot.okd { background: #27ae60; border-color: #27ae60; color: #fff; }
     .pg-dot.fixd { background: #f39c12; border-color: #f39c12; color: #fff; }
+    /* Práctica de Inglés: armar oraciones con fichas, ejemplos y lectura */
+    .pg-entry.pin { background: linear-gradient(135deg, #b45309, #8e44ad); box-shadow: 0 6px 0 #5b2c6f; }
+    .pg-entry.pin:active { box-shadow: 0 2px 0 #5b2c6f; }
+    #pg-q-ej:not(:empty) { margin-bottom: 12px; }
+    .pg-ej { background: #f4ecf7; border: 2px solid #8e44ad; border-radius: 14px; padding: 10px 13px; color: #4a235a; font-weight: 700; font-size: .9rem; line-height: 1.5; }
+    .pg-ej summary { cursor: pointer; font-weight: 900; color: #6c3483; }
+    .pg-ej-h { font-weight: 900; color: #6c3483; margin-bottom: 4px; }
+    .pg-ej-row { margin: 8px 0 2px; }
+    .pg-ej-es { font-size: .82rem; color: #7d6608; font-weight: 800; }
+    .pg-ej-tiles { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 3px; }
+    .pg-ej-tile { background: #fff; border: 2px solid #d2b4de; border-radius: 8px; padding: 3px 8px; font-weight: 800; color: #333; }
+    .pg-ej-tile.hl { background: #fdebd0; border-color: #e67e22; color: #a04000; }
+    .pg-ej-arrow { color: #8e44ad; font-weight: 900; margin: 0 2px; }
+    .pg-ej-rule { margin-top: 8px; padding-top: 7px; border-top: 1px dashed #bb8fce; }
+    .pg-ctx { background: #eaf2f8; border-radius: 10px; padding: 7px 10px; margin-top: 8px; color: #1a5276; font-weight: 800; }
+    .pg-arma-help { font-size: .82rem; color: #888; font-weight: 700; margin: 2px 2px 8px; }
+    .pg-slot { min-height: 62px; border: 3px dashed #d7bde2; border-radius: 16px; padding: 9px; display: flex; flex-wrap: wrap; gap: 7px; align-content: flex-start; background: #fff; margin-bottom: 12px; }
+    .pg-slot-empty { color: #b9b9c9; font-size: .86rem; font-weight: 700; width: 100%; text-align: center; align-self: center; padding: 10px 0; }
+    .pg-bank { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 6px; }
+    .pg-bank .sb-tile.used { visibility: hidden; }
+    .pg-rev-tiles { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+    .pg-rev-tiles .sb-tile { padding: 5px 9px; font-size: .9rem; cursor: default; }
     .pg-dot.badd { background: #e74c3c; border-color: #e74c3c; color: #fff; }
   </style>
 </head>
@@ -1170,6 +1192,10 @@
     <button class="pg-entry ing" onclick="pgOpenIntro('ing')">
       <span class="icon">📝</span>
       <span>Ensayo Prueba Global<small>Units 5-8 · 34 preguntas · el resultado le llega al papá</small></span>
+    </button>
+    <button class="pg-entry pin" onclick="pgOpenIntro('pin')">
+      <span class="icon">🧩</span>
+      <span>Práctica: armar oraciones y leer<small>Units 5-8 · con ejemplos · se corrige al final</small></span>
     </button>
 
     <button class="vt-entry" onclick="vtOpenHome()">
@@ -1483,6 +1509,7 @@
     <div id="pg-progress-track"><div id="pg-progress-fill" style="width:0%"></div></div>
     <div class="pg-card">
       <div id="pg-q-title"></div>
+      <div id="pg-q-ej"></div>
       <div id="pg-q-txt"></div>
       <div id="pg-q-text"></div>
       <div id="pg-q-fig"></div>
@@ -5333,6 +5360,212 @@ const PG_PREG_ING = [
     exp: 'Go for a bike ride / a walk / a pizza. Go on a bus tour / a day trip. Go to a water park / a concert. Go camping / go sightseeing.' },
 ];
 
+// ══ Práctica de Inglés units 5-8: armar oraciones con fichas + lectura (se corrige al final) ══
+// arma: w = fichas EN ORDEN CORRECTO (una por palabra o auxiliar), x = ficha trampa, xe = qué delata usarla,
+//       alt = otros órdenes válidos, f = oración final, r = regla, ctx = pregunta dada (respuestas cortas)
+// ej = clave de PG_EJEMPLOS: se muestra abierto en la 1ª pregunta de ese tipo y plegado en las demás
+const PG_EJEMPLOS = {
+  N1: { tit: 'there is / there are, some / any',
+    filas: [{ es: 'Hay algunas manzanas en el bol.', en: ['there*', 'are*', 'some*', 'apples', 'in', 'the', 'bowl'] },
+            { es: 'No hay leche.', en: ['there*', "isn't*", 'any*', 'milk'] }],
+    regla: 'Plural (apples) → <b>there are</b>. Incontable o singular (milk, a zoo) → <b>there is</b>. En la negativa se usa <b>any</b>, no some.' },
+  N2: { tit: 'preguntas con Is there / Are there y How much / How many',
+    filas: [{ es: '¿Hay queso? — No, no hay.', en: ['is*', 'there*', 'any', 'cheese', '→', 'no', 'there', "isn't*"] },
+            { es: '¿Cuántas manzanas hay?', en: ['how*', 'many*', 'apples', 'are', 'there'] }],
+    regla: 'En la pregunta, <b>is / are va ANTES de there</b>. La respuesta corta repite there + is/are. Lo que se cuenta → <b>how many</b>; lo que no se cuenta (milk, water) → <b>how much</b>.' },
+  B1: { tit: 'pasado: was / were y verbos con -ed',
+    filas: [{ es: 'Los animales estaban felices.', en: ['the', 'animals', 'were*', 'happy'] },
+            { es: 'No jugamos afuera.', en: ['we', "didn't*", 'play*', 'outside'] }],
+    regla: 'I / he / she / it → <b>was</b>. We / you / they (plural) → <b>were</b>. Negativa: <b>didn\'t + verbo SIN -ed</b> (didn\'t play, no didn\'t played).' },
+  B2: { tit: 'preguntas con Was / Were',
+    filas: [{ es: '¿Estabas en el zoológico? — Sí.', en: ['were*', 'you', 'at', 'the', 'zoo', '→', 'yes', 'I', 'was*'] }],
+    regla: '<b>Was / Were va primero</b>, antes del sujeto. En la respuesta corta se repite was / were (con I → was).' },
+  J1: { tit: 'pasado irregular y ago',
+    filas: [{ es: 'Fui a la playa hace tres días.', en: ['I', 'went*', 'to', 'the', 'beach', 'three', 'days', 'ago*'] },
+            { es: 'Él no fue a la playa.', en: ['he', "didn't*", 'go*', 'to', 'the', 'beach'] }],
+    regla: 'Irregulares: go → <b>went</b>, see → <b>saw</b>. Pero con <b>didn\'t</b> el verbo vuelve a la forma base: didn\'t <b>go</b>. <b>ago</b> va al final: two days ago.' },
+  J2: { tit: 'preguntas con Did',
+    filas: [{ es: '¿Viste la película? — Sí.', en: ['did*', 'you', 'see*', 'the', 'film', '→', 'yes', 'I', 'did*'] },
+            { es: '¿Dónde vivía ella?', en: ['where*', 'did*', 'she', 'live*'] }],
+    regla: '<b>(Palabra de pregunta) + did + sujeto + verbo base</b>: Did you see…? (no saw). La respuesta corta usa <b>did / didn\'t</b>.' },
+  W1: { tit: 'will / won\'t y be going to',
+    filas: [{ es: 'Mañana va a llover (predicción).', en: ['it', 'will*', 'rain*', 'tomorrow'] },
+            { es: 'Vamos a visitar a nuestra tía (plan).', en: ['we', 'are*', 'going*', 'to*', 'visit', 'our', 'aunt'] }],
+    regla: 'Predicción → <b>will + verbo</b> (negativa: won\'t). Plan ya decidido → <b>am / is / are + going to + verbo</b> (negativa: isn\'t / aren\'t going to).' },
+  W2: { tit: 'preguntas con Will y going to',
+    filas: [{ es: '¿Vas a nadar? — Sí.', en: ['are*', 'you', 'going', 'to', 'swim', '→', 'yes', 'I', 'am*'] },
+            { es: '¿Hará sol? — No.', en: ['will*', 'it', 'be', 'sunny', '→', 'no', 'it', "won't*"] }],
+    regla: 'En la pregunta, <b>are / is / will va primero</b>. La respuesta corta repite ese verbo: Yes, I am. / No, it won\'t.' },
+  LEE: { tit: 'cómo responder una lectura',
+    filas: [{ es: 'Texto: "Tom has a dog. It is black and it is very friendly."', en: ['The', 'dog', 'is', 'white', '→', 'False*'] },
+            { es: 'Porque el texto dice:', en: ['It', 'is', 'black*'] }],
+    regla: 'Lee el texto completo primero. Después, para cada pregunta, <b>busca en el texto la frase que la responde</b>. Ojo con <b>quién</b> hace cada cosa y con las palabras <b>not / isn\'t / didn\'t</b>.' },
+};
+
+const PG_TIPOS_PIN = { af: '🧱 Oraciones (afirmativas y negativas)', pr: '❓ Preguntas y respuestas cortas', le: '📖 Comprensión de lectura' };
+
+const PG_TXT_PIN_5 = '<b>📖 My town market</b><br>Hi! I\'m Lucas and I live in a small town near the sea. There isn\'t a shopping centre, but there is a big market every Saturday. There are a lot of fruit stalls with apples, bananas and mangoes. My favourite stall sells cheese and bread. There isn\'t any fish at the market, because the fish shop is next to the harbour. Every Saturday my mum buys some vegetables and I buy a mango juice. How much money do I need? Only two pounds!';
+const PG_TXT_PIN_6 = '<b>📖 The lost penguin</b><br>Last summer, a young penguin arrived on a beach in New Zealand. It was very tired and hungry. A family walked on the beach that morning and they were very surprised. They didn\'t touch the penguin. They called the animal rescue centre. The vets were very kind. They helped the penguin and they cleaned its feathers. Two weeks later, the penguin was healthy and the vets returned it to the sea.';
+const PG_TXT_PIN_7 = '<b>📖 My hero</b><br>My hero is Mrs Rojas. She is the nurse at my school. Ten years ago, she worked in a big hospital in Santiago. Last year, a boy fell in the playground and hurt his arm. Mrs Rojas ran to help him. She was calm and kind. She took him to the hospital in her car. The boy\'s parents wrote her a letter to say thank you. I think she is brave and generous.';
+const PG_TXT_PIN_8 = '<b>📖 Sofia\'s email</b><br>Hi Emma! Next week I\'m going to visit my cousins in La Serena. We\'re going to stay at a campsite near the beach. My uncle is going to teach me to surf! I\'m not going to take my tablet, because there isn\'t any wifi at the campsite. The weather forecast says it will be sunny and hot, so I\'ll take a lot of sun cream. I think we will have a great time! Will you come with us next year? Love, Sofia';
+
+const PG_PREG_PIN = [
+  // ═══ UNIT 5 ═══
+  { eje: 'N', g: 'af', tipo: 'arma', ej: 'N1', t: 'there is + some', q: 'Hay un poco de queso en el refrigerador.',
+    w: ['there', 'is', 'some', 'cheese', 'in', 'the', 'fridge'], x: ['any'], xe: 'usó any en una afirmativa',
+    f: 'There is some cheese in the fridge.', r: 'Afirmativa con algo que no se cuenta (cheese): there is + some.' },
+  { eje: 'N', g: 'af', tipo: 'arma', ej: 'N1', t: "there aren't + any", q: 'No hay manzanas en la mesa.',
+    w: ['there', "aren't", 'any', 'apples', 'on', 'the', 'table'], x: ['some'], xe: 'usó some en una negativa',
+    f: "There aren't any apples on the table.", r: "Negativa en plural: there aren't + any (no some)." },
+  { eje: 'N', g: 'af', tipo: 'arma', ej: 'N1', t: 'a / an', q: 'Hay dos plátanos y una naranja.',
+    w: ['there', 'are', 'two', 'bananas', 'and', 'an', 'orange'], x: ['a'], xe: 'usó a en vez de an antes de vocal',
+    f: 'There are two bananas and an orange.', r: 'Antes de una palabra que empieza con vocal va an: an orange.' },
+  { eje: 'N', g: 'pr', tipo: 'arma', ej: 'N2', t: 'Is there…?', q: '¿Hay un supermercado cerca de tu casa?',
+    w: ['is', 'there', 'a', 'supermarket', 'near', 'your', 'house'], x: ['are'], xe: 'usó are con algo singular',
+    f: 'Is there a supermarket near your house?', r: 'Pregunta en singular: Is there…? (is va ANTES de there).' },
+  { eje: 'N', g: 'pr', tipo: 'arma', ej: 'N2', t: 'Respuesta corta', q: 'Responde: No, no hay.', ctx: 'Is there any milk?',
+    w: ['no', 'there', "isn't"], x: ["aren't"], xe: "respondió con aren't a una pregunta con is",
+    f: "No, there isn't.", r: "Si preguntan con Is there…, se responde con is: No, there isn't." },
+  { eje: 'N', g: 'pr', tipo: 'arma', ej: 'N2', t: 'How many…?', q: '¿Cuántos huevos necesitamos?',
+    w: ['how', 'many', 'eggs', 'do', 'we', 'need'], x: ['much'], xe: 'usó how much con algo que se cuenta',
+    f: 'How many eggs do we need?', r: 'Los huevos se cuentan (one egg, two eggs) → how many.' },
+  { eje: 'N', g: 'pr', tipo: 'arma', ej: 'N2', t: 'How much…?', q: '¿Cuánta agua hay en la botella?',
+    w: ['how', 'much', 'water', 'is', 'there', 'in', 'the', 'bottle'], x: ['many'], xe: 'usó how many con algo que no se cuenta',
+    f: 'How much water is there in the bottle?', r: 'El agua no se cuenta → how much + is there.' },
+  { eje: 'N', g: 'pr', tipo: 'arma', ej: 'N2', t: 'Respuesta corta', q: 'Responde: Sí, hay.', ctx: 'Are there any cafés in your town?',
+    w: ['yes', 'there', 'are'], x: ['is'], xe: 'respondió con is a una pregunta con are',
+    f: 'Yes, there are.', r: 'Si preguntan con Are there…, se responde con are: Yes, there are.' },
+  { eje: 'N', g: 'le', ej: 'LEE', t: 'Lectura: My town market', txt: PG_TXT_PIN_5,
+    q: 'True or false? <b>There is a shopping centre in Lucas\'s town.</b>', opts: ['True', 'False'], ok: 1,
+    err: ['no leyó "There isn\'t a shopping centre"', null], exp: 'El texto dice: "There <b>isn\'t</b> a shopping centre, but there is a big market".' },
+  { eje: 'N', g: 'le', ej: 'LEE', t: 'Lectura: My town market', txt: PG_TXT_PIN_5,
+    q: 'When is the market?', opts: ['Every Sunday', 'Every Saturday', 'Every day', 'On Fridays'], ok: 1,
+    err: ['no buscó el día en el texto', null, 'no buscó el día en el texto', 'no buscó el día en el texto'], exp: '"there is a big market <b>every Saturday</b>".' },
+  { eje: 'N', g: 'le', ej: 'LEE', t: 'Lectura: My town market', txt: PG_TXT_PIN_5,
+    q: 'Why isn\'t there any fish at the market?', opts: ['Lucas doesn\'t like fish.', 'There isn\'t any sea in the town.', 'Fish is very expensive.', 'The fish shop is next to the harbour.'], ok: 3,
+    err: ['inventó una razón que no está en el texto', 'contradice el texto (vive cerca del mar)', 'inventó una razón que no está en el texto', null], exp: '"There isn\'t any fish at the market, <b>because</b> the fish shop is next to the harbour." La palabra <b>because</b> te avisa dónde está la razón.' },
+  { eje: 'N', g: 'le', ej: 'LEE', t: 'Lectura: My town market', txt: PG_TXT_PIN_5,
+    q: 'True or false? <b>Lucas buys some vegetables.</b>', opts: ['True', 'False'], ok: 1,
+    err: ['confundió quién compra (las verduras las compra la mamá)', null], exp: '"my <b>mum</b> buys some vegetables and <b>I</b> buy a mango juice". Las verduras las compra la mamá; Lucas compra el jugo.' },
+  // ═══ UNIT 6 ═══
+  { eje: 'B', g: 'af', tipo: 'arma', ej: 'B1', t: 'were (plural)', q: 'Los gorilas estaban en peligro.',
+    w: ['the', 'gorillas', 'were', 'in', 'danger'], x: ['was'], xe: 'usó was con un plural',
+    f: 'The gorillas were in danger.', r: 'Gorillas es plural → were.' },
+  { eje: 'B', g: 'af', tipo: 'arma', ej: 'B1', t: "wasn't", q: 'Mi abuela no estaba en casa.',
+    w: ['my', 'grandma', "wasn't", 'at', 'home'], x: ["weren't"], xe: "usó weren't con una sola persona",
+    f: "My grandma wasn't at home.", r: "Una persona (she) → wasn't." },
+  { eje: 'B', g: 'af', tipo: 'arma', ej: 'B1', t: 'there was', q: 'Había un zoológico en mi ciudad.',
+    w: ['there', 'was', 'a', 'zoo', 'in', 'my', 'town'], x: ['were'], xe: 'usó were con algo singular',
+    f: 'There was a zoo in my town.', r: 'Pasado de there is → there was (singular).' },
+  { eje: 'B', g: 'af', tipo: 'arma', ej: 'B1', t: 'verbo + -ed', q: 'Ayudamos a los animales el fin de semana pasado.',
+    w: ['we', 'helped', 'the', 'animals', 'last', 'weekend'], x: ['help'], xe: 'dejó el verbo en presente (help)',
+    alt: [['last', 'weekend', 'we', 'helped', 'the', 'animals']],
+    f: 'We helped the animals last weekend.', r: 'Pasado de un verbo regular: help + ed = helped.' },
+  { eje: 'B', g: 'af', tipo: 'arma', ej: 'B1', t: "didn't + verbo", q: 'Ella no estudió para la prueba.',
+    w: ['she', "didn't", 'study', 'for', 'the', 'test'], x: ['studied'], xe: "puso el verbo en pasado después de didn't (didn't studied)",
+    f: "She didn't study for the test.", r: "Después de didn't el verbo va SIN -ed: didn't study." },
+  { eje: 'B', g: 'pr', tipo: 'arma', ej: 'B2', t: 'Was…?', q: '¿Estaba feliz el gorila?',
+    w: ['was', 'the', 'gorilla', 'happy'], x: ['were'], xe: 'usó were con algo singular',
+    f: 'Was the gorilla happy?', r: 'En la pregunta, was va PRIMERO: Was the gorilla…?' },
+  { eje: 'B', g: 'pr', tipo: 'arma', ej: 'B2', t: 'Respuesta corta', q: 'Responde: No, no estaba.', ctx: 'Were you at school yesterday?',
+    w: ['no', 'I', "wasn't"], x: ["weren't"], xe: "respondió I weren't (con I va wasn't)",
+    f: "No, I wasn't.", r: "Aunque la pregunta diga were you, al responder con I se usa wasn't." },
+  { eje: 'B', g: 'pr', tipo: 'arma', ej: 'B2', t: 'Were there…?', q: '¿Había leones en el parque?',
+    w: ['were', 'there', 'any', 'lions', 'in', 'the', 'park'], x: ['was'], xe: 'usó was con un plural',
+    f: 'Were there any lions in the park?', r: 'Plural en pasado: Were there any…?' },
+  { eje: 'B', g: 'le', ej: 'LEE', t: 'Lectura: The lost penguin', txt: PG_TXT_PIN_6,
+    q: 'True or false? <b>The penguin was tired and hungry.</b>', opts: ['True', 'False'], ok: 0,
+    err: [null, 'no encontró la frase "It was very tired and hungry"'], exp: '"It <b>was</b> very tired and hungry."' },
+  { eje: 'B', g: 'le', ej: 'LEE', t: 'Lectura: The lost penguin', txt: PG_TXT_PIN_6,
+    q: 'True or false? <b>The family touched the penguin.</b>', opts: ['True', 'False'], ok: 1,
+    err: ['no vio el didn\'t de "They didn\'t touch the penguin"', null], exp: '"They <b>didn\'t</b> touch the penguin." didn\'t = no lo hicieron.' },
+  { eje: 'B', g: 'le', ej: 'LEE', t: 'Lectura: The lost penguin', txt: PG_TXT_PIN_6,
+    q: 'Who cleaned the penguin\'s feathers?', opts: ['The family', 'The vets', 'Other penguins', 'A teacher'], ok: 1,
+    err: ['confundió quién hizo cada cosa (la familia solo llamó)', null, 'inventó un personaje', 'inventó un personaje'], exp: '"The <b>vets</b> were very kind. They helped the penguin and they cleaned its feathers." <b>They</b> = los veterinarios.' },
+  { eje: 'B', g: 'le', ej: 'LEE', t: 'Lectura: The lost penguin', txt: PG_TXT_PIN_6,
+    q: 'When was the penguin healthy again?', opts: ['The next day', 'Last summer', 'Two weeks later', 'Two years later'], ok: 2,
+    err: ['no buscó la expresión de tiempo', 'confundió cuándo llegó con cuándo se mejoró', null, 'leyó mal la expresión de tiempo (weeks, no years)'], exp: '"<b>Two weeks later</b>, the penguin was healthy". Last summer es cuando llegó a la playa.' },
+  // ═══ UNIT 7 ═══
+  { eje: 'J', g: 'af', tipo: 'arma', ej: 'J1', t: 'saw + ago', q: 'Vimos a un bombero hace dos días.',
+    w: ['we', 'saw', 'a', 'firefighter', 'two', 'days', 'ago'], x: ['see'], xe: 'dejó el verbo en presente (see en vez de saw)',
+    alt: [['two', 'days', 'ago', 'we', 'saw', 'a', 'firefighter']],
+    f: 'We saw a firefighter two days ago.', r: 'see → saw (irregular). ago va DESPUÉS del tiempo: two days ago.' },
+  { eje: 'J', g: 'af', tipo: 'arma', ej: 'J1', t: 'went', q: 'Mi tía fue a Texas el año pasado.',
+    w: ['my', 'aunt', 'went', 'to', 'Texas', 'last', 'year'], x: ['go'], xe: 'dejó el verbo en presente (go en vez de went)',
+    alt: [['last', 'year', 'my', 'aunt', 'went', 'to', 'Texas']],
+    f: 'My aunt went to Texas last year.', r: 'go → went (irregular).' },
+  { eje: 'J', g: 'af', tipo: 'arma', ej: 'J1', t: "didn't + go", q: 'Ella no fue a la escuela ayer.',
+    w: ['she', "didn't", 'go', 'to', 'school', 'yesterday'], x: ['went'], xe: "puso went después de didn't (didn't went)",
+    alt: [['yesterday', 'she', "didn't", 'go', 'to', 'school']],
+    f: "She didn't go to school yesterday.", r: "Con didn't el verbo vuelve a la forma base: didn't go (no didn't went)." },
+  { eje: 'J', g: 'pr', tipo: 'arma', ej: 'J2', t: 'Did…?', q: '¿Viste a la doctora?',
+    w: ['did', 'you', 'see', 'the', 'doctor'], x: ['saw'], xe: 'puso saw en una pregunta con did',
+    f: 'Did you see the doctor?', r: 'Did + sujeto + verbo base: Did you see…? (no saw).' },
+  { eje: 'J', g: 'pr', tipo: 'arma', ej: 'J2', t: 'Respuesta corta', q: 'Responde: Sí, la vi.', ctx: 'Did you see the doctor?',
+    w: ['yes', 'I', 'did'], x: ['saw'], xe: 'respondió con el verbo (saw) en vez de did',
+    f: 'Yes, I did.', r: 'La respuesta corta repite did, no el verbo: Yes, I did.' },
+  { eje: 'J', g: 'pr', tipo: 'arma', ej: 'J2', t: 'Where did…?', q: '¿Dónde trabajaba tu abuelo?',
+    w: ['where', 'did', 'your', 'grandpa', 'work'], x: ['worked'], xe: 'puso el verbo con -ed en una pregunta con did',
+    f: 'Where did your grandpa work?', r: 'Where + did + sujeto + verbo base (work, no worked).' },
+  { eje: 'J', g: 'pr', tipo: 'arma', ej: 'J2', t: 'What did…?', q: '¿Qué hizo el bombero?',
+    w: ['what', 'did', 'the', 'firefighter', 'do'], x: ['does'], xe: 'mezcló presente (does) en una pregunta en pasado',
+    f: 'What did the firefighter do?', r: 'What + did + sujeto + do. Al final va do (el verbo "hacer"), sin pasado.' },
+  { eje: 'J', g: 'pr', tipo: 'arma', ej: 'J2', t: 'Respuesta corta', q: 'Responde: No, no ayudaron.', ctx: 'Did they help their neighbours?',
+    w: ['no', 'they', "didn't"], x: ["don't"], xe: "respondió en presente (don't) a una pregunta en pasado",
+    f: "No, they didn't.", r: "Pregunta con did → respuesta con didn't." },
+  { eje: 'J', g: 'le', ej: 'LEE', t: 'Lectura: My hero', txt: PG_TXT_PIN_7,
+    q: 'What is Mrs Rojas\'s job?', opts: ['She\'s a teacher.', 'She\'s a doctor.', 'She\'s a firefighter.', 'She\'s a nurse.'], ok: 3,
+    err: ['supuso el trabajo por el lugar (la escuela)', 'confundió doctor con nurse', 'no leyó el trabajo en el texto', null], exp: '"She is the <b>nurse</b> at my school." nurse = enfermera.' },
+  { eje: 'J', g: 'le', ej: 'LEE', t: 'Lectura: My hero', txt: PG_TXT_PIN_7,
+    q: 'What happened last year?', opts: ['A boy fell and hurt his arm.', 'Mrs Rojas fell in the playground.', 'There was a fire at school.', 'A boy wrote a letter to the school.'], ok: 0,
+    err: [null, 'confundió quién se cayó', 'inventó un hecho', 'confundió quién escribió la carta (los papás)'], exp: '"Last year, a <b>boy</b> fell in the playground and hurt his arm."' },
+  { eje: 'J', g: 'le', ej: 'LEE', t: 'Lectura: My hero', txt: PG_TXT_PIN_7,
+    q: 'How did she take the boy to the hospital?', opts: ['By bus', 'In an ambulance', 'In her car', 'On foot'], ok: 2,
+    err: ['no buscó el medio de transporte', 'supuso lo típico en vez de leer', null, 'confundió "ran to help" con ir caminando'], exp: '"She took him to the hospital <b>in her car</b>."' },
+  { eje: 'J', g: 'le', ej: 'LEE', t: 'Lectura: My hero', txt: PG_TXT_PIN_7,
+    q: 'True or false? <b>The boy\'s parents were angry with Mrs Rojas.</b>', opts: ['True', 'False'], ok: 1,
+    err: ['no entendió "to say thank you"', null], exp: 'Le escribieron una carta "<b>to say thank you</b>" (para darle las gracias): estaban agradecidos, no enojados.' },
+  // ═══ UNIT 8 ═══
+  { eje: 'W', g: 'af', tipo: 'arma', ej: 'W1', t: 'will (predicción)', q: 'Creo que va a llover mañana.',
+    w: ['I', 'think', 'it', 'will', 'rain', 'tomorrow'], x: ['rains'], xe: 'puso el verbo con -s después de will',
+    f: 'I think it will rain tomorrow.', r: 'Predicción: will + verbo base (rain, no rains).' },
+  { eje: 'W', g: 'af', tipo: 'arma', ej: 'W1', t: "won't", q: 'No va a hacer frío en la playa.',
+    w: ['it', "won't", 'be', 'cold', 'at', 'the', 'beach'], x: ["isn't"], xe: "usó presente (isn't) para el futuro",
+    f: "It won't be cold at the beach.", r: "Predicción negativa: won't + be." },
+  { eje: 'W', g: 'af', tipo: 'arma', ej: 'W1', t: 'are going to (plan)', q: 'Vamos a ir de camping en verano.',
+    w: ['we', 'are', 'going', 'to', 'go', 'camping', 'in', 'summer'], x: ['is'], xe: 'usó is con we',
+    alt: [['in', 'summer', 'we', 'are', 'going', 'to', 'go', 'camping']],
+    f: 'We are going to go camping in summer.', r: 'Plan: we + are + going to + verbo.' },
+  { eje: 'W', g: 'af', tipo: 'arma', ej: 'W1', t: "isn't going to", q: 'Mi hermano no va a jugar fútbol mañana.',
+    w: ['my', 'brother', "isn't", 'going', 'to', 'play', 'football', 'tomorrow'], x: ["aren't"], xe: "usó aren't con una sola persona",
+    alt: [['tomorrow', 'my', 'brother', "isn't", 'going', 'to', 'play', 'football']],
+    f: "My brother isn't going to play football tomorrow.", r: "Negativa con una persona (he): isn't going to." },
+  { eje: 'W', g: 'pr', tipo: 'arma', ej: 'W2', t: 'Are you going to…?', q: '¿Vas a visitar a tus abuelos?',
+    w: ['are', 'you', 'going', 'to', 'visit', 'your', 'grandparents'], x: ['is'], xe: 'usó is con you',
+    f: 'Are you going to visit your grandparents?', r: 'Pregunta: Are va PRIMERO, antes de you.' },
+  { eje: 'W', g: 'pr', tipo: 'arma', ej: 'W2', t: 'Respuesta corta', q: 'Responde: Sí.', ctx: 'Are you going to visit your grandparents?',
+    w: ['yes', 'I', 'am'], x: ['are'], xe: 'respondió I are (con I va am)',
+    f: 'Yes, I am.', r: 'Aunque pregunten con are you, al responder con I se usa am.' },
+  { eje: 'W', g: 'pr', tipo: 'arma', ej: 'W2', t: 'Will…?', q: '¿Hará sol mañana?',
+    w: ['will', 'it', 'be', 'sunny', 'tomorrow'], x: ['is'], xe: 'mezcló is con will',
+    f: 'Will it be sunny tomorrow?', r: 'En la pregunta, will va primero: Will it be…?' },
+  { eje: 'W', g: 'pr', tipo: 'arma', ej: 'W2', t: 'What are you going to…?', q: '¿Qué vas a llevar a la playa?',
+    w: ['what', 'are', 'you', 'going', 'to', 'take', 'to', 'the', 'beach'], x: ['will'], xe: 'mezcló will con going to',
+    f: 'What are you going to take to the beach?', r: 'What + are + you + going to + verbo.' },
+  { eje: 'W', g: 'le', ej: 'LEE', t: "Lectura: Sofia's email", txt: PG_TXT_PIN_8,
+    q: 'Where is Sofia going to stay?', opts: ['At a hotel', 'At her cousins\' house', 'At a campsite', 'On a boat'], ok: 2,
+    err: ['inventó el lugar', 'supuso que se queda con los primos (los va a visitar, pero se queda en un camping)', null, 'inventó el lugar'], exp: '"We\'re going to stay at a <b>campsite</b> near the beach."' },
+  { eje: 'W', g: 'le', ej: 'LEE', t: "Lectura: Sofia's email", txt: PG_TXT_PIN_8,
+    q: 'True or false? <b>Sofia is going to take her tablet.</b>', opts: ['True', 'False'], ok: 1,
+    err: ['no vio el not de "I\'m not going to take my tablet"', null], exp: '"I\'m <b>not</b> going to take my tablet, because there isn\'t any wifi".' },
+  { eje: 'W', g: 'le', ej: 'LEE', t: "Lectura: Sofia's email", txt: PG_TXT_PIN_8,
+    q: 'Why is she going to take a lot of sun cream?', opts: ['It will be sunny and hot.', 'She is going to surf.', 'Her uncle told her.', 'There isn\'t any wifi.'], ok: 0,
+    err: [null, 'eligió algo del texto que no es la razón', 'inventó una razón', 'mezcló la razón de otra oración (la del tablet)'], exp: '"it will be sunny and hot, <b>so</b> I\'ll take a lot of sun cream." <b>so</b> = por eso.' },
+  { eje: 'W', g: 'le', ej: 'LEE', t: "Lectura: Sofia's email", txt: PG_TXT_PIN_8,
+    q: 'Who is going to teach Sofia to surf?', opts: ['Her cousin', 'Emma', 'Her mum', 'Her uncle'], ok: 3,
+    err: ['confundió quién enseña (va a ver a sus primos)', 'confundió a quién le escribe con quién enseña', 'inventó un personaje', null], exp: '"My <b>uncle</b> is going to teach me to surf!" uncle = tío.' },
+];
+
 const PG_TESTS = {
   mate: { prueba: 'global-mate-5b-2026-11', titulo: 'Ensayo Prueba Global Matemática 5° básico',
     nombre: 'Matemática', key: 'milla_pg_global_mate_v1', back: 'mode-screen',
@@ -5349,6 +5582,14 @@ const PG_TESTS = {
     ejes: PG_EJES_ING, preguntas: PG_PREG_ING,
     temas: 'Units 5 a 8 del libro We Belong: countable/uncountable (some, any, how much/many), past simple (was/were, -ed y verbos irregulares), jobs, will y going to.',
     tip: 'Lee la oración COMPLETA antes de elegir: muchas veces la pista está al final (plural, negativo, "yesterday", la respuesta corta...).' },
+  pin: { prueba: 'practica-ing-5b-2026-12', titulo: 'Práctica Inglés: armar oraciones y lectura (units 5-8)',
+    nombre: 'Inglés', key: 'milla_pg_practica_ing_v1', back: 'eng-blocks-screen',
+    ejes: PG_EJES_ING, preguntas: PG_PREG_PIN, tipos: PG_TIPOS_PIN,
+    pantalla: '🧩 Armar oraciones y leer', boton: '🚀 Empezar práctica nueva',
+    sub: 'Units 5 a 8 · 32 oraciones para armar y 4 textos cortos',
+    temas: 'En cada unidad armas oraciones con fichas (afirmativas, negativas, preguntas y respuestas cortas) y después lees un texto corto y respondes preguntas.',
+    reglas: 'Antes de cada tipo de ejercicio hay un <b>ejemplo</b> para guiarte. <b>No te digo si está bien hasta que entregues todo</b>.',
+    tip: 'Cada ficha es una palabra. Ojo: en algunas oraciones sobra una ficha que es una trampa. ¡Piensa antes de tocar!' },
   ref: { prueba: 'refuerzo-mate-5b-2026-11', titulo: 'Refuerzo Matemática (antes de la Prueba Global)',
     nombre: 'Refuerzo Matemática', key: 'milla_pg_refuerzo_mate_v1', back: 'mode-screen', practica: true,
     ejes: PG_EJES_MATE, preguntas: PG_PREG_REF,
@@ -5382,12 +5623,41 @@ function pgNuevo() {
     cambios: Array(n).fill(0), start: Date.now(), qi: 0, entregada: false };
   // Modo práctica: answers = PRIMER intento (es lo que se califica); final = último intento
   if (pgT().practica) { s.final = Array(n).fill(null); s.intentos = Array(n).fill(0); s.fallos = Array.from({ length: n }, () => []); s.res = Array(n).fill(false); }
+  // Armar oraciones: el orden barajado de las fichas queda fijo para todo el intento
+  s.orden = pgT().preguntas.map(P => P.tipo === 'arma' ? pgBarajar([...P.w, ...(P.x || [])], P.w) : null);
   return s;
+}
+function pgBarajar(a, evitar) {
+  for (let k = 0; k < 20; k++) {
+    const b = [...a];
+    for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
+    if (b.slice(0, evitar.length).join(' ') !== evitar.join(' ')) return b;
+  }
+  return a.slice().reverse();
+}
+// ¿Respuesta correcta? En armar, la respuesta es la lista de posiciones de fichas usadas
+function pgArmada(i, a) { return a ? a.map(j => pg.orden[i][j]) : []; }
+function pgEsOk(P, a, i) {
+  if (P.tipo !== 'arma') return a === P.ok;
+  if (!a) return false;
+  const s = pgArmada(i, a).join(' ');
+  return [P.w, ...(P.alt || [])].some(o => o.join(' ') === s);
+}
+function pgMejorOrden(P, w) {  // el orden válido que más se parece a lo que armó
+  let best = P.w, bs = -1;
+  [P.w, ...(P.alt || [])].forEach(o => { const s = o.filter((x, k) => w[k] === x).length; if (s > bs) { bs = s; best = o; } });
+  return best;
 }
 function pgLoad() {
   try {
     const s = JSON.parse(localStorage.getItem(pgT().key));
-    if (s && s.answers && s.answers.length === pgT().preguntas.length && (!pgT().practica || s.res)) return s;
+    if (s && s.answers && s.answers.length === pgT().preguntas.length && (!pgT().practica || s.res)) {
+      if (!s.orden) {  // estados guardados antes de que existieran las fichas
+        if (pgT().preguntas.some(P => P.tipo === 'arma')) return null;
+        s.orden = Array(s.answers.length).fill(null);
+      }
+      return s;
+    }
   } catch (e) {}
   return null;
 }
@@ -5397,13 +5667,13 @@ function pgSave() { try { localStorage.setItem(pgT().key, JSON.stringify(pg)); }
 function pgOpenIntro(test) {
   if (test) pgTest = test;
   const T = pgT();
-  document.getElementById('pg-intro-sub').textContent = `${T.nombre} 5° básico · ${T.preguntas.length} preguntas de alternativas`;
+  document.getElementById('pg-intro-sub').textContent = T.sub || `${T.nombre} 5° básico · ${T.preguntas.length} preguntas de alternativas`;
   document.getElementById('pg-intro-temas').textContent = T.temas;
   document.getElementById('pg-intro-tip').textContent = T.tip;
   document.getElementById('pg-intro-reglas').innerHTML = T.reglas || 'Es como la prueba de verdad: <b>no te digo si está bien hasta que entregues</b>.';
   document.getElementById('pg-intro-nav').textContent = T.nav || 'Puedes volver atrás y cambiar respuestas con los números de abajo.';
-  document.querySelector('#pg-intro-screen .screen-title').textContent = T.practica ? '💪 Refuerzo para la prueba' : '📝 Ensayo Prueba Global';
-  document.querySelector('#pg-intro-screen .action-btn:last-child').textContent = T.practica ? '🚀 Empezar refuerzo' : '🚀 Empezar prueba nueva';
+  document.querySelector('#pg-intro-screen .screen-title').textContent = T.pantalla || (T.practica ? '💪 Refuerzo para la prueba' : '📝 Ensayo Prueba Global');
+  document.querySelector('#pg-intro-screen .action-btn:last-child').textContent = T.boton || (T.practica ? '🚀 Empezar refuerzo' : '🚀 Empezar prueba nueva');
   document.getElementById('pg-intro-back').textContent = T.back === 'mode-screen' ? '← Matemática' : T.back === 'eng-blocks-screen' ? '← Inglés' : '← Menú';
   const s = pgLoad();
   const enCurso = s && !s.entregada && s.answers.some(a => a !== null);
@@ -5433,13 +5703,23 @@ function pgRender(keep) {
   const pill = document.getElementById('pg-eje-pill');
   pill.textContent = `${E.icon} ${E.name}`; pill.style.background = E.color;
   document.getElementById('pg-q-title').textContent = P.t;
-  document.getElementById('pg-q-text').innerHTML = pgFmt(P.q);
+  document.getElementById('pg-q-text').innerHTML = pgFmt(P.q) + (P.ctx ? `<div class="pg-ctx">${P.ctx}</div>` : '');
   document.getElementById('pg-q-fig').innerHTML = P.fig ? P.fig() : '';
   document.getElementById('pg-q-txt').innerHTML = P.txt || '';
   const prac = !!pgT().practica;
   document.getElementById('pg-q-chk').innerHTML = (prac && P.chk) ? PG_CHK : '';
+  // Ejemplo guía: abierto en la primera pregunta de cada tipo, plegado en las siguientes
+  const ejBox = document.getElementById('pg-q-ej');
+  ejBox.innerHTML = '';
+  if (P.ej && PG_EJEMPLOS[P.ej]) {
+    const primera = pgT().preguntas.findIndex(Q => Q.ej === P.ej) === i;
+    ejBox.innerHTML = primera
+      ? `<div class="pg-ej">${pgEjHtml(P.ej)}</div>`
+      : `<details class="pg-ej"><summary>👀 Ver el ejemplo otra vez</summary>${pgEjHtml(P.ej)}</details>`;
+  }
   const wrap = document.getElementById('pg-options');
   wrap.innerHTML = '';
+  if (P.tipo === 'arma') { pgRenderFb(); pgRenderArma(wrap, pg.answers[i] === null); pgRenderFin(i); return; }
   // En práctica se bloquea para pensar también tras un error (antes del 2° intento)
   const pensar = prac ? !pg.res[i] : pg.answers[i] === null;
   P.opts.forEach((o, k) => {
@@ -5464,6 +5744,9 @@ function pgRender(keep) {
   if (pensar) {
     pgLockT = setTimeout(() => wrap.querySelectorAll('.pg-opt.locked').forEach(b => b.classList.remove('locked')), PG_THINK_MS);
   }
+  pgRenderFin(i, keep);
+}
+function pgRenderFin(i, keep) {
   document.getElementById('pg-prev-btn').disabled = i === 0;
   const last = i === pgT().preguntas.length - 1;
   document.getElementById('pg-next-btn').textContent = last ? (pgT().practica ? 'Terminar refuerzo ✓' : 'Revisar y entregar ✓') : 'Siguiente →';
@@ -5487,6 +5770,44 @@ function pgRenderFb() {
     fb.className = 'try';
     fb.innerHTML = `🤔 Esa no es. <b>Pista:</b> ${pgFmt(P.h || PG_CHK)}<br>Piénsalo con calma y elige otra.`;
   }
+}
+// ── Armar oraciones con fichas (sin corrección hasta entregar) ──
+function pgEjHtml(id) {
+  const E = PG_EJEMPLOS[id];
+  const fila = f => `<div class="pg-ej-row"><div class="pg-ej-es">${f.es}</div><div class="pg-ej-tiles">` +
+    f.en.map(w => w === '→' ? '<span class="pg-ej-arrow">→</span>'
+      : `<span class="pg-ej-tile${w.endsWith('*') ? ' hl' : ''}">${w.replace(/\*$/, '')}</span>`).join('') + '</div></div>';
+  return `<div class="pg-ej-h">👀 Ejemplo · ${E.tit}</div>` + E.filas.map(fila).join('') + `<div class="pg-ej-rule">💡 ${E.regla}</div>`;
+}
+function pgRenderArma(wrap, pensar) {
+  const i = pg.qi, P = pgT().preguntas[i], orden = pg.orden[i], usadas = pg.answers[i] || [];
+  wrap.innerHTML =
+    `<div class="pg-arma-help">Toca las fichas en orden para armar la oración en inglés. Para sacar una, tócala arriba.${P.x ? ' <b>Ojo: puede sobrar una ficha.</b>' : ''}</div>` +
+    `<div class="pg-slot">${usadas.length ? usadas.map((j, p) => `<button class="sb-tile placed" onclick="pgFichaSacar(${p})">${orden[j]}</button>`).join('')
+      : '<div class="pg-slot-empty">Aquí va tu oración</div>'}</div>` +
+    `<div class="pg-bank">${orden.map((w, j) => `<button class="sb-tile${usadas.includes(j) ? ' used' : ''}${pensar ? ' locked' : ''}" onclick="pgFichaPoner(${j})">${w}</button>`).join('')}</div>`;
+  clearTimeout(pgLockT);
+  if (pensar) pgLockT = setTimeout(() => wrap.querySelectorAll('.sb-tile.locked').forEach(b => b.classList.remove('locked')), PG_THINK_MS);
+}
+function pgFichaPoner(j) {
+  const i = pg.qi, a = pg.answers[i] || [];
+  if (a.includes(j)) return;
+  pg.answers[i] = [...a, j];
+  pgFichaGuardar();
+}
+function pgFichaSacar(p) {
+  const i = pg.qi, a = (pg.answers[i] || []).slice();
+  a.splice(p, 1);
+  pg.answers[i] = a.length ? a : null;
+  pg.cambios[i]++;
+  pgFichaGuardar();
+}
+function pgFichaGuardar() {
+  pgSave();
+  pgRenderArma(document.getElementById('pg-options'), false);
+  pgRenderDots();
+  const resp = pg.answers.filter(a => a !== null).length;
+  document.getElementById('pg-progress-fill').style.width = (100 * resp / pgT().preguntas.length) + '%';
 }
 function pgRenderDots() {
   const d = document.getElementById('pg-dots'), prac = !!pgT().practica;
@@ -5551,7 +5872,15 @@ function pgNota(c, t) {  // escala chilena, 60 % de exigencia
 function pgAnalizar() {
   const det = pgT().preguntas.map((P, k) => {
     const a = pg.answers[k];
-    return { n: k + 1, eje: P.eje, titulo: P.t, elegida: a === null ? null : PG_LETRAS[a], correcta: PG_LETRAS[P.ok],
+    if (P.tipo === 'arma') {
+      const w = pgArmada(k, a), ok = pgEsOk(P, a, k), trampa = w.filter(x => (P.x || []).includes(x) && !P.w.includes(x));
+      let error = null;
+      if (a && !ok) error = trampa.length ? `${P.xe || 'usó la ficha que sobraba: ' + trampa.join(', ')} (eligió la ficha trampa)`
+        : w.length < P.w.length ? `${P.r} (dejó la oración incompleta)` : `${P.r} (orden de las palabras)`;
+      return { n: k + 1, eje: P.eje, tipo: P.g, titulo: P.t, elegida: a ? '«' + w.join(' ') + '»' : null, correcta: '«' + P.f + '»',
+        ok, blanco: !a, seg: pg.times[k], cambios: pg.cambios[k], error };
+    }
+    return { n: k + 1, eje: P.eje, ...(P.g ? { tipo: P.g } : {}), titulo: P.t, elegida: a === null ? null : PG_LETRAS[a], correcta: PG_LETRAS[P.ok],
       ok: a === P.ok, blanco: a === null, seg: pg.times[k], cambios: pg.cambios[k],
       error: (a !== null && a !== P.ok) ? pgPlain(P.err[a] || '') : null,
       ...(pgT().practica ? { intentos: pg.intentos[k], segundo: a !== null && a !== P.ok && pg.final[k] === P.ok } : {}) };
@@ -5561,9 +5890,17 @@ function pgAnalizar() {
     const xs = det.filter(d => d.eje === e);
     porEje[e] = { nombre: pgT().ejes[e].name, correctas: xs.filter(d => d.ok).length, total: xs.length };
   });
+  let porTipo = null;
+  if (pgT().tipos) {
+    porTipo = {};
+    Object.entries(pgT().tipos).forEach(([g, nombre]) => {
+      const xs = det.filter(d => d.tipo === g);
+      porTipo[g] = { nombre, correctas: xs.filter(d => d.ok).length, total: xs.length };
+    });
+  }
   const correctas = det.filter(d => d.ok).length;
   const apuradas = det.filter(d => !d.ok && !d.blanco && d.seg < PG_FAST_S).map(d => d.n);
-  return { correctas, total: det.length, nota: pgNota(correctas, det.length), porEje, detalle: det, apuradas,
+  return { correctas, total: det.length, nota: pgNota(correctas, det.length), porEje, ...(porTipo ? { porTipo } : {}), detalle: det, apuradas,
     duracion_min: Math.round((Date.now() - pg.start) / 60000), tiempo_activo_min: Math.round(pg.times.reduce((a, b) => a + b, 0) / 60) };
 }
 function pgEntregar() {
@@ -5602,9 +5939,24 @@ function pgShowResult() {
     return `<div class="pg-eje-row"><span class="pg-eje-name">${E.icon} ${E.name}</span>` +
       `<span class="pg-eje-bar"><span style="width:${w}%;background:${E.color}"></span></span>` +
       `<span class="pg-eje-val">${v.correctas}/${v.total}</span></div>`;
-  }).join('');
+  }).join('') + (r.porTipo ? '<h3 style="margin-top:14px">Por tipo de ejercicio</h3>' + Object.values(r.porTipo).map(v => {
+    const w = v.total ? Math.round(100 * v.correctas / v.total) : 0;
+    return `<div class="pg-eje-row"><span class="pg-eje-name">${v.nombre}</span>` +
+      `<span class="pg-eje-bar"><span style="width:${w}%;background:#8e44ad"></span></span>` +
+      `<span class="pg-eje-val">${v.correctas}/${v.total}</span></div>`;
+  }).join('') : '');
   document.getElementById('pg-res-review').innerHTML = pgT().preguntas.map((P, k) => {
     const d = r.detalle[k];
+    if (P.tipo === 'arma') {
+      const w = pgArmada(k, pg.answers[k]), ref = pgMejorOrden(P, w);
+      const tiles = w.length ? w.map((x, p) => `<span class="sb-tile placed${d.ok || ref[p] === x ? '' : ' wrong-pos'}">${x}</span>`).join('') : '<i>sin responder</i>';
+      return `<details class="pg-rev ${d.ok ? 'ok' : 'bad'}"${d.ok ? '' : ' open'}>` +
+        `<summary><span class="pg-rev-mark">${d.ok ? '✓' : '✗'}</span> ${k + 1}. ${P.t}</summary>` +
+        `<div class="pg-rev-body"><p>${P.q}</p>` + (P.ctx ? `<div class="pg-ctx">${P.ctx}</div>` : '') +
+        `<p class="${d.ok ? 'pg-rev-ok' : 'pg-rev-tu'}">${d.ok ? '¡Bien armada!' : 'Tú armaste (en rojo, lo que quedó mal):'}</p><div class="pg-rev-tiles">${tiles}</div>` +
+        (d.ok ? '' : `<p class="pg-rev-ok">Correcta: ${P.f}</p>`) +
+        `<p class="pg-rev-exp">💡 ${P.r}</p></div></details>`;
+    }
     const tu = d.blanco ? '<i>sin responder</i>' : `${d.elegida}) ${pgFmt(P.opts[pg.answers[k]])}`;
     return `<details class="pg-rev ${d.ok ? 'ok' : 'bad'}"${d.ok ? '' : ' open'}>` +
       `<summary><span class="pg-rev-mark">${d.ok ? '✓' : '✗'}</span> ${k + 1}. ${P.t}</summary>` +
@@ -5646,6 +5998,7 @@ if (location.hash === '#prueba-global') pgOpenIntro('mate');
 if (location.hash === '#prueba-lenguaje') pgOpenIntro('leng');
 if (location.hash === '#refuerzo-mate') pgOpenIntro('ref');
 if (location.hash === '#prueba-ingles') pgOpenIntro('ing');
+if (location.hash === '#practica-ingles') pgOpenIntro('pin');
 </script>
 </body>
 </html>
